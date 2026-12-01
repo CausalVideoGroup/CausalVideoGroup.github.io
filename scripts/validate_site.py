@@ -149,6 +149,12 @@ def validate(root: Path) -> list[Finding]:
                 findings.append(Finding("ERROR", str(folder.relative_to(root)), f"missing required file: {filename}"))
 
     findings.extend(validate_local_links(root))
+    try:
+        from .build_english import validate_sources
+    except ImportError:
+        from build_english import validate_sources
+    for message in validate_sources(root):
+        findings.append(Finding('ERROR', 'data/presentation-sources.json', message))
     for page in root.rglob("*.html"):
         if "templates" in page.parts:
             continue

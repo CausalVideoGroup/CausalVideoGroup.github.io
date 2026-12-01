@@ -53,3 +53,4 @@ papers:
     note: Tests reward models through controlled video corruptions, including temporal-order changes.
 external_videos: []
 slides: presentation.html
+slides_english: presentation-en.html

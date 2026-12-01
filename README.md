@@ -101,3 +101,18 @@ Routine maintenance and recovery procedures are documented in
 The repository structure has been initialized locally. Website pages, content
 templates, validation, index generation, and deployment will be added in the
 following implementation steps.
+
+## Presentation originals and English editions
+
+Each archived discussion keeps its original `presentation.html`. English
+reading companions are edited in `presentation-en.md` and rendered to
+`presentation-en.html` by the same build command. They cover the original
+slides in order; source-language figures and interactive detail remain
+available in the original deck.
+
+`data/presentation-sources.json` records original SHA-256 hashes, slide counts,
+and verification provenance. The public source audit is
+[`docs/archive-audit.html`](docs/archive-audit.html). Do not label an existing
+English summary or a different deck as an English original. When an original
+is intentionally revised, review the companion before updating the source
+record. Build and validation reject source drift or missing English sections.

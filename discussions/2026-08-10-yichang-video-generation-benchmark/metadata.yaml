@@ -29,3 +29,4 @@ papers:
     note: Tests whether hidden dynamic state continues to evolve while it is not observed.
 external_videos: []
 slides: presentation.html
+slides_english: presentation-en.html

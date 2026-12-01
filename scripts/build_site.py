@@ -275,6 +275,7 @@ def render_markdown(source: str) -> tuple[str, str, bool]:
 
 def discussion_material_page(item: Discussion, source_path: Path) -> str:
     title, body, uses_mermaid = render_markdown(source_path.read_text(encoding="utf-8"))
+    english_link = '<a href="presentation-en.html">English reading edition</a>' if (source_path.parent / 'presentation-en.md').is_file() else ''
     mermaid = ""
     if uses_mermaid:
         mermaid = '''\n<script type="module">
@@ -293,7 +294,7 @@ def discussion_material_page(item: Discussion, source_path: Path) -> str:
 <body>
   <header class="site-header"><div class="nav-wrap">
     <a class="brand" href="../../">CausalVideoGroup</a>
-    <nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="presentation.html">Presentation</a><a href="summary.html">Summary</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a></nav>
+    <nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="presentation.html">Original presentation</a>{english_link}<a href="summary.html">Summary</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a></nav>
   </div></header>
   <main>
     <header class="page-header"><p class="eyebrow">{html.escape(item.date)} · {html.escape(item.leader_name)}</p><h1>{html.escape(title)}</h1><p class="lede">{html.escape(item.title)}</p></header>
@@ -341,6 +342,11 @@ def write_region(path: Path, name: str, content: str) -> None:
 
 
 def build(root: Path) -> None:
+    try:
+        from .build_english import build as build_english
+    except ImportError:
+        from build_english import build as build_english
+    build_english(root)
     discussions = load_discussions(root)
     projects = load_projects(root)
     leaders = load_people(root / "data" / "people.yaml")
@@ -447,7 +453,11 @@ def build(root: Path) -> None:
     ]
     urls.extend(f"{base}/projects/{item.slug}/" for item in projects)
     urls.extend(f"{base}/discussions/{item.directory}/" for item in discussions)
+    if (root / 'docs' / 'archive-audit.html').is_file():
+        urls.append(f'{base}/docs/archive-audit.html')
     for item in discussions:
+        if (root / 'discussions' / item.directory / 'presentation-en.html').is_file():
+            urls.append(f'{base}/discussions/{item.directory}/presentation-en.html')
         urls.extend(
             f"{base}/discussions/{item.directory}/{page}"
             for page in (

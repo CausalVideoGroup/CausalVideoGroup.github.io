@@ -51,3 +51,4 @@ papers:
     note: Controlled scaling study where visual fidelity is learned early but correct hidden state is learned late.
 external_videos: []
 slides: presentation.html
+slides_english: presentation-en.html

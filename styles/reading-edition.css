@@ -1,0 +1,17 @@
+.reading-contents { margin: 0 0 3rem; max-width: 900px; }
+.reading-contents summary { cursor: pointer; font-weight: 700; }
+.reading-contents ol { columns: 2 20rem; padding-left: 1.5rem; }
+.reading-contents li { break-inside: avoid; margin-bottom: .4rem; }
+.reading-edition { max-width: 1000px; }
+.reading-slide { padding: 2.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.reading-slide h2 { margin-top: 0; }
+.reading-slide figure { margin: 1.5rem 0; }
+.reading-slide img, .reading-slide video { display: block; max-width: 100%; height: auto; max-height: 720px; object-fit: contain; margin: 1rem auto; }
+.reading-slide figcaption, .source-links { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.reading-slide .equation { overflow-x: auto; padding: .75rem 0; }
+.reading-slide math { font-size: 1.1rem; }
+.reading-slide .katex { color: var(--ink); }
+.reading-slide .formula { overflow-x: auto; }
+.original-diagram { overflow-x: auto; }
+.original-diagram > svg { display: block; width: 100%; height: auto; max-height: 500px; color: var(--ink); }
+@media print { .site-header, .reading-contents, .site-footer { display: none; } .reading-slide { break-before: page; } body { background: white; } }

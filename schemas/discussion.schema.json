@@ -80,6 +80,7 @@
       }
     },
     "slides": { "type": "string" },
+    "slides_english": { "type": "string" },
     "recording": { "type": "string", "format": "uri" }
   }
 }
