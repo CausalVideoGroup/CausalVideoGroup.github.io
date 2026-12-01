@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Key References for Reinforcement Learning Alignment for Video Generation.">
+  <title>Key References · Reinforcement Learning Alignment for Video Generation · CausalVideoGroup</title>
+  <link rel="stylesheet" href="../../styles/main.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="../../">CausalVideoGroup</a>
+    <nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="presentation.html">Presentation</a><a href="summary.html">Summary</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a></nav>
+  </div></header>
+  <main>
+    <header class="page-header"><p class="eyebrow">2026-11-30 · Jinyuan Hu</p><h1>Key References</h1><p class="lede">Reinforcement Learning Alignment for Video Generation</p></header>
+    <article class="prose markdown-body"><p>Selected from Jinyuan Hu&#x27;s 2026-11-30 <a href="presentation.html">presentation</a>. Method descriptions and evidence boundaries below follow the supplied report; the full deck contains the broader bibliography.</p>
+<h2>1. InstructVideo: Instructing Video Diffusion Models with Human Feedback</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2312.12490">https://arxiv.org/abs/2312.12490</a></li>
+<li>Type: method</li>
+<li>Why important: Establishes an early route for adapting image-derived rewards to video generation.</li>
+<li>Role in this topic: Adds noise to real videos and uses truncated reward backpropagation during denoising.</li>
+<li>Main limitation: Frame-level image rewards provide limited evidence about temporal behavior.</li>
+<li>Discussion question: Which improvements survive evaluation by a motion-sensitive video critic?</li>
+</ul>
+<h2>2. VADER: Video Diffusion Alignment via Reward Gradients</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2407.08737">https://arxiv.org/abs/2407.08737</a></li>
+<li>Type: method</li>
+<li>Why important: Demonstrates how differentiable reward information can reduce the sample cost of video alignment.</li>
+<li>Role in this topic: Represents direct reward-gradient optimization with truncated backpropagation and memory-saving choices.</li>
+<li>Main limitation: Requires useful differentiable rewards and can exploit their weaknesses.</li>
+<li>Discussion question: How much temporal information is lost when only a few frames or steps contribute gradients?</li>
+</ul>
+<h2>3. VideoDPO: Omni-Preference Alignment for Video Diffusion Generation</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2412.14167">https://arxiv.org/abs/2412.14167</a></li>
+<li>Type: method</li>
+<li>Why important: Provides an offline video-preference alignment route without manual pair annotation.</li>
+<li>Role in this topic: Automatically constructs preferred/rejected video pairs and weights a diffusion preference objective.</li>
+<li>Main limitation: Automatic rankings inherit evaluator bias, and pairs reflect an older model distribution.</li>
+<li>Discussion question: Can higher preference scores coexist with less motion or reduced diversity?</li>
+</ul>
+<h2>4. Improving Video Generation with Human Feedback — VideoAlign / VideoReward</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2501.13918">https://arxiv.org/abs/2501.13918</a></li>
+<li>Type: method / benchmark</li>
+<li>Why important: Supplies video-specific preference data and separate visual-quality, motion-quality, and text-alignment reward signals.</li>
+<li>Role in this topic: Connects reward modeling with Flow-DPO, Flow-RWR, and reward-guided inference.</li>
+<li>Main limitation: Evaluation by the same reward model used for optimization is not independent human validation.</li>
+<li>Discussion question: Do gains transfer to unseen generators and independent temporal evaluations?</li>
+</ul>
+<h2>5. Flow-GRPO: Training Flow Matching Models via Online RL</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2505.05470">https://arxiv.org/abs/2505.05470</a></li>
+<li>Type: method</li>
+<li>Why important: Makes flow-model sampling compatible with online policy-gradient updates through an ODE-to-SDE construction.</li>
+<li>Role in this topic: Provides the Gaussian transition probabilities and group-relative optimization foundation.</li>
+<li>Main limitation: The original experiments described in the report are on images; rollout cost and terminal-reward credit remain issues for video.</li>
+<li>Discussion question: Which design choices transfer from image generation to long video trajectories?</li>
+</ul>
+<h2>6. DanceGRPO: Unleashing GRPO on Visual Generation</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2505.07818">https://arxiv.org/abs/2505.07818</a></li>
+<li>Type: method</li>
+<li>Why important: Demonstrates GRPO across diffusion and flow models, including large video generators.</li>
+<li>Role in this topic: Provides video evidence for online group-relative optimization and practical sampling choices.</li>
+<li>Main limitation: Video rollout remains expensive, and a shared video-level advantage gives coarse attribution.</li>
+<li>Discussion question: Do independent evaluators confirm improvements in motion and prompt adherence?</li>
+</ul>
+<h2>7. DenseDPO</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2506.03517">https://arxiv.org/abs/2506.03517</a></li>
+<li>Type: method</li>
+<li>Why important: Identifies a preference-learning bias toward videos that move less and therefore exhibit fewer artifacts.</li>
+<li>Role in this topic: Constructs related candidates from one source video and applies preferences to short temporal segments.</li>
+<li>Main limitation: Local preferences depend on pair construction and do not directly establish long-horizon consistency.</li>
+<li>Discussion question: How can preference data distinguish motion errors from a legitimate preference for stronger motion?</li>
+</ul>
+<h2>8. DiffusionNFT</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2509.16117">https://arxiv.org/abs/2509.16117</a></li>
+<li>Type: method</li>
+<li>Why important: Offers a forward-process regression alternative to stochastic-trajectory policy optimization.</li>
+<li>Role in this topic: Uses implicit positive and negative policies to attract high-reward samples and repel low-reward samples.</li>
+<li>Main limitation: The original experiments described in the report are on images; guidance compatibility and stability require attention in video adaptations.</li>
+<li>Discussion question: Does the efficiency advantage hold when sampling and critic costs are included?</li>
+</ul>
+<h2>9. PRFL</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2511.21541">https://arxiv.org/abs/2511.21541</a></li>
+<li>Type: method</li>
+<li>Why important: Moves reward computation into the noisy video latent space to avoid pixel decoding.</li>
+<li>Role in this topic: Reuses generator features for a reward head and applies truncated reward-gradient updates.</li>
+<li>Main limitation: A latent critic must remain meaningful across noise levels and changing generator distributions.</li>
+<li>Discussion question: Which motion and physical errors remain detectable without decoded video?</li>
+</ul>
+<h2>10. Reward Forcing</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2512.04678">https://arxiv.org/abs/2512.04678</a></li>
+<li>Type: method</li>
+<li>Why important: Connects reward feedback with distillation of streaming video generators.</li>
+<li>Role in this topic: Weights distillation gradients by reward and adds a compressed history mechanism.</li>
+<li>Main limitation: Reward-weighted distillation differs from explicit policy-gradient RL; long-horizon repetition and drift remain relevant tests.</li>
+<li>Discussion question: How much improvement comes from reward weighting versus the history mechanism?</li>
+</ul>
+<h2>11. AR-CoPO</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2603.17461">https://arxiv.org/abs/2603.17461</a></li>
+<li>Type: method</li>
+<li>Why important: Studies block-level credit assignment in few-step autoregressive video generation.</li>
+<li>Role in this topic: Branches candidates at a selected video block and uses their relative outcomes to update that block.</li>
+<li>Main limitation: The report describes a surrogate for policy probability and notes that reward gains need not translate into broad benchmark gains.</li>
+<li>Discussion question: Can block-local updates improve later consistency without suppressing diversity?</li>
+</ul>
+<h2>12. IsoVRBench</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2610.17234">https://arxiv.org/abs/2610.17234</a></li>
+<li>Type: benchmark</li>
+<li>Why important: Tests whether reward models respond to individual video properties through controlled corruptions.</li>
+<li>Role in this topic: Probes temporal-order sensitivity by shuffling or repeating frames while retaining much of their appearance.</li>
+<li>Main limitation: Sensitivity to synthetic corruptions is one evaluator property and does not establish reliability on all natural generation errors.</li>
+<li>Discussion question: Should a critic pass temporal-corruption tests before serving as an RL reward?</li>
+</ul>
+<h2>13. WorldCycle</h2>
+<ul>
+<li>Link: <a href="https://arxiv.org/abs/2608.04964">https://arxiv.org/abs/2608.04964</a></li>
+<li>Type: method</li>
+<li>Why important: Uses action-cycle consistency to obtain reward without a unique ground-truth future.</li>
+<li>Role in this topic: Extends generator alignment to interactive world models through reversible actions and repeated cycles.</li>
+<li>Main limitation: Cycle consistency alone does not establish general dynamics correctness for irreversible or ambiguous events.</li>
+<li>Discussion question: Which consistency rewards remain meaningful when the underlying action is not reversible?</li>
+</ul></article>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>© CausalVideoGroup</span><a href="./">Back to discussion</a></div></footer>
+</body>
+</html>

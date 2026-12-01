@@ -1,0 +1,55 @@
+title: "Reinforcement Learning Alignment for Video Generation"
+date: 2026-11-30
+topic_slug: video-generation-rl-alignment
+leader:
+  name: "Jinyuan Hu"
+  short_name: jinyuan
+status: after-meeting
+summary: >-
+  A survey of reinforcement learning alignment for video generators, covering
+  reward gradients, preference optimization, online policy gradients, and
+  reward-weighted regression, with a focus on reward reliability, credit
+  assignment, few-step models, and streaming generation.
+tags:
+  - video-generation
+  - reinforcement-learning
+  - preference-alignment
+  - reward-model
+  - streaming-generation
+  - video-distillation
+related_projects: []
+papers:
+  - title: "VADER: Video Diffusion Alignment via Reward Gradients"
+    url: https://arxiv.org/abs/2407.08737
+    role: method
+    note: Uses differentiable rewards and truncated backpropagation to align video diffusion models.
+  - title: "VideoDPO: Omni-Preference Alignment for Video Diffusion Generation"
+    url: https://arxiv.org/abs/2412.14167
+    role: method
+    note: Constructs automatic video preference pairs for offline alignment.
+  - title: "Improving Video Generation with Human Feedback"
+    url: https://arxiv.org/abs/2501.13918
+    role: method
+    note: Introduces VideoReward and flow-matching alignment methods with separate quality, motion, and text-alignment signals.
+  - title: "Flow-GRPO: Training Flow Matching Models via Online RL"
+    url: https://arxiv.org/abs/2505.05470
+    role: method
+    note: Provides the ODE-to-SDE policy-gradient foundation; the original experiments are on images.
+  - title: "DanceGRPO: Unleashing GRPO on Visual Generation"
+    url: https://arxiv.org/abs/2505.07818
+    role: method
+    note: Applies online GRPO across visual generation tasks, including large video models.
+  - title: "DiffusionNFT"
+    url: https://arxiv.org/abs/2509.16117
+    role: method
+    note: Uses forward-process regression with implicit positive and negative policies; the original experiments are on images.
+  - title: "Reward Forcing"
+    url: https://arxiv.org/abs/2512.04678
+    role: method
+    note: Integrates reward-weighted distillation into autoregressive streaming video generation.
+  - title: "IsoVRBench"
+    url: https://arxiv.org/abs/2610.17234
+    role: benchmark
+    note: Tests reward models through controlled video corruptions, including temporal-order changes.
+external_videos: []
+slides: presentation.html
