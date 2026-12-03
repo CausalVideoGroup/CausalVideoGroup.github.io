@@ -107,3 +107,17 @@ planned -> active -> published -> archived
 Metadata and every file published by this repository are public. Do not include
 unpublished proposals, private experiment plans, negative results intended for
 internal use, credentials, or access-controlled URLs.
+
+## Presentation languages
+
+Use `slides` for the unchanged original and `slides_english` for a separate
+English reading edition:
+
+```yaml
+slides: presentation.html
+slides_english: presentation-en.html
+```
+
+The editable companion is `presentation-en.md`. Its numbered sections must
+match the slide order and count in `data/presentation-sources.json`. An English
+summary is not an English presentation or proof of an author-supplied original.
