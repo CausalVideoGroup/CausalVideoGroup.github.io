@@ -30,6 +30,7 @@ class Discussion:
     summary: str
     tags: tuple[str, ...]
     related_projects: tuple[str, ...]
+    slides_english: str | None = None
 
 
 @dataclass(frozen=True)
@@ -111,6 +112,7 @@ def read_discussion_metadata(path: Path) -> Discussion:
         summary=scalar["summary"],
         tags=tuple(lists["tags"]),
         related_projects=tuple(lists["related_projects"]),
+        slides_english=scalar.get("slides_english") or None,
     )
 
 
@@ -275,7 +277,6 @@ def render_markdown(source: str) -> tuple[str, str, bool]:
 
 def discussion_material_page(item: Discussion, source_path: Path) -> str:
     title, body, uses_mermaid = render_markdown(source_path.read_text(encoding="utf-8"))
-    english_link = '<a href="presentation-en.html">English reading edition</a>' if (source_path.parent / 'presentation-en.md').is_file() else ''
     mermaid = ""
     if uses_mermaid:
         mermaid = '''\n<script type="module">
@@ -294,7 +295,7 @@ def discussion_material_page(item: Discussion, source_path: Path) -> str:
 <body>
   <header class="site-header"><div class="nav-wrap">
     <a class="brand" href="../../">CausalVideoGroup</a>
-    <nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="presentation.html">Original presentation</a>{english_link}<a href="summary.html">Summary</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a></nav>
+    <nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="summary.html">Summary</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a></nav>
   </div></header>
   <main>
     <header class="page-header"><p class="eyebrow">{html.escape(item.date)} · {html.escape(item.leader_name)}</p><h1>{html.escape(title)}</h1><p class="lede">{html.escape(item.title)}</p></header>
@@ -318,6 +319,46 @@ def build_discussion_materials(root: Path, discussions: list[Discussion]) -> Non
                 )
 
 
+def english_edition_link(item: Discussion, prefix: str) -> str:
+    if not item.slides_english:
+        return ""
+    url = f"{prefix}discussions/{item.directory}/{item.slides_english}"
+    return (
+        f'<a class="edition-link" href="{html.escape(url, quote=True)}" '
+        f'hreflang="en" lang="en" aria-label="English version: {html.escape(item.title, quote=True)}">English</a>'
+    )
+
+
+def build_discussion_language_options(root: Path, discussions: list[Discussion]) -> None:
+    """Expose both presentation editions on every discussion reading page."""
+    region_name = "presentation-language"
+    header = re.compile(r'(<header\b[^>]*class="[^"]*\bpage-header\b[^"]*"[^>]*>)(.*?)(</header>)', re.DOTALL)
+    for item in discussions:
+        if not item.slides_english:
+            continue
+        folder = root / "discussions" / item.directory
+        for page in sorted(folder.glob("*.html")):
+            if page.name == "presentation.html":
+                continue
+            current = ' aria-current="page"' if page.name == item.slides_english else ""
+            choices = (
+                '<nav class="language-options" aria-label="Presentation language">'
+                '<span class="language-options-label">Presentation language</span>'
+                '<a href="presentation.html" hreflang="zh-CN" lang="zh-CN">中文原版</a>'
+                f'<a href="{html.escape(item.slides_english, quote=True)}" hreflang="en" lang="en"{current}>English</a>'
+                '</nav>'
+            )
+            source = page.read_text(encoding="utf-8")
+            if START.format(name=region_name) in source:
+                rendered = replace_region(source, region_name, choices)
+            else:
+                region = f'\n{START.format(name=region_name)}\n{choices}\n{END.format(name=region_name)}\n'
+                rendered, count = header.subn(lambda match: match[1] + match[2].rstrip() + region + match[3], source, count=1)
+                if not count:
+                    raise ValueError(f"{page}: missing page header for presentation language choices")
+            page.write_text(rendered, encoding="utf-8")
+
+
 def discussion_card(item: Discussion, prefix: str) -> str:
     url = f"{prefix}discussions/{html.escape(item.directory)}/"
     return (
@@ -326,13 +367,14 @@ def discussion_card(item: Discussion, prefix: str) -> str:
         f'<h3>{html.escape(item.title)}</h3>'
         f'<p>{html.escape(item.summary)}</p>'
         f'<p><span class="tag">{html.escape(item.status)}</span> {tags_html(item.tags)}</p>'
-        f'<a class="card-link" href="{url}">Read discussion →</a>'
+        f'<div class="card-actions"><a class="card-link" href="{url}">Read discussion</a>'
+        f'{english_edition_link(item, prefix)}</div>'
         '</article>'
     )
 
 
 def project_card(item: Project, prefix: str) -> str:
-    return ('<article class="card">' f'<p class="meta">{html.escape(item.status)} · {html.escape(item.leader_name)}</p>' f'<h3>{html.escape(item.title)}</h3><p>{html.escape(item.summary)}</p>' f'<p>{tags_html(item.tags)}</p><a class="card-link" href="{prefix}projects/{html.escape(item.slug)}/">View project →</a></article>')
+    return ('<article class="card">' f'<p class="meta">{html.escape(item.status)} · {html.escape(item.leader_name)}</p>' f'<h3>{html.escape(item.title)}</h3><p>{html.escape(item.summary)}</p>' f'<p>{tags_html(item.tags)}</p><a class="card-link" href="{prefix}projects/{html.escape(item.slug)}/" hreflang="en">View project (English)</a></article>')
 
 
 def write_region(path: Path, name: str, content: str) -> None:
@@ -351,6 +393,7 @@ def build(root: Path) -> None:
     projects = load_projects(root)
     leaders = load_people(root / "data" / "people.yaml")
     build_discussion_materials(root, discussions)
+    build_discussion_language_options(root, discussions)
 
     recent = discussions[:3]
     home_content = (
@@ -382,11 +425,11 @@ def build(root: Path) -> None:
         led = [item for item in discussions if item.leader_short_name == short_name]
         owned = [item for item in projects if item.leader_short_name == short_name]
         links = "".join(
-            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.date)} · {html.escape(item.title)}</a></li>'
+            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.date)} · {html.escape(item.title)}</a> {english_edition_link(item, "../")}</li>'
             for item in led
         )
         project_links = "".join(
-            f'<li><a href="../projects/{html.escape(item.slug)}/">Project · {html.escape(item.title)}</a></li>'
+            f'<li><a href="../projects/{html.escape(item.slug)}/" hreflang="en">Project · {html.escape(item.title)} (English)</a></li>'
             for item in owned
         )
         detail = f"<ul>{project_links}{links}</ul>" if project_links or links else "<p>No published projects or discussions yet.</p>"
@@ -427,11 +470,11 @@ def build(root: Path) -> None:
     for tag in sorted(set(tag_map) | set(project_tag_map)):
         items = tag_map.get(tag, [])
         links = "".join(
-            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.title)}</a></li>'
+            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.title)}</a> {english_edition_link(item, "../")}</li>'
             for item in items
         )
         project_links = "".join(
-            f'<li><a href="../projects/{html.escape(item.slug)}/">Project · {html.escape(item.title)}</a></li>'
+            f'<li><a href="../projects/{html.escape(item.slug)}/" hreflang="en">Project · {html.escape(item.title)} (English)</a></li>'
             for item in project_tag_map.get(tag, [])
         )
         tag_cards.append(

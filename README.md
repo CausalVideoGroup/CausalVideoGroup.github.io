@@ -110,6 +110,12 @@ reading companions are edited in `presentation-en.md` and rendered to
 slides in order; source-language figures and interactive detail remain
 available in the original deck.
 
+Set `slides_english: presentation-en.html` in the discussion metadata. The
+build adds a **中文原版 / English** choice to each discussion reading page and
+direct English links to the homepage, archive, People, and Tags lists. These
+language controls are generated; do not edit their `GENERATED` regions.
+Project showcases currently use English as their original language.
+
 `data/presentation-sources.json` records original SHA-256 hashes, slide counts,
 and verification provenance. The public source audit is
 [`docs/archive-audit.html`](docs/archive-audit.html). Do not label an existing
