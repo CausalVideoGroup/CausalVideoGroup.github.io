@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four algorithm families and the reward, efficiency, and credit-assignment problems in video-generation RL alignment.">
+  <title>Reinforcement Learning Alignment for Video Generation · Topic Summary</title>
+  <link rel="stylesheet" href="../../styles/main.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="../../">CausalVideoGroup</a>
+    <nav class="site-nav" aria-label="Discussion navigation">
+      <a href="./">Overview</a><a href="presentation.html">Presentation</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a>
+    </nav>
+  </div></header>
+  <main>
+    <header class="page-header">
+      <p class="eyebrow">2026-11-30 · Jinyuan Hu</p>
+      <h1>Reinforcement Learning Alignment for Video Generation</h1>
+      <p class="lede">Video alignment depends jointly on how rewards are obtained, how they update the generator, and where credit is assigned across denoising steps, video time, and space.</p>
+      <div class="actions"><a class="button" href="presentation.html">Open full presentation</a></div>
+    </header>
+    <article class="prose">
+      <h2>Topic overview</h2>
+      <p>This summary follows Jinyuan Hu's November 30 presentation, <em>视频生成的强化学习对齐</em>, covering representative work from December 2023 through November 2026. Its main scope is post-training a video generator using rewards or preferences. Video-understanding RL, training an agent inside a video world model, and training an agent that calls a frozen generator are separate settings.</p>
+
+      <h2>Why now?</h2>
+      <p>Pretraining fits the video-data distribution without directly optimizing motion quality, prompt adherence, physics, identity, or long-horizon consistency. The report traces the shift from borrowed image rewards and offline preferences to video-specific critics and online flow-model alignment. Its later sections focus on cheaper optimization, reward models that remain reliable as the generator changes, and alignment of few-step and streaming models.</p>
+
+      <h2>Background</h2>
+      <p>For flow matching, a clean video latent and Gaussian noise are interpolated as <code>x_t = (1 − t)x_0 + tε</code>. Generation integrates a learned velocity from noise to data. The denoising MDP has state <code>(c, t, x_t)</code>, action equal to the next latent, and usually a terminal video-level reward.</p>
+      <p>A deterministic ODE sampler has no nondegenerate per-step action density for the usual policy-gradient update. Flow-GRPO constructs a stochastic SDE sampler with Gaussian transitions and computable probability ratios. Reward-gradient methods, preference losses, and forward-process regression use different optimization routes.</p>
+
+      <h2>Method landscape</h2>
+      <ol>
+        <li><strong>Reward gradients:</strong> InstructVideo and VADER differentiate through rewards and part of the sampling chain. Truncated backpropagation saves memory; latent reward models such as PRFL can avoid pixel decoding. Rewards must provide useful gradients.</li>
+        <li><strong>Preference optimization:</strong> VideoDPO and Flow-DPO learn from preferred and rejected videos using denoising or flow-matching error differences. DenseDPO controls the construction of pairs and introduces temporal preferences to address a bias toward less motion.</li>
+        <li><strong>Online policy gradients:</strong> Flow-GRPO supplies the ODE-to-SDE construction; DanceGRPO demonstrates the route on large video models. Group-relative rewards drive clipped policy updates, but rollout cost and coarse credit assignment remain obstacles.</li>
+        <li><strong>Reward-weighted regression:</strong> RWR weights a standard denoising or flow objective by sample quality. DiffusionNFT adds implicit positive and negative policies so low-reward samples can push the model away. Sampling need not store a full stochastic trajectory; guidance compatibility and stability remain design questions.</li>
+      </ol>
+
+      <h2>Core technical ideas</h2>
+      <p><strong>Rewards and optimizers are separate components.</strong> VideoAlign provides a critic with distinct visual-quality, motion-quality, and text-alignment signals. A critic can support preference construction, online RL, or sample selection; these uses do not establish the same capability. Flow-GRPO and the original DiffusionNFT contribute algorithmic foundations with image experiments, while DanceGRPO supplies video evidence.</p>
+      <p><strong>Efficiency and attribution interact.</strong> Training fewer denoising steps reduces cost, but the sampled step and its noise scale can affect reward comparisons. Controlled branching makes candidates differ at one step or video block; temporal preferences, VLM attribution, and geometric rewards offer other ways to localize improvements. Reward Forcing places rewards inside streaming distillation, while AR-CoPO studies block-level branching.</p>
+      <p><strong>The frontier extends beyond one optimizer.</strong> The report groups later work around joint distillation and alignment, rewards that adapt to the generator, checklist-based judging, controlled evaluator tests, spatial and 3D credit, inference-time search, action-conditioned world models, and audio-video or agent systems. Whether the generator, critic, sampling procedure, or agent changes must be stated explicitly.</p>
+
+      <h2>Failure cases</h2>
+      <p>Optimizing an evaluator can increase its score while reducing motion or diversity. A critic trained on older generators may misrank newer outputs, and an image-oriented critic may miss frame order or dynamics. One terminal score cannot identify the responsible denoising step, temporal segment, or spatial region. Short single-shot results leave long-video drift, repetition, multi-shot continuity, and compositional physics unresolved.</p>
+      <p>Training-reward gains need independent evaluation. The report explicitly distinguishes VideoReward-based comparisons from independent human judgments, image-only algorithm experiments from video experiments, reward-weighted distillation from policy-gradient RL, and frozen-generator agent training from generator alignment.</p>
+
+      <h2>Connections to our research</h2>
+      <p>The <a href="../2026-07-13-yifan-forcing-ar-video-distillation/">autoregressive distillation discussion</a> supplies the streaming backbone context, and <a href="../2026-07-20-jinyuan-multi-shot-video-generation/">multi-shot generation</a> exposes the long-horizon credit problem. The <a href="../2026-08-10-yichang-video-generation-benchmark/">video evaluation discussion</a> motivates independent tests of geometry and world consistency, while <a href="../2026-08-24-yuxin-physics-consistent-video-generation/">physics-consistent generation</a> connects learned critics with measurable physical rewards.</p>
+
+      <h2>Research-quality prompts</h2>
+      <div class="callout"><strong>Central claim:</strong> The report locates video-alignment bottlenecks in rewards, optimization cost, and credit assignment; changing an optimizer alone does not resolve all three.</div>
+      <div class="callout"><strong>Hidden assumption:</strong> A reward model's ranking remains meaningful on the evolving generator distribution and is sensitive to the temporal behavior being optimized.</div>
+      <div class="callout"><strong>Failure boundary:</strong> Strong short-video proxy scores do not establish motion diversity, physical correctness, or long-horizon and multi-shot consistency.</div>
+      <div class="callout"><strong>Connection:</strong> Streaming distillation, multi-shot memory, and physics evaluation need reward signals that can attribute errors and survive distribution change.</div>
+      <div class="callout"><strong>Concrete experiment:</strong> Apply the report's controlled-corruption test to a fixed video set: shuffle or repeat frames while preserving appearance, then check whether the training critic and an independent evaluator rank the original higher.</div>
+      <div class="callout"><strong>Discussion seed:</strong> When a training reward improves, what independent evidence would show that temporal behavior improved too?</div>
+
+      <h2>Open questions</h2>
+      <ol>
+        <li>Which rewards detect temporal order and physical state changes beyond frame-level appearance?</li>
+        <li>How should algorithm comparisons match rollout compute, critic cost, sampling steps, and guidance?</li>
+        <li>When does a latent critic save compute without losing the evidence needed to evaluate motion?</li>
+        <li>Can localized preferences or controlled branching preserve motion and improve credit assignment?</li>
+        <li>How can a critic adapt during RL while retaining an independent measure of progress?</li>
+        <li>Which few-step alignment objectives remain compatible with the deployed sampler and guidance?</li>
+        <li>How do short-video rewards behave over longer rollouts, revisits, and shot transitions?</li>
+      </ol>
+
+      <h2>Possible comparison</h2>
+      <p>A public-method comparison suggested by the report is to evaluate the same unaligned and aligned samples with a training critic, an independent judge, controlled temporal corruptions, and motion/diversity measures. Reporting these alongside generation and reward-computation cost would reveal whether higher reward tracks the desired behavior.</p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>© CausalVideoGroup</span><a href="./">Discussion overview</a></div></footer>
+</body>
+</html>
