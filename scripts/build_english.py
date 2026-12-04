@@ -146,6 +146,12 @@ def validate_sources(root: Path):
             errors.append(str(error))
         if not (folder / entry['english_page']).is_file():
             errors.append(f'{folder}: missing rendered English edition')
+        if entry.get('english_presentation'):
+            try:
+                from .build_english_slides import validate_deck
+            except ImportError:
+                from build_english_slides import validate_deck
+            errors.extend(validate_deck(root, entry))
     return errors
 
 
@@ -187,12 +193,18 @@ def build(root: Path):
             _, body, _ = render_markdown(text)
             articles.append(f'<section class="reading-slide" id="slide-{number}"><p class="eyebrow">Slide {number} / {len(slides)}</p><h2>{html.escape(title)}</h2>{body}{slide_evidence(original_slide, number)}</section>')
         page = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(item.title)} · English reading edition</title><meta name="description" content="English reading edition of all {len(slides)} slides from {html.escape(item.leader_name, quote=True)}'s {item.date} presentation."><link rel="stylesheet" href="../../styles/main.css">{equation_style}<link rel="stylesheet" href="../../styles/reading-edition.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(item.title)} · English reading notes</title><meta name="description" content="English reading edition of all {len(slides)} slides from {html.escape(item.leader_name, quote=True)}'s {item.date} presentation."><link rel="stylesheet" href="../../styles/main.css">{equation_style}<link rel="stylesheet" href="../../styles/reading-edition.css"></head>
 <body><header class="site-header"><div class="nav-wrap"><a class="brand" href="../../">CausalVideoGroup</a><nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="presentation.html" hreflang="zh-CN">Oral</a><a href="summary.html">Summary</a><a href="references.html">References</a></nav></div></header>
-<main><header class="page-header"><p class="eyebrow">{item.date} · {html.escape(item.leader_name)}</p><h1>{html.escape(item.title)}</h1><p class="lede">English reading edition · {len(slides)} slides</p><p>This companion provides an English reading of every slide, consolidating repeated explanatory notes. Original figures, equations, media, and source links are retained; figure labels keep their source language. Interactive glossaries, detailed speaker-note and evidence overlays, and appendix hover tables remain in the original Chinese presentation. This is a translated companion, not an author-supplied original.</p><p><a href="presentation.html">Open the unchanged original presentation</a> · <a href="../../docs/archive-audit.html">Source verification record</a></p></header><details class="reading-contents"><summary>Contents · all {len(slides)} slides</summary>{toc}</details><article class="prose reading-edition">{''.join(articles)}</article></main>
+<main><header class="page-header"><p class="eyebrow">{item.date} · {html.escape(item.leader_name)}</p><h1>{html.escape(item.title)}</h1><p class="lede">English reading notes · {len(slides)} slides</p><p>This companion provides an English reading of every slide, consolidating repeated explanatory notes. Original figures, equations, media, and source links are retained; figure labels keep their source language. Use the English slide presentation for keyboard navigation, interactive glossaries, detailed notes, and evidence overlays. This page is a separate reading companion.</p><p><a href="../../docs/archive-audit.html">Source verification record</a></p></header><details class="reading-contents"><summary>Contents · all {len(slides)} slides</summary>{toc}</details><article class="prose reading-edition">{''.join(articles)}</article></main>
 <footer class="site-footer"><div class="site-footer-inner"><span>© CausalVideoGroup</span><a href="./">Discussion overview</a></div></footer></body></html>
 '''
         (folder / entry['english_page']).write_text(page, encoding='utf-8')
+        if entry.get('english_presentation'):
+            try:
+                from .build_english_slides import build_deck
+            except ImportError:
+                from build_english_slides import build_deck
+            build_deck(root, entry)
 
 
 if __name__ == '__main__':

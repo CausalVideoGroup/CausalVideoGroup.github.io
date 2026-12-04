@@ -1,5 +1,5 @@
 {
-  "audit_date": "2026-12-03",
+  "audit_date": "2026-12-04",
   "scope": "Archived discussion presentations; original files are preserved without translation edits.",
   "entries": [
     {
@@ -8,10 +8,12 @@
       "original_sha256": "36d8c27b3212af6b7abc13a71b24c056324f9da6d04ecf0a6212baff69bb6e5d",
       "slide_count": 46,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "external-byte-match",
       "baseline_commit": "0db69ff",
-      "external_filename": "视频生成RL对齐_汇报.html"
+      "external_filename": "视频生成RL对齐_汇报.html",
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     },
     {
       "directory": "2026-10-26-yuxin-multi-agent-world-models",
@@ -19,10 +21,12 @@
       "original_sha256": "cdbffdddf229f171ff86028820c4b8278ef82404ab29c91eff4753415aee0426",
       "slide_count": 43,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "repository-baseline",
       "baseline_commit": "0db69ff",
-      "external_filename": null
+      "external_filename": null,
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     },
     {
       "directory": "2026-10-12-yichang-video-reasoning",
@@ -30,10 +34,12 @@
       "original_sha256": "e6f91b0bc7f80e32fb4997e6d5269342c5103f06ee6a1c056c92b8181fd5051d",
       "slide_count": 39,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "repository-baseline",
       "baseline_commit": "0db69ff",
-      "external_filename": null
+      "external_filename": null,
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     },
     {
       "directory": "2026-09-28-peiyuan-video-editing-frontiers",
@@ -41,10 +47,12 @@
       "original_sha256": "94c30931a31abf3a84b5f896a0e839215e5139233fa592a427da8341ccc35297",
       "slide_count": 42,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "repository-baseline",
       "baseline_commit": "0db69ff",
-      "external_filename": null
+      "external_filename": null,
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     },
     {
       "directory": "2026-08-24-yuxin-physics-consistent-video-generation",
@@ -52,10 +60,12 @@
       "original_sha256": "741254449bee4bcaf4ac6be9c8e5ed55753e46fcf139f3a7e280aa7de02883f2",
       "slide_count": 29,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "repository-baseline",
       "baseline_commit": "0db69ff",
-      "external_filename": null
+      "external_filename": null,
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     },
     {
       "directory": "2026-08-10-yichang-video-generation-benchmark",
@@ -63,10 +73,12 @@
       "original_sha256": "7bf231cc1baa7fc4453fa1cb91dff405d41de159c7886817b1c3ca579ac05a5c",
       "slide_count": 21,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "repository-baseline",
       "baseline_commit": "0db69ff",
-      "external_filename": null
+      "external_filename": null,
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     },
     {
       "directory": "2026-07-20-jinyuan-multi-shot-video-generation",
@@ -74,10 +86,12 @@
       "original_sha256": "079c5ed8174850a516a77c1d3fc34c4ae0343bd416d87d8131d67f777ec32a98",
       "slide_count": 30,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "repository-baseline",
       "baseline_commit": "0db69ff",
-      "external_filename": null
+      "external_filename": null,
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     },
     {
       "directory": "2026-07-13-yifan-forcing-ar-video-distillation",
@@ -85,10 +99,12 @@
       "original_sha256": "0ceb6a228f355e318674043729a0e7baf9b31150dab8817fadaf2be22f9ca57b",
       "slide_count": 28,
       "english_source": "presentation-en.md",
-      "english_page": "presentation-en.html",
+      "english_page": "reading-en.html",
       "verification": "repository-baseline",
       "baseline_commit": "0db69ff",
-      "external_filename": null
+      "external_filename": null,
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
     }
   ]
 }

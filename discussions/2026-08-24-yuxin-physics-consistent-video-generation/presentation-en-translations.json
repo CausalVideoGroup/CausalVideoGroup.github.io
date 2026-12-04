@@ -1,0 +1,3620 @@
+{
+  "version": 1,
+  "translation_method": "English localization of the original slide HTML and UI strings; original layout, assets, and interaction code retained.",
+  "sources": [
+    {
+      "source": "presentation.html",
+      "output": "presentation-en.html",
+      "sha256": "741254449bee4bcaf4ac6be9c8e5ed55753e46fcf139f3a7e280aa7de02883f2",
+      "patches": [
+        {
+          "start": 28,
+          "end": 33,
+          "source": "zh-CN",
+          "english": "en"
+        },
+        {
+          "start": 175,
+          "end": 235,
+          "source": "物理一致性视频生成：谁在教生成模型物理？",
+          "english": "Physically consistent video generation: Who teaches generative models physics?"
+        },
+        {
+          "start": 247,
+          "end": 307,
+          "source": "物理一致性视频生成｜谁在教生成模型物理？",
+          "english": "Physics-consistent video generation · English presentation"
+        },
+        {
+          "start": 29811,
+          "end": 29838,
+          "source": "物理一致性视频生成",
+          "english": "Physics-consistent video generation"
+        },
+        {
+          "start": 30029,
+          "end": 30044,
+          "source": "物理一致性",
+          "english": "Physics-consistent video "
+        },
+        {
+          "start": 30050,
+          "end": 30062,
+          "source": "视频生成",
+          "english": "generation"
+        },
+        {
+          "start": 30109,
+          "end": 30208,
+          "source": "谁在教生成模型物理？从外部模拟、显式控制，到训练内化与推理时修正。",
+          "english": "Who is teaching generative models physics? From external simulation and explicit control to internalization through training and correction at inference time."
+        },
+        {
+          "start": 30348,
+          "end": 30390,
+          "source": "状态、规律与生成的关系示意图",
+          "english": "Diagram of how state, rules, and generation relate"
+        },
+        {
+          "start": 30573,
+          "end": 30589,
+          "source": "状态 × 规律",
+          "english": "State × rules"
+        },
+        {
+          "start": 30593,
+          "end": 30603,
+          "source": "→ 未来",
+          "english": "→ Future"
+        },
+        {
+          "start": 30871,
+          "end": 31063,
+          "source": "开场不把这场分享包装成一条从旧到新的单向路线。核心问题是：生成视频里的物体运动、交互和状态变化，怎样才算遵守真实世界的物理规律？",
+          "english": "Avoid framing the talk at the outset as a one-way progression from older to newer work. The central question is: when do object motion, interactions, and state changes in generated videos obey real-world physical laws?"
+        },
+        {
+          "start": 31081,
+          "end": 31303,
+          "source": "全场反复追问两件事：物理知识究竟位于生成器、输入条件、辅助模块还是推理系统；方法是在服从一个已给定的运动结果，还是能从力、质量、材料等条件推断未来。",
+          "english": "Return to two questions throughout: where the physical knowledge resides—in the generator, the input conditions, an auxiliary module, or the reasoning system; and whether the method follows a given motion outcome or infers the future from conditions such as force, mass, and material."
+        },
+        {
+          "start": 31587,
+          "end": 31629,
+          "source": "漂亮的视频，不等于正确的世界",
+          "english": "A realistic image does not establish a correct world"
+        },
+        {
+          "start": 31784,
+          "end": 31826,
+          "source": "漂亮的视频，不等于正确的世界",
+          "english": "A realistic image does not establish a correct world"
+        },
+        {
+          "start": 31860,
+          "end": 31950,
+          "source": "单帧可以逼真，连续演化仍可能违背重力、接触、守恒与材料响应。",
+          "english": "Individual frames can look realistic while the continuous evolution still violates gravity, contact, conservation, and material response."
+        },
+        {
+          "start": 32196,
+          "end": 32208,
+          "source": "重力失效",
+          "english": "Gravity fails"
+        },
+        {
+          "start": 32215,
+          "end": 32263,
+          "source": "落体突然悬停、上升或加速度漂移。",
+          "english": "A falling object suddenly hovers, rises, or shows drifting acceleration."
+        },
+        {
+          "start": 32536,
+          "end": 32548,
+          "source": "碰撞失真",
+          "english": "Collision distortion"
+        },
+        {
+          "start": 32555,
+          "end": 32609,
+          "source": "接触后方向、速度或形变没有因果响应。",
+          "english": "Direction, speed, or deformation does not respond causally after contact."
+        },
+        {
+          "start": 32862,
+          "end": 32877,
+          "source": "质量不守恒",
+          "english": "Violation of mass conservation"
+        },
+        {
+          "start": 32884,
+          "end": 32938,
+          "source": "液体或物体凭空增减、分裂后体积异常。",
+          "english": "Liquid or objects appear or disappear out of nowhere, or have abnormal volume after splitting."
+        },
+        {
+          "start": 33209,
+          "end": 33230,
+          "source": "穿透与接触错位",
+          "english": "Interpenetration and misaligned contact"
+        },
+        {
+          "start": 33237,
+          "end": 33288,
+          "source": "物体越过边界，却没有遮挡或反作用。",
+          "english": "The object crosses the boundary, but there is no occlusion or reaction."
+        },
+        {
+          "start": 33564,
+          "end": 33582,
+          "source": "支撑关系消失",
+          "english": "The support relation disappears"
+        },
+        {
+          "start": 33589,
+          "end": 33640,
+          "source": "人体或物体失去支撑后仍维持原动作。",
+          "english": "A person or object continues its original motion after losing support."
+        },
+        {
+          "start": 33724,
+          "end": 33742,
+          "source": "第一道分界：",
+          "english": "First distinction:"
+        },
+        {
+          "start": 33751,
+          "end": 33841,
+          "source": "时间平滑与外观连续，是物理一致性的必要基础，但不是充分证据。",
+          "english": "Temporal smoothness and appearance continuity are necessary for physical consistency, but they are insufficient as evidence."
+        },
+        {
+          "start": 34146,
+          "end": 34323,
+          "source": "这页用五类失败建立直觉。强调“看起来连续”并不能证明物理正确：插值可以很平滑，但运动方向、接触响应或守恒关系仍然错误。",
+          "english": "This slide uses five types of failure to build intuition. Emphasize that “looking continuous” does not establish physical correctness: interpolation can be smooth while motion direction, contact response, or conservation relationships remain wrong."
+        },
+        {
+          "start": 34341,
+          "end": 34491,
+          "source": "这五个抽象示意只用于建立失败类型；后续方法页再讨论约束位置与证据强度，不把单个定性案例当作定量结论。",
+          "english": "These five abstract illustrations serve only to establish failure types. Later method slides discuss where constraints are applied and how strong the evidence is, without treating individual qualitative examples as quantitative conclusions."
+        },
+        {
+          "start": 34832,
+          "end": 34859,
+          "source": "什么是物理一致性？",
+          "english": "What physical consistency means"
+        },
+        {
+          "start": 34998,
+          "end": 35025,
+          "source": "什么是物理一致性？",
+          "english": "What physical consistency means"
+        },
+        {
+          "start": 35143,
+          "end": 35167,
+          "source": "生成视频中的物体",
+          "english": "Objects in the generated video"
+        },
+        {
+          "start": 35175,
+          "end": 35181,
+          "source": "运动",
+          "english": "Motion"
+        },
+        {
+          "start": 35201,
+          "end": 35213,
+          "source": "相互作用",
+          "english": "Interaction"
+        },
+        {
+          "start": 35222,
+          "end": 35225,
+          "source": "和",
+          "english": "and"
+        },
+        {
+          "start": 35233,
+          "end": 35245,
+          "source": "状态变化",
+          "english": "State changes"
+        },
+        {
+          "start": 35254,
+          "end": 35296,
+          "source": "，应符合真实世界的物理规律。",
+          "english": ", should follow real-world physical laws."
+        },
+        {
+          "start": 35354,
+          "end": 35378,
+          "source": "我们评的是演化：",
+          "english": "We evaluate how things evolve:"
+        },
+        {
+          "start": 35387,
+          "end": 35456,
+          "source": "给定状态与条件，后续变化是否可由合理机制解释。",
+          "english": "Given the state and conditions, can the subsequent changes be explained by a plausible mechanism?"
+        },
+        {
+          "start": 35547,
+          "end": 35556,
+          "source": "运动学",
+          "english": "Kinematics"
+        },
+        {
+          "start": 35566,
+          "end": 35593,
+          "source": "位置、速度、加速度",
+          "english": "Position, velocity, acceleration"
+        },
+        {
+          "start": 35673,
+          "end": 35682,
+          "source": "动力学",
+          "english": "Dynamics"
+        },
+        {
+          "start": 35692,
+          "end": 35719,
+          "source": "力、质量、接触响应",
+          "english": "Forces, mass, and contact response"
+        },
+        {
+          "start": 35789,
+          "end": 35804,
+          "source": "守恒与约束",
+          "english": "Conservation and constraints"
+        },
+        {
+          "start": 35814,
+          "end": 35847,
+          "source": "质量、动量、能量、边界",
+          "english": "Mass, momentum, energy, boundaries"
+        },
+        {
+          "start": 35920,
+          "end": 35932,
+          "source": "材料与场",
+          "english": "Materials and Fields"
+        },
+        {
+          "start": 35942,
+          "end": 35978,
+          "source": "刚体、流体、弹塑性、光热",
+          "english": "Rigid bodies, fluids, elastoplasticity, light and heat"
+        },
+        {
+          "start": 36328,
+          "end": 36502,
+          "source": "定义保持朴素：我们不是重新发明物理，也不要求每段开放世界视频都能写出完整方程。判断对象是“演化是否与真实规律相容”。",
+          "english": "Keep the definition simple: we are neither reinventing physics nor requiring a full set of equations for every open-world video. The criterion is “whether the evolution is consistent with real-world laws.”"
+        },
+        {
+          "start": 36520,
+          "end": 36723,
+          "source": "右侧四类只是举例说明涉及的规律范围，不是能力层级。当前多数可定量研究集中在运动学和牛顿刚体；材料、流体、光热更常依赖人或 VLM 的定性判断。",
+          "english": "The four categories on the right only illustrate the range of physical laws involved and imply no capability hierarchy. Most current quantitative studies focus on kinematics and Newtonian rigid-body dynamics; materials, fluids, light, and heat more often rely on qualitative judgments from humans or VLMs."
+        },
+        {
+          "start": 37003,
+          "end": 37033,
+          "source": "谁在教生成模型物理？",
+          "english": "Multiple sources and locations of physical knowledge"
+        },
+        {
+          "start": 37182,
+          "end": 37212,
+          "source": "谁在教生成模型物理？",
+          "english": "Multiple sources and locations of physical knowledge"
+        },
+        {
+          "start": 37246,
+          "end": 37350,
+          "source": "不是一条“外部 → 内部”的替代史，而是多种知识来源与作用位置持续扩展。",
+          "english": "The range of knowledge sources and where they are used has continued to expand, rather than following a history of replacement from “external → internal”."
+        },
+        {
+          "start": 37426,
+          "end": 37450,
+          "source": "模拟器与显式状态",
+          "english": "Simulator and explicit state"
+        },
+        {
+          "start": 37460,
+          "end": 37511,
+          "source": "先算状态和轨迹，再交给生成器渲染。",
+          "english": "Compute the state and trajectory first, then pass them to the generator for rendering."
+        },
+        {
+          "start": 37617,
+          "end": 37641,
+          "source": "VLM / 学习式动力学",
+          "english": "VLM / Learned dynamics"
+        },
+        {
+          "start": 37651,
+          "end": 37702,
+          "source": "计划运动、预测轨迹、提供训练监督。",
+          "english": "Plan motion, predict trajectories, and provide training supervision."
+        },
+        {
+          "start": 37808,
+          "end": 37833,
+          "source": "数据、表征与 reward",
+          "english": "Data, Representations, and reward"
+        },
+        {
+          "start": 37843,
+          "end": 37894,
+          "source": "通过训练或 post-training 改变生成权重。",
+          "english": "Changes the generator weights through training or post-training."
+        },
+        {
+          "start": 37998,
+          "end": 38022,
+          "source": "搜索、引导与修正",
+          "english": "Search, guidance, and correction"
+        },
+        {
+          "start": 38032,
+          "end": 38080,
+          "source": "推理时从已有分布中找更合理结果。",
+          "english": "Search the existing distribution at inference time for more plausible results."
+        },
+        {
+          "start": 38213,
+          "end": 38228,
+          "source": "位置问题：",
+          "english": "Position question:"
+        },
+        {
+          "start": 38237,
+          "end": 38309,
+          "source": "物理知识在生成器、辅助模块、输入，还是推理系统？",
+          "english": "Is physical knowledge in the generator, an auxiliary module, the input, or the inference system?"
+        },
+        {
+          "start": 38355,
+          "end": 38370,
+          "source": "证据问题：",
+          "english": "Question about the evidence:"
+        },
+        {
+          "start": 38379,
+          "end": 38448,
+          "source": "模型在服从给定结果，还是根据物理条件推断结果？",
+          "english": "Is the model following a specified outcome or inferring it from the physical conditions?"
+        },
+        {
+          "start": 38744,
+          "end": 38946,
+          "source": "这页是全场地图。四条路线可以同时存在于一个系统中，例如 PhyCo 同时使用模拟数据、显式属性图和 VLM reward；因此不能只按年份或“显式/隐式”二分。",
+          "english": "This slide maps the whole talk. The four approaches can coexist in a single system. For example, PhyCo uses simulation data, explicit attribute maps, and VLM reward together. A classification based only on year or a binary “explicit/implicit” split is therefore insufficient."
+        },
+        {
+          "start": 38964,
+          "end": 39102,
+          "source": "后面每篇核心方法都用同一套“谁变了”标记，避免把系统输出提升误写为生成模型权重获得了新知识。",
+          "english": "The main method in each subsequent paper uses the same “what changed” labels to avoid mistaking improvements in system output for new knowledge acquired by the generator’s weights."
+        },
+        {
+          "start": 39429,
+          "end": 39477,
+          "source": "物理知识可以从哪里进入生成系统？",
+          "english": "Knowledge source by entry stage"
+        },
+        {
+          "start": 39627,
+          "end": 39675,
+          "source": "物理知识可以从哪里进入生成系统？",
+          "english": "Knowledge source by entry stage"
+        },
+        {
+          "start": 39786,
+          "end": 39821,
+          "source": "知识来源 ↓ / 进入阶段 →",
+          "english": "Knowledge source ↓ / Stage of introduction →"
+        },
+        {
+          "start": 39830,
+          "end": 39845,
+          "source": "生成前规划",
+          "english": "Planning before generation"
+        },
+        {
+          "start": 39854,
+          "end": 39876,
+          "source": "训练 / post-training",
+          "english": "Training / post-training"
+        },
+        {
+          "start": 39885,
+          "end": 39900,
+          "source": "生成中控制",
+          "english": "Control during generation"
+        },
+        {
+          "start": 39909,
+          "end": 39933,
+          "source": "推理后评价 / 修正",
+          "english": "Post-inference evaluation / correction"
+        },
+        {
+          "start": 40007,
+          "end": 40031,
+          "source": "模拟器与显式状态",
+          "english": "Simulator and explicit state"
+        },
+        {
+          "start": 40052,
+          "end": 40069,
+          "source": "初态 → 轨迹",
+          "english": "Initial state → trajectory"
+        },
+        {
+          "start": 40090,
+          "end": 40111,
+          "source": "模拟数据 / 属性",
+          "english": "Simulation data / attributes"
+        },
+        {
+          "start": 40173,
+          "end": 40188,
+          "source": "重建再模拟",
+          "english": "Reconstruct, then simulate"
+        },
+        {
+          "start": 40221,
+          "end": 40245,
+          "source": "VLM / 视频理解模型",
+          "english": "VLM / Video understanding model"
+        },
+        {
+          "start": 40266,
+          "end": 40284,
+          "source": "事件与粗轨迹",
+          "english": "Events and coarse trajectories"
+        },
+        {
+          "start": 40305,
+          "end": 40320,
+          "source": "表征 / reward",
+          "english": "Representation / reward"
+        },
+        {
+          "start": 40343,
+          "end": 40361,
+          "source": "提示与 guidance",
+          "english": "Prompts and guidance"
+        },
+        {
+          "start": 40431,
+          "end": 40452,
+          "source": "真实或模拟视频",
+          "english": "Real or simulated video"
+        },
+        {
+          "start": 40558,
+          "end": 40576,
+          "source": "真实未来参照",
+          "english": "Actual future as reference"
+        },
+        {
+          "start": 40609,
+          "end": 40630,
+          "source": "人类与模型反馈",
+          "english": "Human and model feedback"
+        },
+        {
+          "start": 40653,
+          "end": 40665,
+          "source": "规则描述",
+          "english": "Rule description"
+        },
+        {
+          "start": 40717,
+          "end": 40729,
+          "source": "在线选择",
+          "english": "Online selection"
+        },
+        {
+          "start": 40750,
+          "end": 40765,
+          "source": "排序与重试",
+          "english": "Ranking and retries"
+        },
+        {
+          "start": 40798,
+          "end": 40819,
+          "source": "可测量物理规律",
+          "english": "Measurable physical laws"
+        },
+        {
+          "start": 40842,
+          "end": 40854,
+          "source": "方程先验",
+          "english": "Equation Prior"
+        },
+        {
+          "start": 40911,
+          "end": 40923,
+          "source": "约束引导",
+          "english": "Constraint guidance"
+        },
+        {
+          "start": 40944,
+          "end": 40956,
+          "source": "定律残差",
+          "english": "Physical-law residual"
+        },
+        {
+          "start": 41080,
+          "end": 41107,
+          "source": "没有单一最优入口：",
+          "english": "No single best entry point:"
+        },
+        {
+          "start": 41116,
+          "end": 41203,
+          "source": "关键是约束位于哪里、推理依赖什么，以及它能提供多强的保证。",
+          "english": "What matters is where the constraints reside, what reasoning depends on, and how strong a guarantee it can provide."
+        },
+        {
+          "start": 41466,
+          "end": 41610,
+          "source": "这个矩阵是后续内容的坐标系。它刻意允许同一论文占多个格子，因为真实系统经常同时使用多种监督接口。",
+          "english": "This matrix organizes the material that follows. It deliberately allows a paper to occupy multiple cells because real systems often use several supervision interfaces at once."
+        },
+        {
+          "start": 41628,
+          "end": 41790,
+          "source": "矩阵不是成熟度排行榜。“更靠近模型内部”不自动更先进；外部模拟可能更可验证，训练内化则可能更开放但保证更弱。",
+          "english": "The matrix does not rank maturity. Being “closer to the model’s internals” does not automatically make an approach more advanced. External simulation may be more verifiable, while internalizing knowledge through training may be more open-ended but offer weaker guarantees."
+        },
+        {
+          "start": 42107,
+          "end": 42152,
+          "source": "阅读每种方法时，我们检查什么？",
+          "english": "Audit each component and each claim"
+        },
+        {
+          "start": 42298,
+          "end": 42343,
+          "source": "阅读每种方法时，我们检查什么？",
+          "english": "Audit each component and each claim"
+        },
+        {
+          "start": 42511,
+          "end": 42520,
+          "source": "生成器",
+          "english": "Generator"
+        },
+        {
+          "start": 42530,
+          "end": 42566,
+          "source": "权重或建模对象是否改变？",
+          "english": "Do the weights or what is being modeled change?"
+        },
+        {
+          "start": 42620,
+          "end": 42632,
+          "source": "辅助模块",
+          "english": "Auxiliary module"
+        },
+        {
+          "start": 42642,
+          "end": 42682,
+          "source": "动力学、VLM、reward 是否另训？",
+          "english": "Are the dynamics, VLM, and reward trained separately?"
+        },
+        {
+          "start": 42746,
+          "end": 42752,
+          "source": "输入",
+          "english": "Input"
+        },
+        {
+          "start": 42762,
+          "end": 42804,
+          "source": "需要轨迹、力、材料或真值吗？",
+          "english": "Do we need trajectories, forces, materials, or ground truth?"
+        },
+        {
+          "start": 42870,
+          "end": 42876,
+          "source": "推理",
+          "english": "Reasoning"
+        },
+        {
+          "start": 42886,
+          "end": 42925,
+          "source": "是否增加采样、搜索或修正？",
+          "english": "Does it add sampling, search, or correction?"
+        },
+        {
+          "start": 42999,
+          "end": 43014,
+          "source": "证据阶梯：",
+          "english": "Evidence ladder:"
+        },
+        {
+          "start": 43023,
+          "end": 43125,
+          "source": "案例 / VLM 分数 → 可测规律 → 参数外推 → 单变量干预 → 跨外观机制稳定。",
+          "english": "Examples / VLM scores → measurable regularities → parameter extrapolation → single-variable interventions → mechanism stability across appearances."
+        },
+        {
+          "start": 43252,
+          "end": 43276,
+          "source": "“整个系统更好”",
+          "english": "“The whole system performs better”"
+        },
+        {
+          "start": 43297,
+          "end": 43366,
+          "source": "只说明组合后的输出改善，无法定位知识来自哪里。",
+          "english": "This only shows that the combined output improves and cannot identify where the knowledge comes from."
+        },
+        {
+          "start": 43411,
+          "end": 43435,
+          "source": "“模型学到机制”",
+          "english": "“The model learned the mechanism”"
+        },
+        {
+          "start": 43456,
+          "end": 43540,
+          "source": "需要权重层面的改变，以及对未见条件和受控干预的稳定响应。",
+          "english": "Requires changes to the weights and stable responses to unseen conditions and controlled interventions."
+        },
+        {
+          "start": 43939,
+          "end": 44080,
+          "source": "这是报告的“审计镜头”，不是额外的因果章节。每篇论文先问四个部件谁改变，再问证据支持到哪一级。",
+          "english": "This is the report’s “audit lens”, not a separate chapter on causality. For each paper, first ask which of the four components changed, then ask what level the evidence supports."
+        },
+        {
+          "start": 44098,
+          "end": 44274,
+          "source": "尤其注意：推理时 Best-of-N 能提高系统表现，但权重没有增加物理知识；反过来，权重经过训练也不自动证明模型学到了可组合规律。",
+          "english": "Note in particular: Best-of-N at inference time can improve system performance without adding physical knowledge to the weights. Conversely, training the weights does not by itself show that the model has learned composable rules."
+        },
+        {
+          "start": 44551,
+          "end": 44587,
+          "source": "让模拟器算，让生成模型画",
+          "english": "Let simulation compute motion and generation render it"
+        },
+        {
+          "start": 44742,
+          "end": 44799,
+          "source": "最直接的方案：让模拟器算，让生成模型画",
+          "english": "Let simulation compute motion and generation render it"
+        },
+        {
+          "start": 44833,
+          "end": 44917,
+          "source": "先得到物理上可接受的运动骨架，再把视觉真实感交给生成器。",
+          "english": "First obtain a physically acceptable motion skeleton, then let the generator handle visual realism."
+        },
+        {
+          "start": 45078,
+          "end": 45084,
+          "source": "输入",
+          "english": "Input"
+        },
+        {
+          "start": 45094,
+          "end": 45118,
+          "source": "文本 / 单图 / 干预",
+          "english": "Text / Single Image / Intervention"
+        },
+        {
+          "start": 45228,
+          "end": 45246,
+          "source": "初始状态估计",
+          "english": "Initial state estimation"
+        },
+        {
+          "start": 45256,
+          "end": 45289,
+          "source": "几何、材料、接触、速度",
+          "english": "Geometry, materials, contact, velocity"
+        },
+        {
+          "start": 45399,
+          "end": 45411,
+          "source": "物理演化",
+          "english": "Physical evolution"
+        },
+        {
+          "start": 45421,
+          "end": 45451,
+          "source": "模拟器或学习式动力学",
+          "english": "Simulator or learned dynamics"
+        },
+        {
+          "start": 45559,
+          "end": 45571,
+          "source": "控制信号",
+          "english": "Control signal"
+        },
+        {
+          "start": 45581,
+          "end": 45606,
+          "source": "轨迹、flow、属性图",
+          "english": "Trajectories, flow, attribute maps"
+        },
+        {
+          "start": 45704,
+          "end": 45716,
+          "source": "视频生成",
+          "english": "Video generation"
+        },
+        {
+          "start": 45726,
+          "end": 45753,
+          "source": "渲染、补纹理与细节",
+          "english": "Render and fill in textures and details"
+        },
+        {
+          "start": 45836,
+          "end": 45845,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 45874,
+          "end": 45883,
+          "source": "生成器",
+          "english": "Generator"
+        },
+        {
+          "start": 45918,
+          "end": 45930,
+          "source": "辅助模块",
+          "english": "Auxiliary module"
+        },
+        {
+          "start": 45967,
+          "end": 45973,
+          "source": "输入",
+          "english": "Input"
+        },
+        {
+          "start": 46010,
+          "end": 46022,
+          "source": "推理系统",
+          "english": "Inference system"
+        },
+        {
+          "start": 46372,
+          "end": 46570,
+          "source": "显式路线的共同点是把“算运动”和“画视频”分开。它通常能提供更明确的物理来源，但整体正确性依赖状态估计、参数、边界条件和模拟器覆盖。",
+          "english": "Explicit approaches separate “computing motion” from “rendering video.” This usually provides a clearer physical basis, but overall correctness depends on state estimation, parameters, boundary conditions, and simulator coverage."
+        },
+        {
+          "start": 46588,
+          "end": 46777,
+          "source": "这里先按典型系统标注：主要变化在辅助模块、输入与推理管线，生成器本身可能保持不变。后续某些方法会混合训练，因此逐页再具体标记。",
+          "english": "The labels here reflect typical systems: the main changes are in auxiliary modules, inputs, and the inference pipeline, while the generator itself may stay the same. Some later methods combine approaches during training, so each slide will label the specifics."
+        },
+        {
+          "start": 47153,
+          "end": 47171,
+          "source": "经典模拟路线",
+          "english": "Classical simulation pipelines"
+        },
+        {
+          "start": 47325,
+          "end": 47382,
+          "source": "模拟器给出确定骨架，生成器补回开放外观",
+          "english": "Classical simulation pipelines"
+        },
+        {
+          "start": 47638,
+          "end": 47728,
+          "source": "GPT-4 写 Blender 脚本；物理引擎制作基本运动，再由扩散模型视觉化。",
+          "english": "GPT-4 writes Blender scripts; a physics engine creates the basic motion, which a diffusion model then renders visually."
+        },
+        {
+          "start": 47981,
+          "end": 48048,
+          "source": "单图理解 → 图像空间刚体模拟 → 视频扩散细化。",
+          "english": "Single-image understanding → image-space rigid-body simulation → video diffusion refinement."
+        },
+        {
+          "start": 48299,
+          "end": 48393,
+          "source": "模板视频 → 4D 恢复 → 模拟轨迹 → 生成修正，形成 simulator-in-the-loop。",
+          "english": "Template video → 4D reconstruction → simulated trajectory → generative refinement, forming a simulator-in-the-loop pipeline."
+        },
+        {
+          "start": 48507,
+          "end": 48516,
+          "source": "边界：",
+          "english": "Boundary:"
+        },
+        {
+          "start": 48525,
+          "end": 48642,
+          "source": "轨迹更明确，不代表世界状态就估对了；错误的几何、材料或接触会被“精确地模拟”。",
+          "english": "A more explicit trajectory does not ensure an accurate estimate of the world state. Incorrect geometry, materials, or contact will be “precisely simulated”."
+        },
+        {
+          "start": 48686,
+          "end": 48695,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 48724,
+          "end": 48733,
+          "source": "生成器",
+          "english": "Generator"
+        },
+        {
+          "start": 48768,
+          "end": 48780,
+          "source": "辅助模块",
+          "english": "Auxiliary module"
+        },
+        {
+          "start": 48817,
+          "end": 48823,
+          "source": "输入",
+          "english": "Input"
+        },
+        {
+          "start": 48860,
+          "end": 48872,
+          "source": "推理系统",
+          "english": "Inference system"
+        },
+        {
+          "start": 49241,
+          "end": 49442,
+          "source": "三篇方法展示模拟器与生成器耦合越来越紧：从文本生成 Blender 脚本，到单图恢复并在图像空间模拟，再到从生成模板恢复场景、模拟并反向修正视频。",
+          "english": "The methods in the three papers show increasingly tight coupling between simulator and generator: from generating Blender scripts from text, to reconstructing from a single image and simulating in image space, to reconstructing a scene from a generated template, simulating it, and feeding the results back to correct the video."
+        },
+        {
+          "start": 49460,
+          "end": 49619,
+          "source": "不要把它讲成模拟器最终退出。PSIVG 反而把模拟器带回推理闭环。共同瓶颈是状态恢复与域覆盖，而不是渲染是否精细。",
+          "english": "Avoid framing this as the simulator eventually dropping out. PSIVG brings the simulator back into the inference loop. The shared bottlenecks are state recovery and domain coverage. Rendering fidelity is secondary."
+        },
+        {
+          "start": 49953,
+          "end": 49983,
+          "source": "真正困难的是初始状态",
+          "english": "Initial state can be harder than the solver"
+        },
+        {
+          "start": 50133,
+          "end": 50193,
+          "source": "真正困难的，往往不是求解器，而是初始状态",
+          "english": "Initial state can be harder than the solver"
+        },
+        {
+          "start": 50324,
+          "end": 50330,
+          "source": "几何",
+          "english": "Geometry"
+        },
+        {
+          "start": 50340,
+          "end": 50382,
+          "source": "三维形状、厚度、遮挡后的结构",
+          "english": "3D shape, thickness, and structure behind occlusions"
+        },
+        {
+          "start": 50436,
+          "end": 50442,
+          "source": "物性",
+          "english": "Material properties"
+        },
+        {
+          "start": 50452,
+          "end": 50491,
+          "source": "质量、材料、摩擦、恢复系数",
+          "english": "Mass, material, friction, coefficient of restitution"
+        },
+        {
+          "start": 50545,
+          "end": 50551,
+          "source": "关系",
+          "english": "Relationships"
+        },
+        {
+          "start": 50561,
+          "end": 50600,
+          "source": "接触、支撑、连接与边界条件",
+          "english": "Contact, support, connections, and boundary conditions"
+        },
+        {
+          "start": 50654,
+          "end": 50660,
+          "source": "动态",
+          "english": "Dynamics"
+        },
+        {
+          "start": 50670,
+          "end": 50712,
+          "source": "初始速度、角速度、外力与约束",
+          "english": "Initial velocity, angular velocity, external forces, and constraints"
+        },
+        {
+          "start": 50856,
+          "end": 50955,
+          "source": "单张图像只提供投影；多个隐藏状态可以解释同一外观，却导向不同未来。",
+          "english": "A single image provides only a projection; multiple hidden states can explain the same appearance yet lead to different futures."
+        },
+        {
+          "start": 51129,
+          "end": 51238,
+          "source": "从单图构造 3D Gaussian，并以连续介质 / MPM 模拟中间运动，再用扩散模型细化外观。",
+          "english": "Construct 3D Gaussian primitives from a single image, simulate intermediate motion with continuum mechanics / MPM, and refine the appearance using a diffusion model."
+        },
+        {
+          "start": 51313,
+          "end": 51331,
+          "source": "不可辨识性：",
+          "english": "Non-identifiability:"
+        },
+        {
+          "start": 51340,
+          "end": 51439,
+          "source": "如果输入不能唯一确定初态，再精确的模拟也只能给出条件性的正确结果。",
+          "english": "If the input does not uniquely determine the initial state, even a highly accurate simulation can only give a conditionally correct result."
+        },
+        {
+          "start": 51515,
+          "end": 51524,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 51553,
+          "end": 51562,
+          "source": "生成器",
+          "english": "Generator"
+        },
+        {
+          "start": 51597,
+          "end": 51609,
+          "source": "辅助模块",
+          "english": "Auxiliary module"
+        },
+        {
+          "start": 51646,
+          "end": 51652,
+          "source": "输入",
+          "english": "Input"
+        },
+        {
+          "start": 51689,
+          "end": 51701,
+          "source": "推理系统",
+          "english": "Inference system"
+        },
+        {
+          "start": 51952,
+          "end": 52182,
+          "source": "PhysMotion 的价值是把单图恢复、连续介质模拟和生成细化串起来；同时它也暴露显式物理路线的核心难题：图像不告诉我们物体有多重、背面是什么、摩擦多大或是否被固定。",
+          "english": "PhysMotion connects single-image reconstruction, continuum simulation, and generative refinement; it also exposes a core challenge for explicit physics: an image does not tell us how heavy an object is, what its back looks like, how much friction there is, or whether the object is fixed in place."
+        },
+        {
+          "start": 52200,
+          "end": 52346,
+          "source": "所以“模拟器算得准”与“视频预测得对”之间还隔着状态辨识。以后做 benchmark 也必须记录初态是否可观测。",
+          "english": "So getting from “the simulator computes accurately” to “the video prediction is correct” still requires state identification. Future benchmarks must also record whether the initial state is observable."
+        },
+        {
+          "start": 52567,
+          "end": 52615,
+          "source": "控制的是运动结果，还是物理条件？",
+          "english": "Motion outcomes versus physical causes"
+        },
+        {
+          "start": 52767,
+          "end": 52815,
+          "source": "控制的是运动结果，还是物理条件？",
+          "english": "Motion outcomes versus physical causes"
+        },
+        {
+          "start": 52977,
+          "end": 52992,
+          "source": "运动结果类",
+          "english": "Motion outcome category"
+        },
+        {
+          "start": 53160,
+          "end": 53190,
+          "source": "大部分未来已经给出：",
+          "english": "Most of the future is already given:"
+        },
+        {
+          "start": 53199,
+          "end": 53244,
+          "source": "评测更接近控制服从与渲染质量。",
+          "english": "The evaluation more closely measures control adherence and rendering quality."
+        },
+        {
+          "start": 53288,
+          "end": 53312,
+          "source": "“照这条路径走”",
+          "english": "“Follow this path”"
+        },
+        {
+          "start": 53446,
+          "end": 53461,
+          "source": "物理条件类",
+          "english": "Physical conditioning category"
+        },
+        {
+          "start": 53482,
+          "end": 53553,
+          "source": "位置 / 速度 · force · mass · friction · restitution · material",
+          "english": "Position / velocity · force · mass · friction · restitution · material"
+        },
+        {
+          "start": 53623,
+          "end": 53644,
+          "source": "仍需推断演化：",
+          "english": "Evolution still needs to be inferred:"
+        },
+        {
+          "start": 53653,
+          "end": 53710,
+          "source": "同一场景下改变条件，未来应按规律变化。",
+          "english": "When conditions change within the same scene, future outcomes should change according to the underlying laws."
+        },
+        {
+          "start": 53754,
+          "end": 53790,
+          "source": "“受这个力以后会怎样？”",
+          "english": "“What happens after this force is applied?”"
+        },
+        {
+          "start": 53864,
+          "end": 53881,
+          "source": "trajectory 更像",
+          "english": "trajectory more closely resembles"
+        },
+        {
+          "start": 53902,
+          "end": 53908,
+          "source": "答案",
+          "english": "Answer"
+        },
+        {
+          "start": 53917,
+          "end": 53932,
+          "source": "；force 更像",
+          "english": "; force is more like"
+        },
+        {
+          "start": 53955,
+          "end": 53961,
+          "source": "原因",
+          "english": "Reason"
+        },
+        {
+          "start": 53970,
+          "end": 54036,
+          "source": "。两者都可用，但支持的“物理理解”结论不同。",
+          "english": ". Both are usable, but they support different conclusions about “physical understanding”."
+        },
+        {
+          "start": 54340,
+          "end": 54559,
+          "source": "这是第三点审计意见的核心。并不是说 trajectory 没价值，而是它通常已经规定了“怎么动”。模型照着画，证明控制有效，但不能单独证明它理解了产生轨迹的原因。",
+          "english": "This is the core of the third audit finding. A trajectory has value, but it usually already specifies “how to move”. Rendering it as specified demonstrates effective control, but cannot by itself establish that the model understands what caused the trajectory."
+        },
+        {
+          "start": 54577,
+          "end": 54738,
+          "source": "更强的证据是保持外观和场景不变，只改变 force、mass 或 friction，观察未来是否按物理关系变化，并继续测试跨外观泛化。",
+          "english": "Stronger evidence comes from holding appearance and scene fixed, changing only force, mass, or friction, observing whether future outcomes change according to physical relationships, and then testing generalization across appearances."
+        },
+        {
+          "start": 55072,
+          "end": 55104,
+          "source": "InterDyn：只控制一个物体",
+          "english": "InterDyn: infer responses to one controlled entity"
+        },
+        {
+          "start": 55264,
+          "end": 55330,
+          "source": "只控制一个物体，模型能否推断其他物体的响应？",
+          "english": "InterDyn: infer responses to one controlled entity"
+        },
+        {
+          "start": 55496,
+          "end": 55505,
+          "source": "初始帧",
+          "english": "Initial frame"
+        },
+        {
+          "start": 55515,
+          "end": 55530,
+          "source": "场景与对象",
+          "english": "Scenes and objects"
+        },
+        {
+          "start": 55666,
+          "end": 55689,
+          "source": "用户给 mask sequence",
+          "english": "The user provides a mask sequence"
+        },
+        {
+          "start": 55791,
+          "end": 55803,
+          "source": "视频扩散",
+          "english": "Video diffusion"
+        },
+        {
+          "start": 55813,
+          "end": 55831,
+          "source": "生成完整交互",
+          "english": "Generate the full interaction"
+        },
+        {
+          "start": 55947,
+          "end": 55955,
+          "source": "未来 A",
+          "english": "Future A"
+        },
+        {
+          "start": 55965,
+          "end": 55986,
+          "source": "被撞物向左旋转",
+          "english": "The struck object rotates to the left"
+        },
+        {
+          "start": 56052,
+          "end": 56060,
+          "source": "未来 B",
+          "english": "Future B"
+        },
+        {
+          "start": 56070,
+          "end": 56094,
+          "source": "被撞物滑动后停下",
+          "english": "The struck object slides to a stop"
+        },
+        {
+          "start": 56160,
+          "end": 56168,
+          "source": "未来 C",
+          "english": "Future C"
+        },
+        {
+          "start": 56178,
+          "end": 56202,
+          "source": "多个对象连锁响应",
+          "english": "Chain reactions across multiple objects"
+        },
+        {
+          "start": 56416,
+          "end": 56468,
+          "source": " 让模型补全未被直接控制的交互对象。",
+          "english": " Have the model fill in interaction objects that are outside direct control."
+        },
+        {
+          "start": 56526,
+          "end": 56541,
+          "source": "积极证据：",
+          "english": "Positive evidence:"
+        },
+        {
+          "start": 56550,
+          "end": 56646,
+          "source": "模型不是逐像素复刻全部未来，而是在控制条件下生成其他对象的响应。",
+          "english": "The model generates other objects’ responses under the control conditions, without reproducing the entire future pixel for pixel."
+        },
+        {
+          "start": 56694,
+          "end": 56709,
+          "source": "审计问题：",
+          "english": "Audit questions:"
+        },
+        {
+          "start": 56718,
+          "end": 56792,
+          "source": "mask sequence 是否已经编码了大部分碰撞时机与运动结果？",
+          "english": "Does the mask sequence already encode most of the collision timing and motion outcomes?"
+        },
+        {
+          "start": 56868,
+          "end": 56877,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 56906,
+          "end": 56922,
+          "source": "SVD 主干冻结",
+          "english": "SVD backbone frozen"
+        },
+        {
+          "start": 56957,
+          "end": 56969,
+          "source": "控制分支",
+          "english": "Control branch"
+        },
+        {
+          "start": 57053,
+          "end": 57065,
+          "source": "推理系统",
+          "english": "Inference system"
+        },
+        {
+          "start": 57322,
+          "end": 57499,
+          "source": "InterDyn 是控制服从与物理推断之间很好的边界案例。用户只控制 driving entity，模型必须生成其他对象的响应，而且可以采样多个未来。",
+          "english": "InterDyn is a good boundary case between control adherence and physical inference. The user controls only the driving entity, and the model must generate the responses of other objects. Multiple futures can be sampled."
+        },
+        {
+          "start": 57517,
+          "end": 57746,
+          "source": "但输入是完整 mask sequence，已经提供了驱动物体随时间的位置和碰撞时机。论文冻结 SVD 主干、训练控制分支；因此它比纯轨迹渲染更强，却仍不能等同于“从力推断运动”。",
+          "english": "But the input is a complete mask sequence that already specifies the driving object’s position over time and the timing of collisions. The paper freezes the SVD backbone and trains the control branch; this goes beyond pure trajectory rendering, but still falls short of “inferring motion from forces.”"
+        },
+        {
+          "start": 57965,
+          "end": 57989,
+          "source": "VLM 成为物理 planner",
+          "english": "VLMs as physical planners"
+        },
+        {
+          "start": 58137,
+          "end": 58161,
+          "source": "VLM 成为物理 planner",
+          "english": "VLMs as physical planners"
+        },
+        {
+          "start": 58279,
+          "end": 58321,
+          "source": "把开放世界的“常识”先翻译成",
+          "english": "First translate open-world “common sense” into"
+        },
+        {
+          "start": 58329,
+          "end": 58344,
+          "source": "粗运动计划",
+          "english": "Coarse motion plan"
+        },
+        {
+          "start": 58353,
+          "end": 58386,
+          "source": "，再交给视频模型实现。",
+          "english": ", then pass it to the video model to carry out."
+        },
+        {
+          "start": 58444,
+          "end": 58456,
+          "source": "风险链：",
+          "english": "Chain of risks:"
+        },
+        {
+          "start": 58465,
+          "end": 58539,
+          "source": "计划幻觉 → 临时运动偏差 → flow 误差 → 生成器放大。",
+          "english": "Planning hallucination → temporary motion deviation → flow error → amplification by the generator."
+        },
+        {
+          "start": 58674,
+          "end": 58689,
+          "source": "文本 / 图像",
+          "english": "Text / Image"
+        },
+        {
+          "start": 58699,
+          "end": 58711,
+          "source": "开放场景",
+          "english": "Open-ended scenes"
+        },
+        {
+          "start": 58825,
+          "end": 58835,
+          "source": "VLM 推理",
+          "english": "VLM reasoning"
+        },
+        {
+          "start": 58845,
+          "end": 58869,
+          "source": "事件顺序 + 粗轨迹",
+          "english": "Event order + coarse trajectories"
+        },
+        {
+          "start": 58983,
+          "end": 58995,
+          "source": "临时运动",
+          "english": "Temporary motion"
+        },
+        {
+          "start": 59005,
+          "end": 59033,
+          "source": "合成并提取 optical flow",
+          "english": "Synthesize and extract optical flow"
+        },
+        {
+          "start": 59135,
+          "end": 59147,
+          "source": "视频生成",
+          "english": "Video generation"
+        },
+        {
+          "start": 59157,
+          "end": 59172,
+          "source": "受 flow 控制",
+          "english": "Controlled by flow"
+        },
+        {
+          "start": 59338,
+          "end": 59348,
+          "source": " 的取舍",
+          "english": " 's trade-offs"
+        },
+        {
+          "start": 59371,
+          "end": 59479,
+          "source": "覆盖面比手写模拟器开放；但“语义上合理的轨迹”并不自动满足精确物理规律。",
+          "english": "Coverage is more open-ended than with hand-written simulators, but “semantically plausible trajectories” do not automatically obey precise physical laws."
+        },
+        {
+          "start": 59554,
+          "end": 59569,
+          "source": "边界归类：",
+          "english": "Boundary classification:"
+        },
+        {
+          "start": 59651,
+          "end": 59745,
+          "source": " 也用 LLM/MLLM，但它以训练目标监督并微调生成器，因此放到下一部分。",
+          "english": " It also uses LLM/MLLM, but uses it as a training objective to supervise and fine-tune the generator, so it goes in the next section."
+        },
+        {
+          "start": 59821,
+          "end": 59839,
+          "source": "谁变了 · VLIPP",
+          "english": "What changed · VLIPP"
+        },
+        {
+          "start": 59868,
+          "end": 59877,
+          "source": "生成器",
+          "english": "Generator"
+        },
+        {
+          "start": 59960,
+          "end": 59972,
+          "source": "控制输入",
+          "english": "Control input"
+        },
+        {
+          "start": 60009,
+          "end": 60021,
+          "source": "推理系统",
+          "english": "Inference system"
+        },
+        {
+          "start": 60360,
+          "end": 60524,
+          "source": "VLIPP 的 VLM 先做粗粒度运动规划，再把临时运动转成光流去控制视频模型。好处是能覆盖模拟器资产之外的开放对象和事件。",
+          "english": "VLIPP's VLM first plans motion at a coarse level, then converts the provisional motion into optical flow to control the video model. This covers open-ended objects and events beyond the simulator's assets."
+        },
+        {
+          "start": 60542,
+          "end": 60756,
+          "source": "风险是多阶段误差累积，而且 VLM 的物理推理未必满足定量规律。DiffPhy 虽然也从语言模型得到物理上下文，但它用 MLLM 监督去微调生成器，归类要放到训练监督。",
+          "english": "Errors can accumulate across stages, and the VLM’s physical reasoning may fail to satisfy quantitative laws. DiffPhy also obtains physical context from a language model, but it uses MLLM supervision to fine-tune the generator and belongs under training supervision."
+        },
+        {
+          "start": 61036,
+          "end": 61078,
+          "source": "用学习式动力学替代手写模拟器",
+          "english": "Learned dynamics modules"
+        },
+        {
+          "start": 61236,
+          "end": 61278,
+          "source": "用学习式动力学替代手写模拟器",
+          "english": "Learned dynamics modules"
+        },
+        {
+          "start": 61726,
+          "end": 61771,
+          "source": "学习位置、速度与一般动力学演化",
+          "english": "Learn position, velocity, and the evolution of general dynamics"
+        },
+        {
+          "start": 61795,
+          "end": 61826,
+          "source": "输出 latent dynamics guidance",
+          "english": "Outputs latent dynamics guidance"
+        },
+        {
+          "start": 61850,
+          "end": 61886,
+          "source": "强调初值与动力学参数控制",
+          "english": "Emphasize control over initial conditions and dynamics parameters"
+        },
+        {
+          "start": 61951,
+          "end": 61960,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 61989,
+          "end": 62004,
+          "source": "视频生成器",
+          "english": "Video generator"
+        },
+        {
+          "start": 62079,
+          "end": 62085,
+          "source": "条件",
+          "english": "Conditioning"
+        },
+        {
+          "start": 62119,
+          "end": 62125,
+          "source": "搜索",
+          "english": "Search"
+        },
+        {
+          "start": 62557,
+          "end": 62599,
+          "source": "覆盖 elastic、sand、plasticine、rigid",
+          "english": "Covers elastic, sand, plasticine, rigid"
+        },
+        {
+          "start": 62623,
+          "end": 62657,
+          "source": "以 3D 点轨迹驱动视频生成",
+          "english": "Drive video generation with 3D point trajectories"
+        },
+        {
+          "start": 62681,
+          "end": 62720,
+          "source": "训练数据来自大规模物理模拟",
+          "english": "Training data come from large-scale physics simulations"
+        },
+        {
+          "start": 62785,
+          "end": 62794,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 62823,
+          "end": 62838,
+          "source": "视频生成器",
+          "english": "Video generator"
+        },
+        {
+          "start": 62873,
+          "end": 62888,
+          "source": "动力学网络",
+          "english": "Dynamics network"
+        },
+        {
+          "start": 62925,
+          "end": 62937,
+          "source": "力 / 物性",
+          "english": "Forces / physical properties"
+        },
+        {
+          "start": 62971,
+          "end": 62977,
+          "source": "搜索",
+          "english": "Search"
+        },
+        {
+          "start": 63070,
+          "end": 63085,
+          "source": "共同结论：",
+          "english": "Shared conclusion:"
+        },
+        {
+          "start": 63094,
+          "end": 63233,
+          "source": "物理知识主要在独立动力学模块；视频生成器接收其输出，不能据此直接宣称 backbone 内化了完整动力学。",
+          "english": "Physical knowledge resides mainly in a separate dynamics module. The video generator receives its output, which alone does not establish that the backbone has internalized the full dynamics."
+        },
+        {
+          "start": 63530,
+          "end": 63731,
+          "source": "NewtonGen 和 PhysCtrl 都把手写求解器换成可学习动力学。NewtonGen 的 NND 试图覆盖多种牛顿运动；PhysCtrl 用条件扩散预测 3D 点轨迹，输入包括力与材料参数。",
+          "english": "NewtonGen and PhysCtrl both replace hand-written solvers with learnable dynamics. NewtonGen’s NND aims to cover multiple types of Newtonian motion; PhysCtrl uses conditional diffusion to predict 3D point trajectories, with inputs including force and material parameters."
+        },
+        {
+          "start": 63749,
+          "end": 63900,
+          "source": "PhysCtrl 官方摘要报告以 55 万段模拟动画训练轨迹网络。这个数字只用于说明监督规模，不与其他方法做效率比较。",
+          "english": "The official PhysCtrl abstract reports training the trajectory network on 550,000 simulated animations. This number illustrates the scale of supervision only, without comparing efficiency against other methods."
+        },
+        {
+          "start": 64179,
+          "end": 64208,
+          "source": "PhyCo：模拟器退出推理",
+          "english": "PhyCo: simulation leaves inference, conditions remain explicit"
+        },
+        {
+          "start": 64386,
+          "end": 64443,
+          "source": "模拟器退出推理，但显式物理条件没有消失",
+          "english": "PhyCo: simulation leaves inference, conditions remain explicit"
+        },
+        {
+          "start": 64630,
+          "end": 64687,
+          "source": "系统变化 friction / restitution / deformation / force",
+          "english": "Systematically vary friction / restitution / deformation / force"
+        },
+        {
+          "start": 64811,
+          "end": 64841,
+          "source": "像素对齐属性图 + 视频",
+          "english": "Pixel-aligned attribute maps + video"
+        },
+        {
+          "start": 65136,
+          "end": 65160,
+          "source": "针对属性控制问答",
+          "english": "Q&amp;A for attribute control"
+        },
+        {
+          "start": 65291,
+          "end": 65318,
+          "source": "初图 + 文本 + 属性图",
+          "english": "Initial image + text + attribute map"
+        },
+        {
+          "start": 65435,
+          "end": 65456,
+          "source": "无需在线模拟器",
+          "english": "No online simulator required"
+        },
+        {
+          "start": 65717,
+          "end": 65739,
+          "source": " 把模拟知识转成",
+          "english": " Convert simulation knowledge into"
+        },
+        {
+          "start": 65747,
+          "end": 65771,
+          "source": "可学习的控制接口",
+          "english": "Learnable control interface"
+        },
+        {
+          "start": 65831,
+          "end": 65846,
+          "source": "仍然显式：",
+          "english": "Still explicit:"
+        },
+        {
+          "start": 65855,
+          "end": 65933,
+          "source": "推理期虽无模拟器或几何重建，用户仍需提供物理属性图。",
+          "english": "Inference requires no simulator or geometric reconstruction, but the user still needs to provide a physical property map."
+        },
+        {
+          "start": 65991,
+          "end": 66006,
+          "source": "精确说法：",
+          "english": "Precisely:"
+        },
+        {
+          "start": 66015,
+          "end": 66099,
+          "source": "训练的是 ControlNet；官方项目页说明视频扩散 backbone 保持冻结。",
+          "english": "ControlNet is trained; the official project page states that the video diffusion backbone stays frozen."
+        },
+        {
+          "start": 66175,
+          "end": 66184,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 66323,
+          "end": 66332,
+          "source": "属性图",
+          "english": "Attribute graph"
+        },
+        {
+          "start": 66366,
+          "end": 66378,
+          "source": "在线模拟",
+          "english": "Online simulation"
+        },
+        {
+          "start": 66588,
+          "end": 66780,
+          "source": "PhyCo 是显式路线很好的收束：模拟器只在数据阶段出现，推理期不再运行；但输入仍包含 friction、restitution、deformation 和 force 的像素对齐属性图。",
+          "english": "PhyCo is a good culmination of the explicit approach: The simulator is used only at the data stage and does not run at inference time; the inputs still contain pixel-aligned attribute maps for friction, restitution, deformation, and force."
+        },
+        {
+          "start": 66798,
+          "end": 67045,
+          "source": "官方项目页报告 10 万以上模拟视频，并明确冻结 Cosmos-Predict2 backbone，训练 ControlNet，再以 VLM reward 提升控制忠实度。因此它改善的是可插拔控制分支，不宜写成基础生成器全面学会物理。",
+          "english": "The official project page reports over 100,000 simulated videos and states that it freezes the Cosmos-Predict2 backbone, trains ControlNet, and then uses a VLM reward to improve control fidelity. The improvement is therefore in the plug-in control branch, and should not be described as the base generator having learned physics comprehensively."
+        },
+        {
+          "start": 67338,
+          "end": 67392,
+          "source": "从替模型计算答案，到改变模型如何生成",
+          "english": "Changing how the model generates"
+        },
+        {
+          "start": 67567,
+          "end": 67621,
+          "source": "从替模型计算答案，到改变模型如何生成",
+          "english": "Changing how the model generates"
+        },
+        {
+          "start": 67655,
+          "end": 67745,
+          "source": "五种监督接口作用于权重；推理策略则在不改权重时改变系统输出。",
+          "english": "The five supervision interfaces act on the weights; inference strategies change system outputs while leaving weights fixed."
+        },
+        {
+          "start": 67841,
+          "end": 67847,
+          "source": "数据",
+          "english": "Data"
+        },
+        {
+          "start": 67855,
+          "end": 67876,
+          "source": "模拟 / 真实视频",
+          "english": "Simulated / real video"
+        },
+        {
+          "start": 67942,
+          "end": 67954,
+          "source": "训练目标",
+          "english": "Training objective"
+        },
+        {
+          "start": 68051,
+          "end": 68063,
+          "source": "表征对齐",
+          "english": "Representation alignment"
+        },
+        {
+          "start": 68263,
+          "end": 68276,
+          "source": "规律 reward",
+          "english": "Rule-based reward"
+        },
+        {
+          "start": 68666,
+          "end": 68717,
+          "source": "生成器权重、表征或预测对象被改变。",
+          "english": "The generator's weights, representations, or prediction targets are modified."
+        },
+        {
+          "start": 68810,
+          "end": 68880,
+          "source": "权重不变，借助 evaluator、搜索或采样策略改善结果。",
+          "english": "The weights stay fixed, and an evaluator, search, or sampling strategy improves the results."
+        },
+        {
+          "start": 69192,
+          "end": 69377,
+          "source": "这一部分把“提升模型本身”拆成具体接口：数据、目标、表征、reward 与 latent dynamics。它们都会改变某些权重，但物理能力证据强弱不同。",
+          "english": "This section breaks “improving the model itself” into specific interfaces: data, objectives, representations, reward, and latent dynamics. They all change some weights, but the strength of the evidence for physical capabilities varies."
+        },
+        {
+          "start": 69395,
+          "end": 69545,
+          "source": "最后两页再转向 inference-time 路线。它们可能证明模型已有可用信号，也可能只是借助外部 scorer 找到较好的样本。",
+          "english": "The final two slides turn to inference-time approaches. These may show that the model already has usable signals, or they may simply find better samples with an external scorer."
+        },
+        {
+          "start": 69879,
+          "end": 69928,
+          "source": "PISA：少量物理数据究竟能教会什么？",
+          "english": "PISA: what can a little physics data teach?"
+        },
+        {
+          "start": 70094,
+          "end": 70143,
+          "source": "PISA：少量物理数据究竟能教会什么？",
+          "english": "PISA: what can a little physics data teach?"
+        },
+        {
+          "start": 70311,
+          "end": 70335,
+          "source": "受控模拟自由落体",
+          "english": "Controlled simulation of free fall"
+        },
+        {
+          "start": 70345,
+          "end": 70363,
+          "source": "少量专门数据",
+          "english": "A small amount of task-specific data"
+        },
+        {
+          "start": 70478,
+          "end": 70496,
+          "source": "改变生成行为",
+          "english": "Change generation behavior"
+        },
+        {
+          "start": 70634,
+          "end": 70646,
+          "source": "继续校正",
+          "english": "Continue correcting"
+        },
+        {
+          "start": 70786,
+          "end": 70849,
+          "source": "训练高度、速度与外观附近，行为改善最明显。",
+          "english": "Behavior improves most near the heights, speeds, and appearances seen in training."
+        },
+        {
+          "start": 70936,
+          "end": 70990,
+          "source": "未见高度和速度下，轨迹外推并不稳定。",
+          "english": "Trajectory extrapolation is unstable at unseen heights and speeds."
+        },
+        {
+          "start": 71076,
+          "end": 71133,
+          "source": "一个落体行为不能证明可组合的通用物理。",
+          "english": "A single falling-object behavior cannot establish compositional, general-purpose physics."
+        },
+        {
+          "start": 71245,
+          "end": 71257,
+          "source": "它证明了",
+          "english": "It proved that"
+        },
+        {
+          "start": 71265,
+          "end": 71291,
+          "source": "post-training 能教行为",
+          "english": "post-training can teach behavior"
+        },
+        {
+          "start": 71300,
+          "end": 71372,
+          "source": "；也暴露了“行为模板”与“物理规律”之间的距离。",
+          "english": "; it also exposes the gap between “behavioral templates” and “physical laws.”"
+        },
+        {
+          "start": 71430,
+          "end": 71445,
+          "source": "替代解释：",
+          "english": "Alternative explanation:"
+        },
+        {
+          "start": 71454,
+          "end": 71562,
+          "source": "模型可能只是拟合“物体向下移动”的视频模板，而没有形成可干预的重力机制。",
+          "english": "The model may simply fit a video template for “objects moving downward” without learning a gravity mechanism that supports interventions."
+        },
+        {
+          "start": 71638,
+          "end": 71647,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 71679,
+          "end": 71694,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 71775,
+          "end": 71787,
+          "source": "显式输入",
+          "english": "Explicit Input"
+        },
+        {
+          "start": 71821,
+          "end": 71827,
+          "source": "搜索",
+          "english": "Search"
+        },
+        {
+          "start": 72089,
+          "end": 72249,
+          "source": "PISA 最适合深讲，因为它既有正结果也有负结果。少量受控自由落体数据能显著改变模型行为，专门 reward 还能继续改善。",
+          "english": "PISA is the best candidate for an in-depth discussion because it has both positive and negative results. A small amount of controlled free-fall data can substantially change model behavior, and a dedicated reward can improve it further."
+        },
+        {
+          "start": 72267,
+          "end": 72420,
+          "source": "但论文同时展示泛化和分布建模的局限。最谨慎的结论是“教会了一个行为族”，而不是“模型掌握了重力定律”。",
+          "english": "But the paper also shows limitations in generalization and distribution modeling. The most cautious conclusion is that “the model learned a family of behaviors,” rather than that “the model mastered the law of gravity.”"
+        },
+        {
+          "start": 72647,
+          "end": 72683,
+          "source": "让训练数据更像一门物理课",
+          "english": "A physics curriculum in training data"
+        },
+        {
+          "start": 72830,
+          "end": 72866,
+          "source": "让训练数据更像一门物理课",
+          "english": "A physics curriculum in training data"
+        },
+        {
+          "start": 73143,
+          "end": 73234,
+          "source": "把定律拆成文本描述、定性类别和定量属性；camera-ready 使用 WISA-80K。",
+          "english": "Break each law into a textual description, a qualitative category, and quantitative attributes. The camera-ready version uses WISA-80K."
+        },
+        {
+          "start": 73350,
+          "end": 73437,
+          "source": "系统改变初态与参数，得到可配对、可测量、可干预的训练样本。",
+          "english": "Systematically vary initial states and parameters to obtain training samples that can be paired, measured, and intervened on."
+        },
+        {
+          "start": 73611,
+          "end": 73695,
+          "source": "为局部时间块描述状态、交互与约束；推理时加入负物理提示。",
+          "english": "Describe states, interactions, and constraints for local temporal blocks; add negative physics prompts at inference time."
+        },
+        {
+          "start": 73867,
+          "end": 73954,
+          "source": "LLM 生成物理上下文，MLLM 提供训练监督，共同微调视频扩散模型。",
+          "english": "An LLM generates physical context and an MLLM provides training supervision to jointly fine-tune the video diffusion model."
+        },
+        {
+          "start": 74095,
+          "end": 74107,
+          "source": "更明确：",
+          "english": "More explicit:"
+        },
+        {
+          "start": 74116,
+          "end": 74191,
+          "source": "监督从“这段视频不错”变成状态、事件、参数和约束。",
+          "english": "Supervision shifts from “this video is good” to states, events, parameters, and constraints."
+        },
+        {
+          "start": 74237,
+          "end": 74249,
+          "source": "仍有限：",
+          "english": "Still limited:"
+        },
+        {
+          "start": 74258,
+          "end": 74351,
+          "source": "模型可能学习类别或运动模板；时间连贯性也不能替代力与材料建模。",
+          "english": "The model may learn category or motion templates. Temporal coherence cannot substitute for force and material modeling either."
+        },
+        {
+          "start": 74410,
+          "end": 74419,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 74451,
+          "end": 74466,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 74501,
+          "end": 74522,
+          "source": "数据 / 监督模块",
+          "english": "Data / Supervision Module"
+        },
+        {
+          "start": 74556,
+          "end": 74583,
+          "source": "推理输入视方法而定",
+          "english": "Inference inputs depend on the method"
+        },
+        {
+          "start": 74617,
+          "end": 74623,
+          "source": "搜索",
+          "english": "Search"
+        },
+        {
+          "start": 74993,
+          "end": 75278,
+          "source": "这页不逐篇展开，而是说明数据监督变得结构化。WISA 最新 camera-ready 使用 WISA-80K，并把物理监督拆成文本、类别与定量属性；PhysVid 把全局提示细化为局部时间块的状态和约束；DiffPhy 则让 LLM/MLLM 直接参与训练监督。",
+          "english": "This slide shows how data supervision is becoming more structured, without covering the papers one by one. The latest WISA camera-ready version uses WISA-80K and separates physical supervision into text, categories, and quantitative attributes. PhysVid refines a global prompt into states and constraints for local temporal blocks. DiffPhy involves LLM/MLLM directly in training supervision."
+        },
+        {
+          "start": 75296,
+          "end": 75460,
+          "source": "Temporal-aware flow matching 可作为口头补充：时间相关性是必要基础，但如果没有接触、力或材料信号，它本身仍不是物理定律。",
+          "english": "Temporal-aware flow matching can be mentioned as a spoken aside: Temporal correlations are a necessary foundation, but without contact, force, or material signals, they do not in themselves constitute physical laws."
+        },
+        {
+          "start": 75888,
+          "end": 75921,
+          "source": "向更懂视频的模型借表征",
+          "english": "Borrowing representations from video models"
+        },
+        {
+          "start": 76081,
+          "end": 76120,
+          "source": "向“更懂视频”的模型借表征",
+          "english": "Borrowing representations from video models"
+        },
+        {
+          "start": 76325,
+          "end": 76362,
+          "source": "时空 token 关系 / motion subspace",
+          "english": "Spatiotemporal token relationships / motion subspace"
+        },
+        {
+          "start": 76500,
+          "end": 76545,
+          "source": "把 teacher 关系蒸馏进生成器中间层",
+          "english": "Distill teacher relationships into the generator's intermediate layers"
+        },
+        {
+          "start": 76672,
+          "end": 76699,
+          "source": "继续完成去噪与生成",
+          "english": "Continue to complete denoising and generation"
+        },
+        {
+          "start": 76937,
+          "end": 77022,
+          "source": "对齐 foundation model 的时空 token 关系，迁移更强的视频结构先验。",
+          "english": "Align the foundation model's spatiotemporal token relationships to transfer a stronger prior on video structure."
+        },
+        {
+          "start": 77204,
+          "end": 77300,
+          "source": "指出通用表征纠缠外观与运动，先学习由 optical flow 监督的 motion subspace。",
+          "english": "Points out that general-purpose representations entangle appearance and motion, and first learns a motion subspace supervised by optical flow."
+        },
+        {
+          "start": 77375,
+          "end": 77390,
+          "source": "证据边界：",
+          "english": "Limits of the evidence:"
+        },
+        {
+          "start": 77399,
+          "end": 77505,
+          "source": "benchmark 提升说明表征有用，但不能单独证明它对应可解释、可干预的物理状态。",
+          "english": "A benchmark improvement shows that the representation is useful, but cannot by itself prove that it corresponds to an interpretable physical state that can be intervened on."
+        },
+        {
+          "start": 77617,
+          "end": 77626,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 77658,
+          "end": 77679,
+          "source": "生成器中间表征",
+          "english": "Intermediate representations in the generator"
+        },
+        {
+          "start": 77772,
+          "end": 77784,
+          "source": "显式输入",
+          "english": "Explicit Input"
+        },
+        {
+          "start": 77818,
+          "end": 77824,
+          "source": "搜索",
+          "english": "Search"
+        },
+        {
+          "start": 78144,
+          "end": 78359,
+          "source": "VideoREPA 的假设是视频理解模型的 token 关系包含可迁移的时空与物理信息。MoAlign 进一步指出这些特征混合了外观和运动，因此用光流预测学习更纯的 motion subspace。",
+          "english": "VideoREPA hypothesizes that token relationships in video understanding models contain transferable spatiotemporal and physical information. MoAlign further points out that these features mix appearance and motion, and uses optical flow prediction to learn a purer motion subspace."
+        },
+        {
+          "start": 78377,
+          "end": 78542,
+          "source": "这一路线确实改变生成器表征，但“更好的运动特征”仍可能是视频统计，而不是能被质量、力或摩擦直接干预的状态变量。",
+          "english": "This approach does change the generator’s representations, but “better motion features” may still be video statistics rather than state variables that can be directly intervened on through mass, force, or friction."
+        },
+        {
+          "start": 78820,
+          "end": 78844,
+          "source": "用反馈纠正生成器",
+          "english": "Correcting generation through feedback"
+        },
+        {
+          "start": 79001,
+          "end": 79025,
+          "source": "用反馈纠正生成器",
+          "english": "Correcting generation through feedback"
+        },
+        {
+          "start": 79282,
+          "end": 79353,
+          "source": "VLM 二元反馈优于简单 CLIP / flow reward，用于动态交互。",
+          "english": "VLM binary feedback outperforms a simple CLIP / flow reward for dynamic interactions."
+        },
+        {
+          "start": 79606,
+          "end": 79674,
+          "source": "从真实视频反向采样，自动构造物理 preference pairs。",
+          "english": "Sample backward from real videos to automatically construct physical preference pairs."
+        },
+        {
+          "start": 79930,
+          "end": 79987,
+          "source": "instance / state / motion / semantic 四层 preference。",
+          "english": "Four levels of preference: instance / state / motion / semantic."
+        },
+        {
+          "start": 80244,
+          "end": 80301,
+          "source": "区分对象内稳定与对象间交互的 dual reward。",
+          "english": "A dual reward that distinguishes within-object stability from between-object interactions."
+        },
+        {
+          "start": 80458,
+          "end": 80470,
+          "source": "问题一：",
+          "english": "Question 1:"
+        },
+        {
+          "start": 80479,
+          "end": 80545,
+          "source": "feedback 来自人、VLM、真实视频，还是可验证规律？",
+          "english": "Does feedback come from humans, VLMs, real videos, or verifiable rules?"
+        },
+        {
+          "start": 80591,
+          "end": 80603,
+          "source": "问题二：",
+          "english": "Question 2:"
+        },
+        {
+          "start": 80612,
+          "end": 80668,
+          "source": "生成器是否只学会了 evaluator 的偏好捷径？",
+          "english": "Has the generator only learned shortcuts that cater to the evaluator's preferences?"
+        },
+        {
+          "start": 80727,
+          "end": 80736,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 80768,
+          "end": 80783,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 80880,
+          "end": 80892,
+          "source": "显式输入",
+          "english": "Explicit Input"
+        },
+        {
+          "start": 80926,
+          "end": 80947,
+          "source": "通常不增加搜索",
+          "english": "Usually adds no search"
+        },
+        {
+          "start": 81361,
+          "end": 81531,
+          "source": "这里不逐篇介绍公式，而是看反馈来源如何演进：从 VLM 判断，到从真实视频自动构造 preference，再到分层、分对象的物理 reward。",
+          "english": "The focus here is how feedback sources have evolved, from VLM judgments to automatically constructing preference data from real videos to physical reward organized by level and object. The individual formulas are omitted."
+        },
+        {
+          "start": 81549,
+          "end": 81721,
+          "source": "它们都更新生成器，但训练目标仍由 evaluator 定义。若 evaluator 把画面干净、运动平滑误当作物理，模型可能针对评分器学习捷径。",
+          "english": "They all update the generator, but the evaluator still defines the training objective. If the evaluator mistakes clean visuals and smooth motion for physical correctness, the model may learn shortcuts that exploit the scorer."
+        },
+        {
+          "start": 82158,
+          "end": 82195,
+          "source": "把物理规律做成可验证 reward",
+          "english": "Verifiable physical rewards"
+        },
+        {
+          "start": 82346,
+          "end": 82383,
+          "source": "把物理规律做成可验证 reward",
+          "english": "Verifiable physical rewards"
+        },
+        {
+          "start": 82539,
+          "end": 82551,
+          "source": "生成视频",
+          "english": "Generate video"
+        },
+        {
+          "start": 83119,
+          "end": 83131,
+          "source": "恒加速度",
+          "english": "Constant acceleration"
+        },
+        {
+          "start": 83141,
+          "end": 83168,
+          "source": "速度变化应近似线性",
+          "english": "Velocity should vary approximately linearly"
+        },
+        {
+          "start": 83252,
+          "end": 83264,
+          "source": "质量守恒",
+          "english": "Conservation of mass"
+        },
+        {
+          "start": 83274,
+          "end": 83307,
+          "source": "防止缩小 / 消失的退化解",
+          "english": "Prevent degenerate solutions in which objects shrink / disappear"
+        },
+        {
+          "start": 83384,
+          "end": 83399,
+          "source": "碰撞 / 运动",
+          "english": "Collision / Motion"
+        },
+        {
+          "start": 83409,
+          "end": 83442,
+          "source": "把可测关系写成局部约束",
+          "english": "Express measurable relationships as local constraints"
+        },
+        {
+          "start": 83644,
+          "end": 83701,
+          "source": "：从“看起来合理”走向“可重复计算”。",
+          "english": ": from “looks plausible” to “can be computed reproducibly.”"
+        },
+        {
+          "start": 83759,
+          "end": 83771,
+          "source": "更可信：",
+          "english": "More credible:"
+        },
+        {
+          "start": 83780,
+          "end": 83838,
+          "source": "reward 的计算规则公开，可对每个样本复核。",
+          "english": "The reward calculation rules are public, so the reward can be checked for each sample."
+        },
+        {
+          "start": 83886,
+          "end": 83898,
+          "source": "更狭窄：",
+          "english": "Narrower:"
+        },
+        {
+          "start": 83907,
+          "end": 83985,
+          "source": "规律越具体、越容易验证，覆盖的开放世界现象通常越少。",
+          "english": "The more specific and easier to verify a rule is, the fewer open-world phenomena it typically covers."
+        },
+        {
+          "start": 84061,
+          "end": 84070,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 84102,
+          "end": 84117,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 84152,
+          "end": 84170,
+          "source": "冻结测量工具",
+          "english": "Freeze the measurement tools"
+        },
+        {
+          "start": 84204,
+          "end": 84216,
+          "source": "显式输入",
+          "english": "Explicit Input"
+        },
+        {
+          "start": 84250,
+          "end": 84256,
+          "source": "搜索",
+          "english": "Search"
+        },
+        {
+          "start": 84514,
+          "end": 84673,
+          "source": "NewtonRewards 用冻结工具从视频提取可测 proxy：光流近似速度，高层外观特征近似质量，再构造恒加速度与质量守恒 reward。",
+          "english": "NewtonRewards uses frozen tools to extract measurable proxies from video: optical flow approximates velocity, high-level appearance features approximate mass, and these are used to construct rewards for constant acceleration and mass conservation."
+        },
+        {
+          "start": 84691,
+          "end": 84891,
+          "source": "它的优点是比 VLM 总分更可核验；局限是代理测量会有误差，而且适用规律较窄。可把 PhysRVG 作为同类方向口头补充，不在主页面加入未经核准的数字。",
+          "english": "Its advantage is that it is more verifiable than an overall VLM score; its limitations are measurement error in the proxies and a narrow range of applicable laws. PhysRVG can be mentioned verbally as related work, keeping unverified numbers off the main slide."
+        },
+        {
+          "start": 85193,
+          "end": 85232,
+          "source": "从通用表征到潜在物理动力学",
+          "english": "Latent physical dynamics as prediction targets"
+        },
+        {
+          "start": 85395,
+          "end": 85437,
+          "source": "从通用表征，到潜在物理动力学",
+          "english": "Latent physical dynamics as prediction targets"
+        },
+        {
+          "start": 85681,
+          "end": 85796,
+          "source": "联合像素与多种 foundation-model feature，把几何、语义和时空知识整合为 world representation。",
+          "english": "Jointly use pixels and multiple types of foundation-model feature to integrate geometry, semantics, and spatiotemporal knowledge into a world representation."
+        },
+        {
+          "start": 86050,
+          "end": 86168,
+          "source": "不只预测未来画面，同时预测 latent physical dynamics，让控制演化的状态进入模型预测对象。",
+          "english": "Predict both future visuals and latent physical dynamics, so the model also predicts the state that governs how the system evolves."
+        },
+        {
+          "start": 86345,
+          "end": 86366,
+          "source": "可见外观与运动",
+          "english": "Visible appearance and motion"
+        },
+        {
+          "start": 86504,
+          "end": 86522,
+          "source": "抽象物理状态",
+          "english": "Abstract physical state"
+        },
+        {
+          "start": 86661,
+          "end": 86673,
+          "source": "状态演化",
+          "english": "State evolution"
+        },
+        {
+          "start": 86797,
+          "end": 86809,
+          "source": "视觉结果",
+          "english": "Visual results"
+        },
+        {
+          "start": 86931,
+          "end": 86943,
+          "source": "可解释？",
+          "english": "Interpretable?"
+        },
+        {
+          "start": 86951,
+          "end": 86988,
+          "source": "latent 对应哪些状态或属性？",
+          "english": "Which states or attributes does the latent correspond to?"
+        },
+        {
+          "start": 87053,
+          "end": 87065,
+          "source": "可干预？",
+          "english": "Can we intervene?"
+        },
+        {
+          "start": 87073,
+          "end": 87127,
+          "source": "改变质量、力或材料能否定向改变未来？",
+          "english": "Can changing mass, force, or material steer what happens next?"
+        },
+        {
+          "start": 87190,
+          "end": 87202,
+          "source": "可迁移？",
+          "english": "Transferable?"
+        },
+        {
+          "start": 87210,
+          "end": 87255,
+          "source": "换外观后，动力学机制是否保持？",
+          "english": "Does the underlying dynamics mechanism hold after changing the appearance?"
+        },
+        {
+          "start": 87354,
+          "end": 87363,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 87395,
+          "end": 87425,
+          "source": "生成器预测对象 / 权重",
+          "english": "Generator prediction targets / weights"
+        },
+        {
+          "start": 87460,
+          "end": 87474,
+          "source": "多源 teacher",
+          "english": "Multi-source teacher"
+        },
+        {
+          "start": 87508,
+          "end": 87520,
+          "source": "显式条件",
+          "english": "Explicit Conditioning"
+        },
+        {
+          "start": 87554,
+          "end": 87560,
+          "source": "搜索",
+          "english": "Search"
+        },
+        {
+          "start": 87845,
+          "end": 88023,
+          "source": "DreamWorld 是从单一表征教师走向多源 world representation 的过渡。Phantom 更进一步：把 latent physical dynamics 作为与视频未来共同预测的对象。",
+          "english": "DreamWorld marks a transition from a single representation teacher to multi-source world representation. Phantom goes further: it jointly predicts latent physical dynamics and future video."
+        },
+        {
+          "start": 88041,
+          "end": 88207,
+          "source": "这更接近“模型内部状态”，但依然要做三个检验：latent 是否可解释、能否被物理变量干预、以及跨外观是否保留同一机制。",
+          "english": "This is closer to an “internal model state”, but still requires three checks: whether the latent is interpretable, whether physical variables can be used to intervene on it, and whether the same mechanism is preserved across changes in appearance."
+        },
+        {
+          "start": 88486,
+          "end": 88522,
+          "source": "也许模型已经包含有用信息",
+          "english": "Inference may reveal existing useful signals"
+        },
+        {
+          "start": 88688,
+          "end": 88757,
+          "source": "也许模型已经包含有用信息，只是默认采样没有利用",
+          "english": "Inference may reveal existing useful signals"
+        },
+        {
+          "start": 88913,
+          "end": 88926,
+          "source": "同一 prompt",
+          "english": "Same prompt"
+        },
+        {
+          "start": 88936,
+          "end": 88960,
+          "source": "多个 seed / trajectory",
+          "english": "Multiple seeds / trajectories"
+        },
+        {
+          "start": 89074,
+          "end": 89099,
+          "source": "候选 A · B · C · …",
+          "english": "Candidates A · B · C · …"
+        },
+        {
+          "start": 89109,
+          "end": 89130,
+          "source": "并行或渐进生成",
+          "english": "Parallel or progressive generation"
+        },
+        {
+          "start": 89411,
+          "end": 89426,
+          "source": "保留 / 引导",
+          "english": "Preserve / Guide"
+        },
+        {
+          "start": 89436,
+          "end": 89454,
+          "source": "更合理的轨迹",
+          "english": "More plausible trajectories"
+        },
+        {
+          "start": 89685,
+          "end": 89780,
+          "source": "以 latent world model 的预测 surprise 评价候选，并支持 Best-of-N 与梯度引导。",
+          "english": "Use a latent world model’s predictive surprise to evaluate candidates and support Best-of-N and gradient guidance."
+        },
+        {
+          "start": 89997,
+          "end": 90066,
+          "source": "从中间 DiT 特征识别 plausibility，早停低分去噪轨迹。",
+          "english": "Assess plausibility from intermediate DiT features and stop low-scoring denoising trajectories early."
+        },
+        {
+          "start": 90251,
+          "end": 90290,
+          "source": "额外计算能找到更好的样本，",
+          "english": "Additional compute can find better samples,"
+        },
+        {
+          "start": 90298,
+          "end": 90307,
+          "source": "不等于",
+          "english": "Does not equal"
+        },
+        {
+          "start": 90316,
+          "end": 90352,
+          "source": "权重获得了新的物理知识。",
+          "english": "The weights encode new physical knowledge."
+        },
+        {
+          "start": 90410,
+          "end": 90428,
+          "source": "更强的推断：",
+          "english": "Stronger inference:"
+        },
+        {
+          "start": 90437,
+          "end": 90500,
+          "source": "冻结特征里至少存在可预测物理合理性的信号。",
+          "english": "The frozen features contain at least some signal predictive of physical plausibility."
+        },
+        {
+          "start": 90548,
+          "end": 90557,
+          "source": "成本：",
+          "english": "Cost:"
+        },
+        {
+          "start": 90566,
+          "end": 90630,
+          "source": "候选数量、scorer 偏差与额外算力必须计入比较。",
+          "english": "The comparison must account for the number of candidates, scorer bias, and additional compute."
+        },
+        {
+          "start": 90706,
+          "end": 90715,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 90744,
+          "end": 90759,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 90850,
+          "end": 90856,
+          "source": "输入",
+          "english": "Input"
+        },
+        {
+          "start": 90893,
+          "end": 90910,
+          "source": "搜索 / guidance",
+          "english": "Search / guidance"
+        },
+        {
+          "start": 91251,
+          "end": 91473,
+          "source": "WMReward 使用 VJEPA-2 latent world model 作为 reward，在推理时做 Best-of-N、梯度引导或两者组合。Seeking Physics 则从视频 DiT 的中间去噪特征训练轻量 verifier，逐步剪掉低分轨迹。",
+          "english": "WMReward uses a VJEPA-2 latent world model as the reward, applying Best-of-N, gradient guidance, or both at inference time. Seeking Physics trains a lightweight verifier on intermediate denoising features from the video DiT and progressively prunes low-scoring trajectories."
+        },
+        {
+          "start": 91491,
+          "end": 91685,
+          "source": "两者都不更新视频生成器权重。它们证明的是“已有模型与外部 scorer 的组合可以找到更好结果”，以及冻结特征中含有与物理合理性相关的信号。",
+          "english": "Neither updates the video generator weights. They show that “combining an existing model with an external scorer can find better results” and that frozen features contain signals related to physical plausibility."
+        },
+        {
+          "start": 91989,
+          "end": 92037,
+          "source": "也许生成过程破坏了已有的运动先验",
+          "english": "Sampling can damage existing motion priors"
+        },
+        {
+          "start": 92196,
+          "end": 92244,
+          "source": "也许生成过程破坏了已有的运动先验",
+          "english": "Sampling can damage existing motion priors"
+        },
+        {
+          "start": 92419,
+          "end": 92437,
+          "source": "早期少步去噪",
+          "english": "A few early denoising steps"
+        },
+        {
+          "start": 92447,
+          "end": 92492,
+          "source": "粗糙外观，但运动骨架可能更合理",
+          "english": "Rough appearance, but the underlying motion may be more plausible"
+        },
+        {
+          "start": 92606,
+          "end": 92624,
+          "source": "视觉细化阶段",
+          "english": "Visual refinement stage"
+        },
+        {
+          "start": 92634,
+          "end": 92670,
+          "source": "纹理、边缘与细节逐步增强",
+          "english": "Textures, edges, and details are progressively enhanced"
+        },
+        {
+          "start": 92782,
+          "end": 92794,
+          "source": "完整输出",
+          "english": "Full output"
+        },
+        {
+          "start": 92804,
+          "end": 92846,
+          "source": "外观更好，运动相位可能被侵蚀",
+          "english": "Better appearance, with possible loss of motion phase fidelity"
+        },
+        {
+          "start": 93107,
+          "end": 93197,
+          "source": "先从少步轨迹抽取 motion prior，再以 latent delta guidance 注入完整去噪。",
+          "english": "First extract a motion prior from a few-step trajectory, then inject it into the full denoising process via latent delta guidance."
+        },
+        {
+          "start": 93398,
+          "end": 93514,
+          "source": "复用生成器作 denoising autoencoder；以 predict-and-perturb 内循环，并按 uncertainty 选择性精炼。",
+          "english": "Reuse the generator as a denoising autoencoder; use a predict-and-perturb inner loop and selectively refine based on uncertainty."
+        },
+        {
+          "start": 93577,
+          "end": 93601,
+          "source": "物理失败可能来自",
+          "english": "Physics failures may stem from"
+        },
+        {
+          "start": 93624,
+          "end": 93636,
+          "source": "知识不足",
+          "english": "Insufficient knowledge"
+        },
+        {
+          "start": 93645,
+          "end": 93663,
+          "source": "，也可能来自",
+          "english": ", may also come from"
+        },
+        {
+          "start": 93684,
+          "end": 93714,
+          "source": "表示、目标或解码过程",
+          "english": "Representation, objective, or decoding process"
+        },
+        {
+          "start": 93845,
+          "end": 93854,
+          "source": "谁变了",
+          "english": "What changed"
+        },
+        {
+          "start": 93883,
+          "end": 93898,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 93930,
+          "end": 93943,
+          "source": "无外部 VLM",
+          "english": "No external VLM"
+        },
+        {
+          "start": 93977,
+          "end": 93983,
+          "source": "输入",
+          "english": "Input"
+        },
+        {
+          "start": 94020,
+          "end": 94032,
+          "source": "采样过程",
+          "english": "Sampling process"
+        },
+        {
+          "start": 94411,
+          "end": 94590,
+          "source": "PhaseLock 的反直觉观察是：少步结果可能保留更好的运动结构，后续视觉细化反而侵蚀相位。方法抽取早期 motion prior，再注入完整去噪。",
+          "english": "PhaseLock’s counterintuitive observation: Results from fewer steps may preserve motion structure better, while subsequent visual refinement can degrade the phase. The method extracts an early motion prior and injects it into the full denoising process."
+        },
+        {
+          "start": 94608,
+          "end": 94936,
+          "source": "Self-Refining Video Sampling 不使用 VLM；它把生成器自身复用为 denoising autoencoder，通过 predict-and-perturb 内循环修正，并用不确定性只精炼需要的区域。PhaseLock 直接诊断运动先验会在细化中被侵蚀；Self-Refining 则独立说明冻结生成器也能在采样时自我修正。",
+          "english": "Self-Refining Video Sampling does not use a VLM; it reuses the generator as a denoising autoencoder, makes corrections through a predict-and-perturb inner loop, and uses uncertainty to refine only the regions that need it. PhaseLock directly diagnoses the erosion of the motion prior during refinement; Self-Refining independently shows that a frozen generator can self-correct during sampling."
+        },
+        {
+          "start": 95244,
+          "end": 95280,
+          "source": "模型更强，还是系统更强？",
+          "english": "Stronger model or stronger system?"
+        },
+        {
+          "start": 95418,
+          "end": 95466,
+          "source": "“模型更强”，还是“系统更强”？",
+          "english": "Stronger model or stronger system?"
+        },
+        {
+          "start": 95547,
+          "end": 95553,
+          "source": "路线",
+          "english": "Route"
+        },
+        {
+          "start": 95562,
+          "end": 95577,
+          "source": "改变了什么",
+          "english": "What changed"
+        },
+        {
+          "start": 95586,
+          "end": 95598,
+          "source": "主要证据",
+          "english": "Main evidence"
+        },
+        {
+          "start": 95607,
+          "end": 95628,
+          "source": "仍不能证明什么",
+          "english": "What remains unproven"
+        },
+        {
+          "start": 95689,
+          "end": 95701,
+          "source": "物理数据",
+          "english": "Physics data"
+        },
+        {
+          "start": 95735,
+          "end": 95750,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 95766,
+          "end": 95792,
+          "source": "行为与 benchmark 改善",
+          "english": "Improvements in behavior and benchmark performance"
+        },
+        {
+          "start": 95801,
+          "end": 95825,
+          "source": "跨规律的通用机制",
+          "english": "A general mechanism across laws"
+        },
+        {
+          "start": 95858,
+          "end": 95870,
+          "source": "表征对齐",
+          "english": "Representation alignment"
+        },
+        {
+          "start": 95904,
+          "end": 95916,
+          "source": "中间表征",
+          "english": "Intermediate representation"
+        },
+        {
+          "start": 95932,
+          "end": 95959,
+          "source": "时空 / 物理分数改善",
+          "english": "Improvement in Spatiotemporal / Physics Scores"
+        },
+        {
+          "start": 95968,
+          "end": 95989,
+          "source": "可解释物理状态",
+          "english": "Interpretable physical state"
+        },
+        {
+          "start": 96075,
+          "end": 96090,
+          "source": "生成器权重",
+          "english": "Generator weights"
+        },
+        {
+          "start": 96106,
+          "end": 96127,
+          "source": "偏好与指标提升",
+          "english": "Preference and metric gains"
+        },
+        {
+          "start": 96136,
+          "end": 96161,
+          "source": "evaluator 之外的泛化",
+          "english": "generalization beyond the evaluator"
+        },
+        {
+          "start": 96243,
+          "end": 96255,
+          "source": "预测对象",
+          "english": "What is predicted"
+        },
+        {
+          "start": 96271,
+          "end": 96299,
+          "source": "latent 与视频表现改善",
+          "english": "latent and video performance improvements"
+        },
+        {
+          "start": 96308,
+          "end": 96332,
+          "source": "稳定、可干预机制",
+          "english": "Stable mechanism amenable to intervention"
+        },
+        {
+          "start": 96424,
+          "end": 96439,
+          "source": "搜索 / 采样",
+          "english": "Search / sampling"
+        },
+        {
+          "start": 96455,
+          "end": 96473,
+          "source": "系统输出改善",
+          "english": "Improved system outputs"
+        },
+        {
+          "start": 96482,
+          "end": 96500,
+          "source": "权重内化物理",
+          "english": "Physics Internalized in the Weights"
+        },
+        {
+          "start": 96693,
+          "end": 96783,
+          "source": "必须指出到底更新了 backbone、adapter、ControlNet 还是独立动力学网络。",
+          "english": "Specify exactly which component was updated: the backbone, adapter, ControlNet, or a separate dynamics network."
+        },
+        {
+          "start": 96884,
+          "end": 96957,
+          "source": "必须报告额外 evaluator、候选数、推理预算与失败模式。",
+          "english": "Report any additional evaluator, the number of candidates, the inference budget, and failure modes."
+        },
+        {
+          "start": 97288,
+          "end": 97453,
+          "source": "这张表是第二部分的结论。现有工作确实证明多种接口能改善物理表现，但“生成器是否学到可迁移机制”的证据仍然有限。",
+          "english": "This table is the conclusion of Part Two. Existing work demonstrates that multiple interfaces can improve physical performance, but evidence on “whether the generator has learned a transferable mechanism” remains limited."
+        },
+        {
+          "start": 97471,
+          "end": 97671,
+          "source": "报告和论文写作时应明确说到具体组件：更新了 backbone、adapter、ControlNet、reward model，还是只增加推理搜索。否则 model-level 与 system-level 会被混在一起。",
+          "english": "In reports and papers, specify the components involved: did you update the backbone, adapter, ControlNet, or reward model, or only add inference-time search? Otherwise, model-level and system-level changes get conflated."
+        },
+        {
+          "start": 98007,
+          "end": 98054,
+          "source": "不同 benchmark 评测的不是同一个对象",
+          "english": "Benchmarks evaluate different objects"
+        },
+        {
+          "start": 98218,
+          "end": 98265,
+          "source": "不同 benchmark 评测的不是同一个对象",
+          "english": "Benchmarks evaluate different objects"
+        },
+        {
+          "start": 98356,
+          "end": 98374,
+          "source": "开放文本生成",
+          "english": "Open-ended text generation"
+        },
+        {
+          "start": 98381,
+          "end": 98445,
+          "source": "给 prompt，看最终视频是否语义正确、物理合理。",
+          "english": "Give a prompt and check whether the final video is semantically correct and physically plausible."
+        },
+        {
+          "start": 98497,
+          "end": 98515,
+          "source": "真实观测续写",
+          "english": "Continuation from real observations"
+        },
+        {
+          "start": 98522,
+          "end": 98585,
+          "source": "给初始帧或前缀，与真实物理实验的未来比较。",
+          "english": "Provide an initial frame or prefix and compare the predicted future with what happens in a real physical experiment."
+        },
+        {
+          "start": 98637,
+          "end": 98652,
+          "source": "轨迹与规律",
+          "english": "Trajectories and laws"
+        },
+        {
+          "start": 98659,
+          "end": 98719,
+          "source": "提取运动，计算方程残差、守恒量或不变量。",
+          "english": "Extract motion and compute equation residuals, conserved quantities, or invariants."
+        },
+        {
+          "start": 98771,
+          "end": 98789,
+          "source": "模型内部偏好",
+          "english": "Internal model preferences"
+        },
+        {
+          "start": 98796,
+          "end": 98853,
+          "source": "比较模型对合理 / 不合理视频分配的概率。",
+          "english": "Compare the probabilities the model assigns to plausible / implausible videos."
+        },
+        {
+          "start": 98905,
+          "end": 98920,
+          "source": "评价器能力",
+          "english": "Evaluator capability"
+        },
+        {
+          "start": 98927,
+          "end": 98988,
+          "source": "先验证 VLM 或自动 metric 是否能识别真实物理。",
+          "english": "First verify whether the VLM or automatic metric can recognize physically realistic behavior."
+        },
+        {
+          "start": 99049,
+          "end": 99151,
+          "source": "一条排行榜无法同时回答“输出好不好”“模型懂不懂”“评价器准不准”。",
+          "english": "A single leaderboard cannot simultaneously answer “Are the outputs good?”, “Does the model understand?”, and “Is the evaluator accurate?”"
+        },
+        {
+          "start": 99526,
+          "end": 99665,
+          "source": "benchmark 部分先分清评测对象。开放 T2V、真实未来预测、定律残差和内部 likelihood preference 不是同一任务。",
+          "english": "The benchmark section first distinguishes what is being evaluated. Open-ended T2V, real-world future prediction, physical-law residuals, and internal likelihood preference are distinct tasks."
+        },
+        {
+          "start": 99683,
+          "end": 99818,
+          "source": "因此不要把这些分数放成一个总榜。它们回答的问题、可访问的输入、生成自由度和评价假设都不同。",
+          "english": "Keep these scores off a single overall leaderboard. They differ in the questions they answer, the inputs they can access, the degrees of freedom in generation, and their evaluation assumptions."
+        },
+        {
+          "start": 100216,
+          "end": 100238,
+          "source": "开放世界 benchmark",
+          "english": "Open-world benchmarks: broad but judge-dependent"
+        },
+        {
+          "start": 100400,
+          "end": 100455,
+          "source": "开放世界 benchmark：覆盖广，但依赖判断者",
+          "english": "Open-world benchmarks: broad but judge-dependent"
+        },
+        {
+          "start": 100822,
+          "end": 100912,
+          "source": "先拆语义遵从与物理常识；再扩展到动作中心、细粒度规则和难例。",
+          "english": "First separate semantic compliance from physical commonsense; then extend to action-centric evaluation, fine-grained rules, and difficult cases."
+        },
+        {
+          "start": 101097,
+          "end": 101202,
+          "source": "覆盖力学、光学、热学与材料属性；以关键现象、时序和整体自然度分层判断。",
+          "english": "Covers mechanics, optics, thermodynamics, and material properties, with evaluation at the levels of key phenomena, temporal order, and overall naturalness."
+        },
+        {
+          "start": 101380,
+          "end": 101472,
+          "source": "从基础运动到复合、人 / 动物与 anti-physics 提示，扩大开放场景覆盖。",
+          "english": "Expand coverage of open-ended scenarios from basic motion to compound motion, human / animal motion, and anti-physics prompts."
+        },
+        {
+          "start": 101596,
+          "end": 101617,
+          "source": "目标事件发生？",
+          "english": "Did the target event occur?"
+        },
+        {
+          "start": 101751,
+          "end": 101775,
+          "source": "看起来物理合理？",
+          "english": "Does it look physically plausible?"
+        },
+        {
+          "start": 101912,
+          "end": 101933,
+          "source": "违反哪条规则？",
+          "english": "Which rule was violated?"
+        },
+        {
+          "start": 102063,
+          "end": 102078,
+          "source": "共同盲点：",
+          "english": "Shared blind spot:"
+        },
+        {
+          "start": 102087,
+          "end": 102202,
+          "source": "画面质量可能干扰物理判断；VLM 可能合理化错误；开放提示通常缺少可测初态与真值。",
+          "english": "Visual quality may interfere with physics judgments. A VLM may rationalize errors. Open-ended prompts often lack a measurable initial state and ground truth."
+        },
+        {
+          "start": 102525,
+          "end": 102709,
+          "source": "这三类 benchmark 适合测试广覆盖的生成能力。VideoPhy 系列把语义和物理拆开；PhyGenBench 扩到多物理领域；PhyWorldBench 加入复合与反物理提示。",
+          "english": "These three classes of benchmark are suitable for testing generation capabilities across a wide range of tasks. The VideoPhy series separates semantics and physics. PhyGenBench extends coverage to multiple domains of physics. PhyWorldBench adds composite and physics-violating prompts."
+        },
+        {
+          "start": 102727,
+          "end": 102906,
+          "source": "它们的共同成本是缺少完整真实状态，最终依赖人或 VLM 判断“看起来合理”。因此要警惕视觉质量、提示遵从和物理正确之间的混淆。",
+          "english": "They share a limitation: without complete ground-truth states, they ultimately rely on humans or a VLM to judge what “looks plausible.” This makes it important to avoid conflating visual quality, prompt adherence, and physical correctness."
+        },
+        {
+          "start": 103406,
+          "end": 103448,
+          "source": "真实未来、物理规律与模型内部",
+          "english": "Real futures, law residuals, and internal preferences"
+        },
+        {
+          "start": 103615,
+          "end": 103669,
+          "source": "从真实未来，到物理规律，再到模型内部",
+          "english": "Real futures, law residuals, and internal preferences"
+        },
+        {
+          "start": 103962,
+          "end": 104067,
+          "source": "受控真实实验；给初始观测，比较生成未来与真实重复实验的运动区域和演化。",
+          "english": "Controlled real-world experiment; provide the initial observation and compare motion regions and evolution in the generated future with those in repeated real experiments."
+        },
+        {
+          "start": 104147,
+          "end": 104153,
+          "source": "问：",
+          "english": "Q:"
+        },
+        {
+          "start": 104162,
+          "end": 104210,
+          "source": "预测是否接近这个真实系统的未来？",
+          "english": "Is the prediction close to the real system’s future behavior?"
+        },
+        {
+          "start": 104468,
+          "end": 104564,
+          "source": "从视频提取二维轨迹，以动力方程和能量、加速度、动量等不变量评分。",
+          "english": "Extract 2D trajectories from video and score them using equations of motion and invariants such as energy, acceleration, and momentum."
+        },
+        {
+          "start": 104634,
+          "end": 104640,
+          "source": "问：",
+          "english": "Q:"
+        },
+        {
+          "start": 104649,
+          "end": 104703,
+          "source": "即使未来不同，它是否仍满足对应规律？",
+          "english": "Even if the future differs, does it still obey the relevant laws?"
+        },
+        {
+          "start": 104964,
+          "end": 105066,
+          "source": "构造视觉匹配的 valid / invalid 视频对，比较扩散模型自身的 likelihood preference。",
+          "english": "Construct visually matched valid / invalid video pairs and compare the diffusion model’s own likelihood preference."
+        },
+        {
+          "start": 105146,
+          "end": 105152,
+          "source": "问：",
+          "english": "Q:"
+        },
+        {
+          "start": 105161,
+          "end": 105209,
+          "source": "模型内部是否给合理视频更高概率？",
+          "english": "Does the model internally assign higher probabilities to plausible videos?"
+        },
+        {
+          "start": 105283,
+          "end": 105382,
+          "source": "越接近定量验证，条件通常越受控；越接近开放生成，物理真值越难确定。",
+          "english": "Conditions are typically more controlled as tasks approach quantitative validation, and physical ground truth is harder to determine as tasks approach open-ended generation."
+        },
+        {
+          "start": 105742,
+          "end": 106010,
+          "source": "Physics-IQ、Morpheus 与 LikePhys 分别代表三个问题。Physics-IQ 与真实重复实验未来比较；Morpheus 不要求唯一未来，而是检查轨迹是否满足定律；LikePhys 完全不评生成画质，而是探测模型对成对视频的概率偏好。",
+          "english": "Physics-IQ, Morpheus, and LikePhys address three different questions. Physics-IQ compares against real futures from repeated experiments; Morpheus checks whether trajectories obey physical laws without requiring a unique future; LikePhys probes the model’s probabilistic preferences over paired videos without evaluating generated visual quality at all."
+        },
+        {
+          "start": 106028,
+          "end": 106190,
+          "source": "三者的数据版本和实验条件不同，因此这里不混排规模数字，也不把分数做横向排行榜；只比较它们各自回答的评测问题。",
+          "english": "The three use different dataset versions and experimental conditions, so we neither list their scale figures side by side nor rank their scores on a shared leaderboard. We compare only the evaluation questions each addresses."
+        },
+        {
+          "start": 106529,
+          "end": 106560,
+          "source": "benchmark 本身也需要审计",
+          "english": "Audit the benchmark itself"
+        },
+        {
+          "start": 106711,
+          "end": 106742,
+          "source": "benchmark 本身也需要审计",
+          "english": "Audit the benchmark itself"
+        },
+        {
+          "start": 106908,
+          "end": 106924,
+          "source": "原始 benchmark",
+          "english": "Original benchmark"
+        },
+        {
+          "start": 106934,
+          "end": 106964,
+          "source": "提示、掩码、计分规则",
+          "english": "Prompts, masks, and scoring rules"
+        },
+        {
+          "start": 107078,
+          "end": 107093,
+          "source": "逐样本审计",
+          "english": "Per-sample audit"
+        },
+        {
+          "start": 107103,
+          "end": 107130,
+          "source": "混淆因素与错误真值",
+          "english": "Confounders and incorrect ground truth"
+        },
+        {
+          "start": 107268,
+          "end": 107298,
+          "source": "修正提示、样本与聚合",
+          "english": "Revise prompts, samples, and aggregation"
+        },
+        {
+          "start": 107433,
+          "end": 107477,
+          "source": "samples 涉及至少一种潜在测量错误",
+          "english": "samples involve at least one potential measurement error"
+        },
+        {
+          "start": 107558,
+          "end": 107586,
+          "source": "prompts 不清楚（34.8%）",
+          "english": "prompts are unclear (34.8%)"
+        },
+        {
+          "start": 107666,
+          "end": 107710,
+          "source": "Original / Verified 六模型排名一致性",
+          "english": "Original / Verified ranking agreement across six models"
+        },
+        {
+          "start": 107876,
+          "end": 107889,
+          "source": " 的提醒：",
+          "english": " 's reminder:"
+        },
+        {
+          "start": 107898,
+          "end": 108022,
+          "source": "prompt、GT activation、计分与聚合都改变后，两版分数不再是同一把尺；只能审慎比较排名重排。",
+          "english": "Once the prompt, GT activation, scoring, and aggregation all change, scores from the two versions no longer share a common scale; only changes in ranking can be compared, and with caution."
+        },
+        {
+          "start": 108113,
+          "end": 108125,
+          "source": "循环验证",
+          "english": "Cycle validation"
+        },
+        {
+          "start": 108135,
+          "end": 108191,
+          "source": "训练 reward 与最终 evaluator 是否同一个 VLM？",
+          "english": "Do the training reward and the final evaluator use the same VLM?"
+        },
+        {
+          "start": 108282,
+          "end": 108336,
+          "source": "真实视频与已知反例能否得到合理分数？",
+          "english": "Do real videos and known counterexamples receive reasonable scores?"
+        },
+        {
+          "start": 108408,
+          "end": 108417,
+          "source": "随机性",
+          "english": "Stochasticity"
+        },
+        {
+          "start": 108427,
+          "end": 108475,
+          "source": "报告多 seed，而不是只展示 best-of-N。",
+          "english": "Report results across multiple seeds instead of showing only best-of-N."
+        },
+        {
+          "start": 108547,
+          "end": 108559,
+          "source": "错误分解",
+          "english": "Error decomposition"
+        },
+        {
+          "start": 108569,
+          "end": 108620,
+          "source": "语义失败、视觉失败与物理失败分开。",
+          "english": "Separate semantic, visual, and physical failures."
+        },
+        {
+          "start": 108692,
+          "end": 108704,
+          "source": "证据组合",
+          "english": "Combination of evidence"
+        },
+        {
+          "start": 108714,
+          "end": 108756,
+          "source": "开放域判断 + 可测规律 + 人评。",
+          "english": "Open-domain judgment + measurable rules + human evaluation."
+        },
+        {
+          "start": 109014,
+          "end": 109244,
+          "source": "Physics-IQ Verified 对原 benchmark 做系统审计：57.6% 的 samples 涉及至少一种潜在测量错误；69 / 198 条 prompts 被判定不清楚，即 34.8%。Original 与 Verified 的六模型排名 Kendall tau 为 0.46。",
+          "english": "Physics-IQ Verified systematically audits the original benchmark: 57.6% of samples involve at least one potential measurement error; 69 / 198 prompts were judged unclear, or 34.8%. The six-model rankings for Original and Verified have a Kendall tau of 0.46."
+        },
+        {
+          "start": 109262,
+          "end": 109564,
+          "source": "Verified 同时修改 prompt、ground-truth activation、计分与聚合，因此两版绝对分数不能按同一尺度解释涨跌；可讨论的是排名重排。训练 reward 和最终 evaluator 也应尽量独立，并以真实视频做 sanity check，报告多随机样本和额外推理成本。",
+          "english": "Verified changes the prompt, ground-truth activation, scoring, and aggregation simultaneously, so increases or decreases in absolute scores across the two versions cannot be interpreted on a common scale; what can be discussed is how the rankings change. The training reward and final evaluator should also be as independent as possible. Use real videos for a sanity check and report results across multiple random samples and the additional inference cost."
+        },
+        {
+          "start": 109897,
+          "end": 109924,
+          "source": "我们真正缺少什么？",
+          "english": "Discussion: transferable physical mechanisms"
+        },
+        {
+          "start": 110081,
+          "end": 110108,
+          "source": "我们真正缺少什么？",
+          "english": "Discussion: transferable physical mechanisms"
+        },
+        {
+          "start": 110213,
+          "end": 110222,
+          "source": "结论：",
+          "english": "Conclusion:"
+        },
+        {
+          "start": 110231,
+          "end": 110438,
+          "source": "外部模拟、显式控制、训练内化和推理优化将长期并存。尚未解决的是：怎样让模型获得能跨场景泛化、响应物理变量变化，并长期稳定的物理机制。\n        ",
+          "english": "External simulation, explicit control, learning physics during training, and inference-time optimization will coexist in the long term. The open question is: how can models acquire physical mechanisms that generalize across scenes, respond to changes in physical variables, and remain stable over long horizons?\n        "
+        },
+        {
+          "start": 110574,
+          "end": 110607,
+          "source": "物理状态应该放在哪里？",
+          "english": "Where should the physical state reside?"
+        },
+        {
+          "start": 110628,
+          "end": 110702,
+          "source": "作为可解释的显式条件，还是隐含在生成模型 latent 中？",
+          "english": "As an interpretable, explicit condition, or implicitly in the generative model’s latent space?"
+        },
+        {
+          "start": 110853,
+          "end": 110874,
+          "source": "谁获得了能力？",
+          "english": "Who acquired the capability?"
+        },
+        {
+          "start": 110895,
+          "end": 110985,
+          "source": "inference-time 搜索生成更合理的视频，应该算模型能力还是系统能力？",
+          "english": "Should inference-time search that generates more plausible videos count as a model capability or a system capability?"
+        },
+        {
+          "start": 111137,
+          "end": 111164,
+          "source": "怎样证明学到机制？",
+          "english": "How can we show that it learned the mechanism?"
+        },
+        {
+          "start": 111185,
+          "end": 111278,
+          "source": "能否固定场景，只改变 force、mass、friction，检验结果是否按规律变化？",
+          "english": "Can we hold the scene fixed and vary only force, mass, and friction to test whether the outcome changes according to physical laws?"
+        },
+        {
+          "start": 111632,
+          "end": 111833,
+          "source": "最后把开场问题收回来。进展的共同主线不是简单增加约束，而是在寻找更好的物理监督接口：状态、数据、表征、reward、latent dynamics 和 inference search。",
+          "english": "Finally, return to the opening question. The common thread in this progress is the search for better interfaces for physical supervision—state, data, representations, reward, latent dynamics, and inference search—beyond simply adding constraints."
+        },
+        {
+          "start": 111851,
+          "end": 112129,
+          "source": "讨论只保留三题：状态表示、模型与系统能力边界、以及单变量干预 benchmark。现场可用第三题自然引出一个统一实验：固定 backbone 和预算，比较不同监督接口在未见参数、外观、规律组合与长时尺度上的表现。",
+          "english": "Keep only three discussion topics: state representation, the capability limits of the model and system, and a single-variable intervention benchmark. During the talk, the third topic can lead into a unified experiment: fix the backbone and budget, then compare different supervision interfaces on unseen parameters, appearances, combinations of rules, and long time scales."
+        },
+        {
+          "start": 112423,
+          "end": 112506,
+          "source": "← → / Space 翻页 · O 总览 · N 讲稿 · F 全屏 · 虚线术语可悬停",
+          "english": "← → / Space Navigate slides · O Overview · N Speaker notes · F Full screen · Hover over terms marked with a dashed line"
+        },
+        {
+          "start": 112549,
+          "end": 112561,
+          "source": "演示控制",
+          "english": "Presentation controls"
+        },
+        {
+          "start": 112631,
+          "end": 112640,
+          "source": "上一页",
+          "english": "Previous slide"
+        },
+        {
+          "start": 112722,
+          "end": 112731,
+          "source": "下一页",
+          "english": "Next slide"
+        },
+        {
+          "start": 112817,
+          "end": 112823,
+          "source": "总览",
+          "english": "Overview"
+        },
+        {
+          "start": 112927,
+          "end": 112939,
+          "source": "讲稿提示",
+          "english": "Speaker Notes"
+        },
+        {
+          "start": 113074,
+          "end": 113080,
+          "source": "全屏",
+          "english": "Fullscreen"
+        },
+        {
+          "start": 113223,
+          "end": 113235,
+          "source": "演示进度",
+          "english": "Presentation progress"
+        },
+        {
+          "start": 113413,
+          "end": 113425,
+          "source": "讲稿提示",
+          "english": "Speaker Notes"
+        },
+        {
+          "start": 114626,
+          "end": 114757,
+          "source": "'Vision-Language Model：同时处理图像或视频与文本；这里常被用作运动规划器、训练监督器或评价器。'",
+          "english": "\"Vision-Language Model: processes images or video together with text; here it is often used as a motion planner, training supervisor, or evaluator.\""
+        },
+        {
+          "start": 114778,
+          "end": 114801,
+          "source": "'Reward / 奖励信号'",
+          "english": "\"Reward / reward signal\""
+        },
+        {
+          "start": 114839,
+          "end": 114965,
+          "source": "'把输出映射为可优化分数的信号；它可能来自人类偏好、VLM 判断、真实视频或可测物理规律。'",
+          "english": "\"A signal that maps outputs to a score that can be optimized. It may come from human preferences, VLM judgments, real videos, or measurable physical laws.\""
+        },
+        {
+          "start": 115016,
+          "end": 115112,
+          "source": "'Supervised Fine-Tuning：用成对的输入与目标视频继续监督训练预训练模型。'",
+          "english": "\"Supervised Fine-Tuning: Continue supervised training of a pretrained model using paired inputs and target videos.\""
+        },
+        {
+          "start": 115163,
+          "end": 115282,
+          "source": "'Direct Preference Optimization：利用较好与较差样本对，直接提高模型对偏好结果的相对概率。'",
+          "english": "\"Direct Preference Optimization: use pairs of better and worse samples to directly increase the relative probability the model assigns to preferred outcomes.\""
+        },
+        {
+          "start": 115358,
+          "end": 115489,
+          "source": "'为同一条件生成 N 个候选，再由评分器选择最高分结果；它改善系统输出，但不改变生成器权重。'",
+          "english": "\"Generate N candidates for the same condition, then have a scorer select the highest-scoring result; this improves system output without changing generator weights.\""
+        },
+        {
+          "start": 115565,
+          "end": 115684,
+          "source": "'对生成视频进行自动或人工评分的评价者；其偏差会直接限制训练结论或排行榜可信度。'",
+          "english": "\"An automated or human judge that scores generated videos; its biases can directly limit the validity of training conclusions or the credibility of leaderboards.\""
+        },
+        {
+          "start": 115771,
+          "end": 115905,
+          "source": "'生成过程中保留物理模拟器参与状态恢复、演化或反向修正，而不是只在训练数据阶段使用模拟器。'",
+          "english": "\"Keep the physics simulator involved during generation in state recovery, evolution, or backward correction, rather than using it only at the training data stage.\""
+        },
+        {
+          "start": 115926,
+          "end": 115940,
+          "source": "'状态辨识'",
+          "english": "\"State recognition\""
+        },
+        {
+          "start": 115952,
+          "end": 115966,
+          "source": "'状态辨识'",
+          "english": "\"State recognition\""
+        },
+        {
+          "start": 115974,
+          "end": 116093,
+          "source": "'从有限图像或视频观测反推出位置、速度、几何、质量、材料、接触与外力等隐藏状态。'",
+          "english": "\"Infer hidden states such as position, velocity, geometry, mass, material, contact, and external forces from limited image or video observations.\""
+        },
+        {
+          "start": 116144,
+          "end": 116260,
+          "source": "'Material Point Method：用运动粒子携带材料状态、借助背景网格计算连续介质形变与受力。'",
+          "english": "\"Material Point Method: Use moving particles to carry material state and a background grid to compute continuum deformation and forces.\""
+        },
+        {
+          "start": 116345,
+          "end": 116470,
+          "source": "'估计相邻帧中每个像素的二维位移；它能描述可见运动，但不直接给出质量、力或材料属性。'",
+          "english": "\"Estimate the 2D displacement of each pixel between adjacent frames; it describes visible motion without directly providing mass, force, or material properties.\""
+        },
+        {
+          "start": 116549,
+          "end": 116668,
+          "source": "'对象或空间点随时间的位置序列；它通常约束运动结果，而不是产生该结果的物理原因。'",
+          "english": "\"A sequence of positions of an object or point in space over time. It typically constrains the outcome of motion, rather than the physical cause of that outcome.\""
+        },
+        {
+          "start": 116738,
+          "end": 116839,
+          "source": "'在视频生成前先把文本或图像转化为事件顺序、粗轨迹或运动计划的模块。'",
+          "english": "\"A module that converts text or images into an event sequence, coarse trajectory, or motion plan before video generation.\""
+        },
+        {
+          "start": 116948,
+          "end": 117052,
+          "source": "'用神经网络参数化动力学微分方程，根据当前状态与条件连续预测未来状态。'",
+          "english": "\"Use a neural network to parameterize differential equations for the dynamics and continuously predict future states from the current state and conditions.\""
+        },
+        {
+          "start": 117125,
+          "end": 117223,
+          "source": "'在去噪或采样过程中用条件、评分梯度或额外特征改变生成轨迹的方向。'",
+          "english": "\"Use conditioning, score gradients, or additional features during denoising or sampling to change the direction of the generation trajectory.\""
+        },
+        {
+          "start": 117288,
+          "end": 117425,
+          "source": "'附加在预训练生成模型旁的可训练控制分支，用结构或属性条件约束输出，同时可保持主干网络冻结。'",
+          "english": "\"A trainable control branch attached to a pretrained generative model that constrains the output using structural or attribute conditioning and allows the backbone to remain frozen.\""
+        },
+        {
+          "start": 117498,
+          "end": 117605,
+          "source": "'承担主要视频生成能力的基础网络；ControlNet、adapter 或评价器通常围绕它扩展。'",
+          "english": "\"The base network that provides the main video generation capability. ControlNet, adapter, or evaluator modules are typically built around it.\""
+        },
+        {
+          "start": 117626,
+          "end": 117643,
+          "source": "'物理属性图'",
+          "english": "\"Physical property map\""
+        },
+        {
+          "start": 117655,
+          "end": 117672,
+          "source": "'物理属性图'",
+          "english": "\"Physical property map\""
+        },
+        {
+          "start": 117674,
+          "end": 117685,
+          "source": "'属性图'",
+          "english": "\"Attribute graph\""
+        },
+        {
+          "start": 117693,
+          "end": 117815,
+          "source": "'与图像位置对齐的摩擦、恢复系数、形变、受力等条件图，用来显式控制不同区域的物性。'",
+          "english": "\"Conditioning maps aligned with image locations, encoding properties such as friction, coefficient of restitution, deformation, and applied forces to explicitly control physical properties in different regions.\""
+        },
+        {
+          "start": 117903,
+          "end": 118022,
+          "source": "'预训练完成后，再用定向数据、偏好或奖励进行训练，以改变模型在特定任务上的行为。'",
+          "english": "\"After pretraining, train further with targeted data, preferences, or rewards to change the model’s behavior on specific tasks.\""
+        },
+        {
+          "start": 118110,
+          "end": 118243,
+          "source": "'改进来自生成器或其可训练组件的权重变化；必须说明实际更新的是 backbone、adapter 还是控制分支。'",
+          "english": "\"Improvement comes from changes to the weights of the generator or its trainable components. Specify whether the backbone, adapter, or control branch was actually updated.\""
+        },
+        {
+          "start": 118334,
+          "end": 118456,
+          "source": "'生成器权重不一定改变，而由外部模块、候选搜索、重排或采样策略改善整个系统的输出。'",
+          "english": "\"External modules, candidate search, reranking, or sampling strategies improve the system's output, with or without changes to the generator weights.\""
+        },
+        {
+          "start": 118543,
+          "end": 118557,
+          "source": "'表征对齐'",
+          "english": "\"Representation alignment\""
+        },
+        {
+          "start": 118565,
+          "end": 118675,
+          "source": "'让生成模型的中间特征接近教师模型中被认为包含时空、运动或物理信息的表征。'",
+          "english": "\"Align the generative model's intermediate features with teacher model representations thought to contain spatiotemporal, motion, or physical information.\""
+        },
+        {
+          "start": 118750,
+          "end": 118842,
+          "source": "'中间表征中主要编码运动变化、尽量弱化外观内容的一组特征方向。'",
+          "english": "\"A set of feature directions in the intermediate representation that primarily encode motion changes while minimizing appearance information.\""
+        },
+        {
+          "start": 118937,
+          "end": 119035,
+          "source": "'同一条件下由较优和较差视频组成的训练对，用于教模型学习相对偏好。'",
+          "english": "\"A training pair consisting of a better and a worse video under the same condition, used to teach the model relative preferences.\""
+        },
+        {
+          "start": 119104,
+          "end": 119220,
+          "source": "'学习把视频映射为偏好分数的模型，可用于训练生成器、筛选候选或提供推理时引导。'",
+          "english": "\"Learn a model that maps videos to preference scores and can be used to train generators, filter candidates, or provide inference-time guidance.\""
+        },
+        {
+          "start": 119284,
+          "end": 119409,
+          "source": "'当目标物理量无法直接测量时使用的可计算替代信号；代理有效不等于原目标已被准确测到。'",
+          "english": "\"A computable substitute signal used when the physical quantity of interest cannot be measured directly. An effective proxy does not establish that the original target has been measured accurately.\""
+        },
+        {
+          "start": 119512,
+          "end": 119598,
+          "source": "'在像素之外的潜在表示空间中编码并预测状态如何随时间演化。'",
+          "english": "\"Encode and predict how state evolves over time in a latent representation space beyond pixels.\""
+        },
+        {
+          "start": 119680,
+          "end": 119775,
+          "source": "'根据当前观测以及可能的动作或条件预测未来状态或未来观测的模型。'",
+          "english": "\"A model that predicts future states or observations from current observations and possible actions or conditions.\""
+        },
+        {
+          "start": 119848,
+          "end": 119961,
+          "source": "'检查候选视频是否满足条件或物理要求的判别模块，常用于剪枝、重排或触发重试。'",
+          "english": "\"A discriminator module that checks whether candidate videos satisfy conditioning or physical requirements, often used for pruning, reranking, or triggering retries.\""
+        },
+        {
+          "start": 120012,
+          "end": 120108,
+          "source": "'Diffusion Transformer：用 Transformer 作为扩散或流匹配模型的主要去噪网络。'",
+          "english": "\"Diffusion Transformer: uses a Transformer as the main denoising network in a diffusion or flow matching model.\""
+        },
+        {
+          "start": 120201,
+          "end": 120311,
+          "source": "'不重新训练生成器，而在推理阶段通过搜索、重排、梯度引导或自修正提高输出。'",
+          "english": "\"Improve outputs at inference time with search, reranking, gradient guidance, or self-correction, without retraining the generator.\""
+        },
+        {
+          "start": 120387,
+          "end": 120518,
+          "source": "'固定数据、任务协议和指标的评测集合；只有输入、采样与计分口径一致时，数字才可直接比较。'",
+          "english": "\"An evaluation suite with fixed data, task protocols, and metrics; scores are directly comparable only when inputs, sampling, and scoring protocols match.\""
+        },
+        {
+          "start": 120605,
+          "end": 120733,
+          "source": "'比较模型自身给合理与不合理视频分配的相对概率，用来探测模型内部是否偏好物理正确结果。'",
+          "english": "\"Compare the relative probabilities the model itself assigns to plausible and implausible videos to probe whether it internally favors physically correct outcomes.\""
+        },
+        {
+          "start": 120797,
+          "end": 120914,
+          "source": "'衡量两种排名顺序一致性的秩相关系数；1 表示完全一致，0 表示没有稳定的排序关系。'",
+          "english": "\"A rank correlation coefficient measuring agreement between two rankings. 1 indicates perfect agreement, and 0 indicates no stable ranking relationship.\""
+        },
+        {
+          "start": 120983,
+          "end": 121093,
+          "source": "'用真实视频、已知正确样本和明确反例验证评价器是否至少给出方向正确的分数。'",
+          "english": "\"Use real videos, known correct samples, and clear counterexamples to verify that the evaluator's scores at least move in the right direction.\""
+        },
+        {
+          "start": 121114,
+          "end": 121131,
+          "source": "'单变量干预'",
+          "english": "\"Single-variable intervention\""
+        },
+        {
+          "start": 121143,
+          "end": 121160,
+          "source": "'单变量干预'",
+          "english": "\"Single-variable intervention\""
+        },
+        {
+          "start": 121168,
+          "end": 121290,
+          "source": "'保持外观、场景和其他条件不变，只改变一个物理变量，再检查未来是否按预期规律变化。'",
+          "english": "\"Keep the appearance, scene, and other conditions fixed, change just one physical variable, and check whether the future changes according to the expected law.\""
+        },
+        {
+          "start": 123791,
+          "end": 123803,
+          "source": "'术语 · '",
+          "english": "\"Term · \""
+        },
+        {
+          "start": 125718,
+          "end": 125736,
+          "source": "'讲稿提示 · '",
+          "english": "\"Speaker Notes · \""
+        },
+        {
+          "start": 125824,
+          "end": 125860,
+          "source": "'<p>本页暂无讲稿提示。</p>'",
+          "english": "\"<p>No speaker cues for this slide yet.<\\/p>\""
+        },
+        {
+          "start": 126718,
+          "end": 126780,
+          "source": "'物理一致性视频生成｜谁在教生成模型物理？'",
+          "english": "\"Physically consistent video generation｜Who teaches generative models physics?\""
+        },
+        {
+          "start": 126815,
+          "end": 126847,
+          "source": "'｜物理一致性视频生成'",
+          "english": "\"｜Physically consistent video generation\""
+        }
+      ]
+    }
+  ],
+  "runtime_labels": {}
+}
