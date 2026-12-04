@@ -111,9 +111,9 @@ slides in order; source-language figures and interactive detail remain
 available in the original deck.
 
 Set `slides_english: presentation-en.html` in the discussion metadata. The
-build adds a **中文原版 / English** choice to each discussion reading page and
-direct English links to the homepage, archive, People, and Tags lists. These
-language controls are generated; do not edit their `GENERATED` regions.
+build places **English** next to each **Oral** link. Oral opens the original
+Chinese presentation; English opens `presentation-en.html` directly. The
+homepage, archive, People, and Tags lists also link directly to both versions.
 Project showcases currently use English as their original language.
 
 `data/presentation-sources.json` records original SHA-256 hashes, slide counts,

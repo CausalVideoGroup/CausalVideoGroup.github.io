@@ -319,43 +319,56 @@ def build_discussion_materials(root: Path, discussions: list[Discussion]) -> Non
                 )
 
 
-def english_edition_link(item: Discussion, prefix: str) -> str:
+def presentation_edition_links(item: Discussion, prefix: str) -> str:
+    original = f"{prefix}discussions/{item.directory}/presentation.html"
+    links = (
+        f'<a class="edition-link" href="{html.escape(original, quote=True)}" '
+        f'hreflang="zh-CN" aria-label="Oral presentation: {html.escape(item.title, quote=True)}">Oral</a>'
+    )
     if not item.slides_english:
-        return ""
+        return links
     url = f"{prefix}discussions/{item.directory}/{item.slides_english}"
-    return (
+    return links + ' ' + (
         f'<a class="edition-link" href="{html.escape(url, quote=True)}" '
         f'hreflang="en" lang="en" aria-label="English version: {html.escape(item.title, quote=True)}">English</a>'
     )
 
 
-def build_discussion_language_options(root: Path, discussions: list[Discussion]) -> None:
-    """Expose both presentation editions on every discussion reading page."""
-    region_name = "presentation-language"
-    header = re.compile(r'(<header\b[^>]*class="[^"]*\bpage-header\b[^"]*"[^>]*>)(.*?)(</header>)', re.DOTALL)
+def build_discussion_presentation_links(root: Path, discussions: list[Discussion]) -> None:
+    """Place a direct English link next to the existing Chinese Oral link."""
+    legacy_options = re.compile(r'\s*<!-- GENERATED:presentation-language:START -->.*?<!-- GENERATED:presentation-language:END -->\s*', re.DOTALL)
+    original_link = re.compile(r'<a\b([^>]*\bhref="presentation\.html"[^>]*)>.*?</a>', re.DOTALL)
+    navigation = re.compile(r'(<nav\b[^>]*class="[^"]*\bsite-nav\b[^"]*"[^>]*>)(.*?)(</nav>)', re.DOTALL)
     for item in discussions:
         if not item.slides_english:
             continue
         folder = root / "discussions" / item.directory
+        english_link = re.compile(r'\s*<a\b[^>]*\bhref="' + re.escape(item.slides_english) + r'"[^>]*>.*?</a>', re.DOTALL)
         for page in sorted(folder.glob("*.html")):
             if page.name == "presentation.html":
                 continue
-            current = ' aria-current="page"' if page.name == item.slides_english else ""
-            choices = (
-                '<nav class="language-options" aria-label="Presentation language">'
-                '<span class="language-options-label">Presentation language</span>'
-                '<a href="presentation.html" hreflang="zh-CN" lang="zh-CN">中文原版</a>'
-                f'<a href="{html.escape(item.slides_english, quote=True)}" hreflang="en" lang="en"{current}>English</a>'
-                '</nav>'
-            )
             source = page.read_text(encoding="utf-8")
-            if START.format(name=region_name) in source:
-                rendered = replace_region(source, region_name, choices)
-            else:
-                region = f'\n{START.format(name=region_name)}\n{choices}\n{END.format(name=region_name)}\n'
-                rendered, count = header.subn(lambda match: match[1] + match[2].rstrip() + region + match[3], source, count=1)
+            rendered = legacy_options.sub('\n', source)
+            if page.name != item.slides_english:
+                rendered = english_link.sub('', rendered)
+
+                def pair(match):
+                    attributes = re.sub(r'\s+(?:hreflang|lang|aria-current)="[^"]*"', '', match[1])
+                    english_class = ' class="button secondary"' if re.search(r'class="[^"]*\bbutton\b', attributes) else ''
+                    return (
+                        f'<a{attributes} hreflang="zh-CN">Oral</a> '
+                        f'<a{english_class} href="{html.escape(item.slides_english, quote=True)}" hreflang="en">English</a>'
+                    )
+
+                rendered, count = original_link.subn(pair, rendered)
                 if not count:
-                    raise ValueError(f"{page}: missing page header for presentation language choices")
+                    links = (
+                        '<a href="presentation.html" hreflang="zh-CN">Oral</a> '
+                        f'<a href="{html.escape(item.slides_english, quote=True)}" hreflang="en">English</a>'
+                    )
+                    rendered, count = navigation.subn(lambda match: match[1] + match[2].rstrip() + links + match[3], rendered, count=1)
+                    if not count:
+                        raise ValueError(f"{page}: missing navigation for presentation links")
             page.write_text(rendered, encoding="utf-8")
 
 
@@ -368,7 +381,7 @@ def discussion_card(item: Discussion, prefix: str) -> str:
         f'<p>{html.escape(item.summary)}</p>'
         f'<p><span class="tag">{html.escape(item.status)}</span> {tags_html(item.tags)}</p>'
         f'<div class="card-actions"><a class="card-link" href="{url}">Read discussion</a>'
-        f'{english_edition_link(item, prefix)}</div>'
+        f'{presentation_edition_links(item, prefix)}</div>'
         '</article>'
     )
 
@@ -393,7 +406,7 @@ def build(root: Path) -> None:
     projects = load_projects(root)
     leaders = load_people(root / "data" / "people.yaml")
     build_discussion_materials(root, discussions)
-    build_discussion_language_options(root, discussions)
+    build_discussion_presentation_links(root, discussions)
 
     recent = discussions[:3]
     home_content = (
@@ -425,7 +438,7 @@ def build(root: Path) -> None:
         led = [item for item in discussions if item.leader_short_name == short_name]
         owned = [item for item in projects if item.leader_short_name == short_name]
         links = "".join(
-            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.date)} · {html.escape(item.title)}</a> {english_edition_link(item, "../")}</li>'
+            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.date)} · {html.escape(item.title)}</a> {presentation_edition_links(item, "../")}</li>'
             for item in led
         )
         project_links = "".join(
@@ -470,7 +483,7 @@ def build(root: Path) -> None:
     for tag in sorted(set(tag_map) | set(project_tag_map)):
         items = tag_map.get(tag, [])
         links = "".join(
-            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.title)}</a> {english_edition_link(item, "../")}</li>'
+            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.title)}</a> {presentation_edition_links(item, "../")}</li>'
             for item in items
         )
         project_links = "".join(
