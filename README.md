@@ -114,7 +114,8 @@ separate `reading-en.html` companion.
 Set `slides_english: presentation-en.html` in the discussion metadata. The
 build places **English** next to each **Oral** link. Oral opens the original
 Chinese presentation; English opens `presentation-en.html` directly. The
-homepage, archive, People, and Tags lists also link directly to both versions.
+homepage, archive, and Tags lists also link directly to both versions. People
+cards link to the project or discussion overview.
 Project showcases currently use English as their original language.
 
 `data/presentation-sources.json` records original SHA-256 hashes, slide counts,
