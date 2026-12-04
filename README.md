@@ -104,11 +104,12 @@ following implementation steps.
 
 ## Presentation originals and English editions
 
-Each archived discussion keeps its original `presentation.html`. English
-reading companions are edited in `presentation-en.md` and rendered to
-`presentation-en.html` by the same build command. They cover the original
-slides in order; source-language figures and interactive detail remain
-available in the original deck.
+Each archived discussion keeps its original `presentation.html`. Its English
+slide deck, `presentation-en.html`, preserves the original slide structure,
+figures, videos, and interaction code. Localized text ranges are maintained in
+`presentation-en-translations.json` and checked against the original hashes.
+English reading notes are edited in `presentation-en.md` and rendered to the
+separate `reading-en.html` companion.
 
 Set `slides_english: presentation-en.html` in the discussion metadata. The
 build places **English** next to each **Oral** link. Oral opens the original

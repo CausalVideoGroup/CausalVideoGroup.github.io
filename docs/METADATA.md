@@ -111,13 +111,15 @@ internal use, credentials, or access-controlled URLs.
 ## Presentation languages
 
 Use `slides` for the unchanged original and `slides_english` for a separate
-English reading edition:
+English slide presentation:
 
 ```yaml
 slides: presentation.html
 slides_english: presentation-en.html
 ```
 
-The editable companion is `presentation-en.md`. Its numbered sections must
-match the slide order and count in `data/presentation-sources.json`. An English
-summary is not an English presentation or proof of an author-supplied original.
+The interactive English deck is localized from the original using
+`presentation-en-translations.json`, preserving its layout, figures, videos,
+and interaction code. The separate reading companion is edited in
+`presentation-en.md` and rendered as `reading-en.html`. Its numbered sections
+must match the original slides in `data/presentation-sources.json`.

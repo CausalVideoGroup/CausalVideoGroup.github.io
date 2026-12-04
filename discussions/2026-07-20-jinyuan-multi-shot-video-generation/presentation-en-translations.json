@@ -1,0 +1,2457 @@
+{
+  "version": 1,
+  "translation_method": "English localization of the original slide HTML and UI strings; original layout, assets, and interaction code retained.",
+  "sources": [
+    {
+      "source": "presentation.html",
+      "output": "presentation-en.html",
+      "sha256": "079c5ed8174850a516a77c1d3fc34c4ae0343bd416d87d8131d67f777ec32a98",
+      "patches": [
+        {
+          "start": 28,
+          "end": 33,
+          "source": "zh-CN",
+          "english": "en"
+        },
+        {
+          "start": 141,
+          "end": 189,
+          "source": "Multi-Shot Video Generation · Literature Review",
+          "english": "Multi-shot video generation · English presentation"
+        },
+        {
+          "start": 537,
+          "end": 564,
+          "source": "Multi-Shot Video Generation",
+          "english": "Multi-shot video generation"
+        },
+        {
+          "start": 3666,
+          "end": 3690,
+          "source": "好镜头只是起点：",
+          "english": "A good shot is only the beginning:"
+        },
+        {
+          "start": 3722,
+          "end": 3775,
+          "source": "变化要有镜头语言，一致性要跨越 cuts。",
+          "english": "change needs cinematic language; consistency must survive the cuts."
+        },
+        {
+          "start": 3983,
+          "end": 4287,
+          "source": "这份报告讨论 multi-shot video generation。重点不是逐篇罗列论文，而是回答一个共同问题：多个镜头在生成时怎样共享信息。我们会沿四条路线展开，从一次联合去噪、逐镜头生成、因果流式生成，一直到模型外部的规划与反馈系统。",
+          "english": "This presentation examines multi-shot video generation. Rather than cataloguing papers one by one, it asks a shared question: how should multiple shots exchange information during generation? We organize the literature into four routes, from joint denoising in a single pass, to shot-by-shot generation, causal streaming, and finally planning and feedback systems outside the video model."
+        },
+        {
+          "start": 4294,
+          "end": 4495,
+          "source": "贯穿全场的判断是：multi-shot 不是把几段短视频拼在一起，而是要在 hard cut 制造变化的同时，控制人物、道具、环境和叙事状态中哪些保持、哪些改变。",
+          "english": "Our guiding view is that multi-shot generation is not merely the concatenation of short clips. A hard cut must introduce change while controlling which aspects of characters, props, environments, and narrative state persist and which are allowed to evolve."
+        },
+        {
+          "start": 4559,
+          "end": 4574,
+          "source": "Task Definition",
+          "english": "Task definition and boundaries"
+        },
+        {
+          "start": 4642,
+          "end": 4679,
+          "source": "Multi-shot：有明确镜头边界的",
+          "english": "Task definition and "
+        },
+        {
+          "start": 4707,
+          "end": 4725,
+          "source": "连续叙事生成",
+          "english": "boundaries"
+        },
+        {
+          "start": 4923,
+          "end": 4993,
+          "source": "全局故事 / 角色设定 + 按顺序排列的 per-shot descriptions",
+          "english": "Global story / character setup + an ordered sequence of per-shot descriptions"
+        },
+        {
+          "start": 5130,
+          "end": 5209,
+          "source": "由 hard cut 分隔的多个 shots；视角、构图、动作或时空可改变",
+          "english": "Multiple shots separated by hard cuts; viewpoint, composition, action, space, or time may change"
+        },
+        {
+          "start": 5843,
+          "end": 5863,
+          "source": "WIDE · 建立空间",
+          "english": "WIDE · ESTABLISH SPACE"
+        },
+        {
+          "start": 6553,
+          "end": 6577,
+          "source": "CLOSE-UP · 强调表情",
+          "english": "CLOSE-UP · EMPHASIZE EXPRESSION"
+        },
+        {
+          "start": 7221,
+          "end": 7244,
+          "source": "REVERSE · 切换视点",
+          "english": "REVERSE · SWITCH VIEWPOINT"
+        },
+        {
+          "start": 7410,
+          "end": 7492,
+          "source": "long video 强调持续时间；multi-shot 强调镜头边界与镜头间依赖。",
+          "english": "Long video emphasizes duration; multi-shot emphasizes shot boundaries and inter-shot dependencies."
+        },
+        {
+          "start": 7596,
+          "end": 7666,
+          "source": "scene 是叙事时空单位，一个 scene 可以包含多个 shots。",
+          "english": "A scene is a narrative unit of space and time; one scene may contain multiple shots."
+        },
+        {
+          "start": 7770,
+          "end": 7859,
+          "source": "本报告限定为显式建模 shot boundary 与 shot-level dependency 的视频方法。",
+          "english": "This review is limited to video methods that explicitly model shot boundaries and shot-level dependencies."
+        },
+        {
+          "start": 7925,
+          "end": 7951,
+          "source": "核心难点：consistency",
+          "english": "Central challenge: consistency"
+        },
+        {
+          "start": 7962,
+          "end": 8046,
+          "source": "不是所有镜头都相似，而是“该保持的保持、该变化的变化”。",
+          "english": "Not every shot should look alike: preserve what should persist, and change what should change."
+        },
+        {
+          "start": 8112,
+          "end": 8184,
+          "source": "Boundary: model chunk 只有与语义镜头边界对应时，才算 shot",
+          "english": "Boundary: a model chunk counts as a shot only when it aligns with a semantic shot boundary"
+        },
+        {
+          "start": 8293,
+          "end": 8532,
+          "source": "先给出任务定义：输入可以是完整故事，也可以是全局设定加逐镜头描述；输出是一段由明确 cut 分隔的视频。镜头之间允许改变视角、构图、动作甚至时空，但共同表达连贯叙事。",
+          "english": "We begin with the task definition. The input may be a complete story, or a global setup plus per-shot descriptions; the output is a video separated by explicit cuts. Viewpoint, composition, action, space, and time may change between shots, while the sequence still expresses a coherent narrative."
+        },
+        {
+          "start": 8539,
+          "end": 8797,
+          "source": "它不等于单纯的长视频，也不等于多场景。最重要的难点是 consistency：hard cut 本来就要求变化，所以指标不能只奖励相似，而要判断人物身份、道具状态、环境、风格和因果关系中哪些应当延续。",
+          "english": "This is neither simply long-video generation nor multi-scene generation. The central challenge is consistency: because hard cuts inherently require change, evaluation cannot reward similarity alone. It must determine which aspects of character identity, prop state, environment, style, and causal structure should persist."
+        },
+        {
+          "start": 8861,
+          "end": 8880,
+          "source": "Taxonomy & Contents",
+          "english": "Four routes and report structure"
+        },
+        {
+          "start": 8952,
+          "end": 8993,
+          "source": "四类方法，也是报告的四个 Part",
+          "english": "Four routes and report structure"
+        },
+        {
+          "start": 9025,
+          "end": 9149,
+          "source": "前三类看 shots 如何生成、历史怎样进入视频模型；第四类看模型外部怎样规划、检查与纠错。",
+          "english": "The first three ask how shots are generated and how history enters the video model; the fourth examines planning, inspection, and correction outside the model."
+        },
+        {
+          "start": 9379,
+          "end": 9439,
+          "source": "一个双向模型，一次调用联合生成全部 shots。",
+          "english": "One bidirectional model jointly generates all shots in a single call."
+        },
+        {
+          "start": 9675,
+          "end": 9728,
+          "source": "模型多次调用，每轮生成一个完整 shot。",
+          "english": "The model is called repeatedly, producing one complete shot per round."
+        },
+        {
+          "start": 9976,
+          "end": 10032,
+          "source": "按 frame / chunk 因果 rollout，复用有界状态。",
+          "english": "Causal rollout by frame or chunk, with bounded reusable state."
+        },
+        {
+          "start": 10276,
+          "end": 10330,
+          "source": "模型之外规划、管理参考、检查、重试。",
+          "english": "Plan, manage references, inspect, and retry outside the model."
+        },
+        {
+          "start": 10491,
+          "end": 10506,
+          "source": "关键边界：",
+          "english": "Key boundary:"
+        },
+        {
+          "start": 10513,
+          "end": 10609,
+          "source": "shot 内双向 diffusion 的 shot-AR，不等于 causal streaming；System 与前三类正交。",
+          "english": "shot-AR with bidirectional within-shot diffusion is not causal streaming; systems are orthogonal to the first three families."
+        },
+        {
+          "start": 10664,
+          "end": 10690,
+          "source": "综合比较 · 28–30：",
+          "english": "Synthesis · 28–30:"
+        },
+        {
+          "start": 10697,
+          "end": 10737,
+          "source": "trade-off、benchmark 现状与讨论。",
+          "english": "trade-offs, the benchmark landscape, and discussion."
+        },
+        {
+          "start": 10948,
+          "end": 11237,
+          "source": "这页同时承担 taxonomy 和目录。Holistic Joint 在一次调用里让所有镜头双向交互；Shot-Level AR 多次调用模型，每次产出完整镜头；Causal Streaming 进一步把生成粒度降到 frame 或 chunk；System 路线则在模型外部规划、检查与纠错。",
+          "english": "This slide serves as both the taxonomy and the table of contents. Holistic Joint allows all shots to interact bidirectionally within one call; Shot-Level AR invokes the model repeatedly, producing one complete shot each time; Causal Streaming reduces the generation unit further to a frame or chunk; and the System route plans, inspects, and corrects outside the video model."
+        },
+        {
+          "start": 11244,
+          "end": 11428,
+          "source": "分类依据是主要推理接口，不是论文中出现的模块名称。接下来依次进入四个 Part，最后用三页综合比较 trade-off、benchmark 现状和开放讨论。",
+          "english": "The classification follows the primary inference interface, not the names of modules in individual papers. We now examine the four parts in sequence, then conclude with three slides comparing trade-offs, the benchmark landscape, and open questions."
+        },
+        {
+          "start": 11505,
+          "end": 11529,
+          "source": "Part I · Holistic Joint",
+          "english": "Holistic joint generation"
+        },
+        {
+          "start": 11857,
+          "end": 11906,
+          "source": "所有 shots 在一次调用中双向统一去噪",
+          "english": "All shots are denoised jointly and bidirectionally in a single call"
+        },
+        {
+          "start": 12319,
+          "end": 12331,
+          "source": "共同接口",
+          "english": "Common interface"
+        },
+        {
+          "start": 12339,
+          "end": 12395,
+          "source": "inference 前通常给定 per-shot captions 与边界。",
+          "english": "Per-shot captions and boundaries are usually specified before inference."
+        },
+        {
+          "start": 12439,
+          "end": 12451,
+          "source": "核心问题",
+          "english": "Core problem"
+        },
+        {
+          "start": 12530,
+          "end": 12542,
+          "source": "主要代价",
+          "english": "Main costs"
+        },
+        {
+          "start": 12550,
+          "end": 12608,
+          "source": "总 token 扩展、完整脚本、局部修改需重算。",
+          "english": "Total token scaling, a complete script, and recomputation for local edits."
+        },
+        {
+          "start": 12823,
+          "end": 13137,
+          "source": "Holistic Joint 的共同特征，是在推理前就确定镜头数量、边界或时长，并准备逐镜头 caption；这些 caption 可以由 LLM 从故事自动解析，但在调用视频模型时已经存在。所有视觉 token 在同一次去噪中双向交互，所以没有逐轮 rollout 的误差累积。",
+          "english": "The defining feature of Holistic Joint methods is that the number, boundaries, or durations of shots are fixed before inference, together with per-shot captions. An LLM may derive these captions automatically from the story, but they already exist when the video model is invoked. All visual tokens interact bidirectionally within the same denoising process, avoiding round-by-round rollout error accumulation."
+        },
+        {
+          "start": 13144,
+          "end": 13346,
+          "source": "真正困难的是同一个上下文里有多条 caption：怎样让第 i 个镜头主要执行第 i 条描述，同时保留跨镜头视觉交流。这就是接下来三页的 caption-shot alignment。",
+          "english": "The real challenge is that one context contains several captions: how can shot i primarily execute caption i while preserving visual communication across shots? This is the caption–shot alignment problem addressed in the next three slides."
+        },
+        {
+          "start": 13418,
+          "end": 13441,
+          "source": "Holistic Joint Timeline",
+          "english": "Holistic-joint evolution"
+        },
+        {
+          "start": 13588,
+          "end": 13630,
+          "source": "从对齐原语，到长时与导演控制",
+          "english": "Holistic-joint evolution"
+        },
+        {
+          "start": 13756,
+          "end": 13777,
+          "source": "时间化事件控制",
+          "english": "Temporally grounded event control"
+        },
+        {
+          "start": 13966,
+          "end": 14005,
+          "source": "event captions 对齐一条联合视频",
+          "english": "event captions aligned to one joint video"
+        },
+        {
+          "start": 14121,
+          "end": 14142,
+          "source": "对齐与边界原语",
+          "english": "Alignment and boundary primitives"
+        },
+        {
+          "start": 14853,
+          "end": 14871,
+          "source": "面向具体问题",
+          "english": "Problem-specific methods"
+        },
+        {
+          "start": 15271,
+          "end": 15293,
+          "source": "真实电影 hard cuts",
+          "english": "hard cuts from real films"
+        },
+        {
+          "start": 15409,
+          "end": 15430,
+          "source": "规模与导演控制",
+          "english": "Scale and directorial control"
+        },
+        {
+          "start": 15623,
+          "end": 15646,
+          "source": "分钟级 joint context",
+          "english": "minute-scale joint context"
+        },
+        {
+          "start": 16028,
+          "end": 16057,
+          "source": "transition 与 camera control",
+          "english": "transition and camera control"
+        },
+        {
+          "start": 16173,
+          "end": 16206,
+          "source": "规划器与音视频生成汇合",
+          "english": "Convergence of planners and audiovisual generation"
+        },
+        {
+          "start": 16396,
+          "end": 16420,
+          "source": "自动规划相机轨迹",
+          "english": "automatic camera-trajectory planning"
+        },
+        {
+          "start": 16589,
+          "end": 16619,
+          "source": "画面、声音与角色绑定",
+          "english": "binding visuals, sound, and character identity"
+        },
+        {
+          "start": 16707,
+          "end": 16746,
+          "source": "跨-shot consistency 始终是目标。",
+          "english": "Cross-shot consistency remains the goal throughout."
+        },
+        {
+          "start": 16753,
+          "end": 16816,
+          "source": "演进的是局部语义、更长上下文与导演级控制。",
+          "english": "What evolves is local semantics, longer context, and director-level control."
+        },
+        {
+          "start": 17000,
+          "end": 17265,
+          "source": "这条时间线不把 consistency 当作某个阶段，因为它从始至终都是评价目标。真正演进的是解决手段和能力边界：先有时间化 event control，随后在 2025 年上半年形成 mask、RoPE 和 transition token 三种对齐原语。",
+          "english": "This timeline does not treat consistency as a distinct phase because it remains an evaluation objective throughout. What changes are the mechanisms and capability boundaries: temporally grounded event control appears first, followed in early 2025 by three alignment primitives—masks, RoPE, and transition tokens."
+        },
+        {
+          "start": 17272,
+          "end": 17532,
+          "source": "下半年开始面向 portrait identity、真实 cut distribution 等具体 failure mode；到 2025 年末，重点转向更长联合上下文、reference grounding 和相机控制。2026 年则出现 planner 与 renderer、更完整的音视频条件结合。",
+          "english": "Later work targets specific failure modes such as portrait identity and the distribution of cuts in real films. By the end of 2025, attention shifts to longer joint contexts, reference grounding, and camera control. In 2026, planners and renderers begin to converge with richer audiovisual conditioning."
+        },
+        {
+          "start": 17596,
+          "end": 17625,
+          "source": "Alignment I · Attention Mask",
+          "english": "Alignment through attention masks"
+        },
+        {
+          "start": 17774,
+          "end": 17824,
+          "source": "Attention mask：显式规定“谁可以看谁”",
+          "english": "Alignment through attention masks"
+        },
+        {
+          "start": 18102,
+          "end": 18126,
+          "source": "同时满足两件事：",
+          "english": "Satisfy two constraints at once:"
+        },
+        {
+          "start": 18129,
+          "end": 18167,
+          "source": "每个 shot 只接收自己的 caption",
+          "english": "each shot receives only its own caption"
+        },
+        {
+          "start": 18171,
+          "end": 18232,
+          "source": "；所有 shots 仍能共享视觉信息来保持一致性。",
+          "english": ", while all shots still share visual information to maintain consistency."
+        },
+        {
+          "start": 19367,
+          "end": 19501,
+          "source": "只在部分 DiT 层使用 visual block-diagonal mask：被遮罩层强化 hard cut，未遮罩层继续跨 shot 传递全局信息。",
+          "english": "Uses a visual block-diagonal mask only in selected DiT layers: masked layers reinforce hard cuts, while unmasked layers continue to transmit global information across shots."
+        },
+        {
+          "start": 19747,
+          "end": 19883,
+          "source": "Global–Local Shot-Aware Mask：人物、故事与转场文本对全部 shots 可见；摄影和相机描述只对所属 shot 可见。",
+          "english": "Global–Local Shot-Aware Mask: character, story, and transition text are visible to all shots; cinematography and camera descriptions are visible only to their designated shot."
+        },
+        {
+          "start": 19931,
+          "end": 19943,
+          "source": "推理接口",
+          "english": "Inference interface"
+        },
+        {
+          "start": 19951,
+          "end": 20016,
+          "source": "mask 直接编码边界，但 cut positions 仍需预先确定。",
+          "english": "Masks encode boundaries directly, but cut positions must still be specified in advance."
+        },
+        {
+          "start": 20248,
+          "end": 20490,
+          "source": "第一类方法直接设计 attention mask。Mask²DiT 让第 i 个 shot 只看到第 i 条 caption，避免文本串到错误镜头；与此同时，视觉 token 在不同 shots 之间仍然互相可见，用来保持人物与风格一致。",
+          "english": "The first family designs attention masks directly. Mask²DiT allows shot i to see only caption i, preventing text from leaking into the wrong shot. At the same time, visual tokens remain mutually visible across shots to preserve character and style consistency."
+        },
+        {
+          "start": 20497,
+          "end": 20751,
+          "source": "CineTrans 只在部分层切断跨 shot 视觉注意力，让这些层专门学习 hard cut，其余层保留全局交流。ShotDirector 的 Global–Local mask 则让人物和故事条件全局可见，而摄影与相机描述只作用于所属镜头。",
+          "english": "CineTrans cuts cross-shot visual attention only in selected layers so that those layers specialize in hard cuts while the others retain global communication. ShotDirector's Global–Local mask makes character and story conditions globally visible, while cinematography and camera descriptions apply only to their assigned shot."
+        },
+        {
+          "start": 20815,
+          "end": 20843,
+          "source": "Alignment II · Special RoPE",
+          "english": "Alignment through positional geometry"
+        },
+        {
+          "start": 20993,
+          "end": 21036,
+          "source": "Special RoPE：不隔断 attention，重写",
+          "english": "Alignment through positional geometry "
+        },
+        {
+          "start": 21064,
+          "end": 21076,
+          "source": "位置几何",
+          "english": ""
+        },
+        {
+          "start": 22476,
+          "end": 22524,
+          "source": "caption₁ 与 video₁ 落在同一位置块。",
+          "english": "caption₁ and video₁ occupy the same positional block."
+        },
+        {
+          "start": 22634,
+          "end": 22676,
+          "source": "整体移到不重叠的下一位置块。",
+          "english": "The entire pair shifts to the next non-overlapping positional block."
+        },
+        {
+          "start": 22786,
+          "end": 22832,
+          "source": "pair 内几何不变，pair 间顺序可辨。",
+          "english": "Within-pair geometry is preserved, while pair order remains distinguishable."
+        },
+        {
+          "start": 23170,
+          "end": 23204,
+          "source": " 标记 shot-local time 与 cut；",
+          "english": " marks shot-local time and cuts;"
+        },
+        {
+          "start": 23217,
+          "end": 23268,
+          "source": " 让 caption 与视频区间共享 shot identity。",
+          "english": " gives captions and video intervals a shared shot identity."
+        },
+        {
+          "start": 23549,
+          "end": 23584,
+          "source": " 用固定 phase shift 标边界；",
+          "english": " marks boundaries with a fixed phase shift;"
+        },
+        {
+          "start": 23600,
+          "end": 23654,
+          "source": " 将 reference 绑定到指定 shot / time / region。",
+          "english": " binds a reference to a designated shot, time, and region."
+        },
+        {
+          "start": 23697,
+          "end": 23715,
+          "source": "为什么有效？",
+          "english": "Why does it work?"
+        },
+        {
+          "start": 23723,
+          "end": 23810,
+          "source": "模型能区分连续运动的“下一帧”和新镜头重新开始的局部时间。",
+          "english": "The model can distinguish the “next frame” of continuous motion from local time restarting in a new shot."
+        },
+        {
+          "start": 24044,
+          "end": 24269,
+          "source": "第二类方法不直接切断 attention，而是修改位置编码。问题来自每个镜头的局部时间都可能从零开始：模型既要知道 shot 内的连续时间，也要知道 shot 的顺序和对应 caption。",
+          "english": "The second family modifies positional encoding instead of directly blocking attention. The difficulty is that local time may restart from zero in every shot: the model must represent both continuous time within a shot and the ordering of shots and their corresponding captions."
+        },
+        {
+          "start": 24276,
+          "end": 24586,
+          "source": "LCT 用不重叠的位置区间承载 interleaved text-video pairs；EchoShot 再显式拆成 shot-aware 与 text-aware RoPE；MultiShotMaster 通过固定相位跳变标记镜头边界，并把 reference token 绑定到具体镜头和空间区域。它们共同利用位置几何实现身份与边界感知。",
+          "english": "LCT assigns interleaved text–video pairs to non-overlapping positional intervals; EchoShot explicitly separates shot-aware and text-aware RoPE; MultiShotMaster marks shot boundaries with fixed phase discontinuities and binds reference tokens to specific shots and spatial regions. All three use positional geometry to represent identity and boundaries."
+        },
+        {
+          "start": 24650,
+          "end": 24683,
+          "source": "Alignment III · Transition Token",
+          "english": "Alignment through transition tokens"
+        },
+        {
+          "start": 24834,
+          "end": 24900,
+          "source": "Transition token：给 cut 一个显式、可学习的控制信号",
+          "english": "Alignment through transition tokens"
+        },
+        {
+          "start": 25556,
+          "end": 25671,
+          "source": "K 个 shots 对应 K−1 个 Transition Token；数量只是接口关系，重点是 TT 与 local mask 的分工。",
+          "english": "K shots correspond to K−1 Transition Tokens. The count merely reflects the interface; the key is how TTs and local masks divide responsibilities."
+        },
+        {
+          "start": 25749,
+          "end": 25767,
+          "source": "边界在哪里？",
+          "english": "Where is the boundary?"
+        },
+        {
+          "start": 25775,
+          "end": 25836,
+          "source": "duration + local mask 决定每条 caption 的负责区间。",
+          "english": "Duration plus a local mask determines the interval controlled by each caption."
+        },
+        {
+          "start": 25880,
+          "end": 25898,
+          "source": "边界做什么？",
+          "english": "What does the boundary do?"
+        },
+        {
+          "start": 25906,
+          "end": 25974,
+          "source": "Transition Token 强化“这里执行切镜”的可学习信号。",
+          "english": "A Transition Token reinforces the learnable signal to “perform a cut here.”"
+        },
+        {
+          "start": 26053,
+          "end": 26068,
+          "source": "关键消融：",
+          "english": "Key ablation:"
+        },
+        {
+          "start": 26072,
+          "end": 26130,
+          "source": "去掉 TT、保留 local mask，仍能生成 multi-shot。",
+          "english": "removing TTs while retaining the local mask still produces multi-shot video."
+        },
+        {
+          "start": 26151,
+          "end": 26238,
+          "source": "TT 是控制手柄而非唯一来源；训练仍以人工拼接的 2–3-shot 为主。",
+          "english": "TT is a control handle, not the sole source of multi-shot behavior; training still relies mainly on manually concatenated 2–3-shot clips."
+        },
+        {
+          "start": 26449,
+          "end": 26731,
+          "source": "第三类是 transition token。ShotAdapter 为 K 个镜头插入 K−1 个共享 token 副本，给模型一个显式的“这里应该切镜”的控制手柄。但要注意分工：duration 和 local mask 决定切点在哪里，transition token 强化切镜这个操作本身。",
+          "english": "The third family uses transition tokens. ShotAdapter inserts K−1 copies of a shared token for K shots, giving the model an explicit control handle for “cut here.” The division of labor matters: duration and the local mask determine where the cut occurs, while the transition token reinforces the cutting operation itself."
+        },
+        {
+          "start": 26738,
+          "end": 27024,
+          "source": "论文消融显示，即使去掉 transition token，只保留 local mask，模型仍能生成多镜头视频。所以它不是 multi-shot 能力的唯一来源。它的价值是把 cut 变成可学习、可操控的信号，但还没有细分 shot-reverse-shot 等复杂剪辑类型。",
+          "english": "Ablations show that the model can still generate multi-shot video when transition tokens are removed and only the local mask remains. Thus, the token is not the sole source of multi-shot capability. Its value lies in making a cut a learnable and controllable signal, although it does not yet distinguish complex editing patterns such as shot–reverse-shot."
+        },
+        {
+          "start": 27088,
+          "end": 27124,
+          "source": "HoloCine · Long Holistic Generation",
+          "english": "HoloCine: longer holistic contexts"
+        },
+        {
+          "start": 27360,
+          "end": 27368,
+          "source": "HoloCine",
+          "english": "HoloCine: "
+        },
+        {
+          "start": 27397,
+          "end": 27406,
+          "source": "CVPR 2026",
+          "english": "longer "
+        },
+        {
+          "start": 27420,
+          "end": 27463,
+          "source": "：主要贡献是把 Holistic Joint 拉到",
+          "english": "holistic contexts "
+        },
+        {
+          "start": 27491,
+          "end": 27503,
+          "source": "更长时间",
+          "english": ""
+        },
+        {
+          "start": 27856,
+          "end": 27962,
+          "source": "数据按约 5 / 15 / 60 秒分档；最长训练样本最多包含约 13 shots。不是推理硬上限。",
+          "english": "Data are grouped at approximately 5 / 15 / 60 seconds; the longest training samples contain up to roughly 13 shots. This is not a hard inference limit."
+        },
+        {
+          "start": 28085,
+          "end": 28202,
+          "source": "shot 内保持 dense attention；跨 shot 只用代表 / summary tokens 双向通信，降低全序列平方开销。",
+          "english": "Dense attention is retained within each shot; across shots, only representative / summary tokens communicate bidirectionally, reducing the quadratic cost of the full sequence."
+        },
+        {
+          "start": 28271,
+          "end": 28361,
+          "source": " 继续解决 per-shot prompt alignment，但不是相对前三页最主要的新贡献。",
+          "english": " continues to address per-shot prompt alignment, but it is not the principal advance over the preceding three slides."
+        },
+        {
+          "start": 28418,
+          "end": 28514,
+          "source": "：仍需完整脚本、离线联合生成；稀疏 summary 可能漏掉细粒度远程状态。",
+          "english": "it still requires a complete script and offline joint generation; sparse summaries may omit fine-grained long-range state."
+        },
+        {
+          "start": 28878,
+          "end": 29153,
+          "source": "HoloCine 的位置不是提出第四种 caption alignment 原语，而是把一次联合生成扩展到更长时间。论文训练数据覆盖约 5、15 和 60 秒，最长训练样本最多约 13 个镜头。这里应该理解为训练覆盖范围，不是推理硬上限。",
+          "english": "HoloCine does not introduce a fourth caption-alignment primitive; instead, it extends one-pass joint generation to longer durations. Its training data cover approximately 5, 15, and 60 seconds, with up to roughly 13 shots in the longest examples. These figures describe training coverage, not a hard inference limit."
+        },
+        {
+          "start": 29160,
+          "end": 29444,
+          "source": "关键机制是 sparse inter-shot self-attention：镜头内部仍密集建模，跨镜头只通过代表或 summary token 双向沟通，从而避免全序列 dense attention 的平方成本。代价是仍需完整脚本，而且细粒度远程状态可能在摘要通信中丢失。",
+          "english": "The key mechanism is sparse inter-shot self-attention: modeling remains dense within a shot, while representative or summary tokens provide bidirectional communication across shots, avoiding the quadratic cost of dense attention over the full sequence. The method still requires a complete script, and fine-grained long-range state may be lost in summary-based communication."
+        },
+        {
+          "start": 29508,
+          "end": 29526,
+          "source": "Joint Route Trends",
+          "english": "Joint generation becomes a directing interface"
+        },
+        {
+          "start": 29685,
+          "end": 29706,
+          "source": "Joint 路线正走向",
+          "english": "Joint generation becomes a "
+        },
+        {
+          "start": 29734,
+          "end": 29746,
+          "source": "导演接口",
+          "english": "directing interface"
+        },
+        {
+          "start": 30459,
+          "end": 30548,
+          "source": "VLM planner 自动产生全局对齐的 camera trajectories，连接意图与 renderer。",
+          "english": "A VLM planner automatically produces globally aligned camera trajectories, connecting intent to the renderer."
+        },
+        {
+          "start": 30805,
+          "end": 30829,
+          "source": "音视频与身份绑定",
+          "english": "Audiovisual and identity binding"
+        },
+        {
+          "start": 30850,
+          "end": 30934,
+          "source": "按镜头边界路由画面和声音，并绑定人物外观、声纹与角色 ID。",
+          "english": "Routes visuals and sound by shot boundary while binding character appearance, voiceprint, and role ID."
+        },
+        {
+          "start": 31007,
+          "end": 31022,
+          "source": "趋势判断：",
+          "english": "Trend:"
+        },
+        {
+          "start": 31029,
+          "end": 31159,
+          "source": "仅再发明一种 mask / RoPE 的增量空间变小；价值向 camera、audio、reference 与 planner–renderer 对齐迁移。",
+          "english": "the marginal value of yet another mask or RoPE variant is shrinking; value is shifting toward camera, audio, reference, and planner–renderer alignment."
+        },
+        {
+          "start": 31324,
+          "end": 31620,
+          "source": "Part I 的趋势不是继续无限细分对齐算子，而是把生成结构转化为导演接口。ShotDirector 加入明确的剪辑类型和 6-DoF camera；ShotVerse 用 VLM planner 生成全局相机轨迹；MAVIN 把人物外观、声纹、分层音视频 caption 和生成器共同设计。",
+          "english": "The trend in Part I is not an endless subdivision of alignment operators, but the transformation of generation structure into a directorial interface. ShotDirector introduces explicit editing types and a 6-DoF camera; ShotVerse uses a VLM planner to produce globally coordinated camera trajectories; MAVIN jointly designs character appearance, voiceprints, layered audiovisual captions, and the generator."
+        },
+        {
+          "start": 31627,
+          "end": 31814,
+          "source": "因此新的价值点逐渐从“模型能不能区分三条 caption”迁移到“导演意图能否被结构化、能否绑定 reference 与声音、相机轨迹能否全局协调”。",
+          "english": "Accordingly, the locus of value is moving from “can the model distinguish three captions?” to “can directorial intent be structured, can references and sound be grounded, and can camera trajectories be coordinated globally?”"
+        },
+        {
+          "start": 31891,
+          "end": 31927,
+          "source": "Part II · Shot-Level Autoregressive",
+          "english": "Shot-level autoregression"
+        },
+        {
+          "start": 32284,
+          "end": 32333,
+          "source": "每次 diffusion sampling 生成一个完整 shot",
+          "english": "Each diffusion sampling call generates one complete shot"
+        },
+        {
+          "start": 32843,
+          "end": 32888,
+          "source": "过去已固定，未来不能反向修正。",
+          "english": "The past is fixed and cannot be revised by the future."
+        },
+        {
+          "start": 32941,
+          "end": 32980,
+          "source": "shot 内仍可使用完整双向 DiT。",
+          "english": "A full bidirectional DiT can still be used within each shot."
+        },
+        {
+          "start": 33015,
+          "end": 33027,
+          "source": "核心风险",
+          "english": "Core risks"
+        },
+        {
+          "start": 33035,
+          "end": 33068,
+          "source": "memory drift 与 exposure bias。",
+          "english": "Memory drift and exposure bias."
+        },
+        {
+          "start": 33273,
+          "end": 33476,
+          "source": "Shot-Level AR 把完整镜头作为自回归单位。每轮先从已经完成的历史中选择或压缩信息，再用一次完整 diffusion sampling 生成当前镜头，最后把结果写回 memory。",
+          "english": "Shot-Level AR uses a complete shot as the autoregressive unit. In each round, it first selects or compresses information from completed history, generates the current shot with one full diffusion sampling process, and then writes the result back to memory."
+        },
+        {
+          "start": 33483,
+          "end": 33803,
+          "source": "它和 holistic 的区别是过去一旦生成就固定，未来内容无法反向修正；和 causal streaming 的区别是镜头内部仍然可以使用双向注意力，通常要等整次采样完成才产出镜头。演进重点不是简单堆更多历史帧，而是怎样组织、检索、更新和验证 memory。",
+          "english": "Unlike holistic generation, the past is fixed once generated and cannot be revised by future content. Unlike causal streaming, attention may remain bidirectional within a shot, and output usually appears only after the entire sampling process completes. Progress therefore centers not on accumulating more history frames, but on how memory is organized, retrieved, updated, and verified."
+        },
+        {
+          "start": 33875,
+          "end": 33897,
+          "source": "Shot-Level AR Timeline",
+          "english": "Memory evolution in shot-AR"
+        },
+        {
+          "start": 34046,
+          "end": 34088,
+          "source": "从 next-shot context，到可验证记忆",
+          "english": "Memory evolution in shot-AR"
+        },
+        {
+          "start": 34214,
+          "end": 34230,
+          "source": "Next-shot 起点",
+          "english": "Next-shot starting point"
+        },
+        {
+          "start": 34419,
+          "end": 34449,
+          "source": "前序上下文 + 剪辑关系",
+          "english": "preceding context + editing relation"
+        },
+        {
+          "start": 34563,
+          "end": 34587,
+          "source": "全历史、紧凑检索",
+          "english": "Full history, compact retrieval"
+        },
+        {
+          "start": 34921,
+          "end": 34937,
+          "source": "Memory 专门化",
+          "english": "Specialized memory"
+        },
+        {
+          "start": 35331,
+          "end": 35353,
+          "source": "动态 keyframe memory",
+          "english": "dynamic keyframe memory"
+        },
+        {
+          "start": 36128,
+          "end": 36143,
+          "source": "演进主线：",
+          "english": "Trajectory:"
+        },
+        {
+          "start": 36147,
+          "end": 36238,
+          "source": "被动视觉条件 → 选择 / 压缩 / 分工 / 更新 → 用辅助任务验证记忆。",
+          "english": "passive visual conditioning → selection / compression / specialization / updating → memory verification through auxiliary tasks."
+        },
+        {
+          "start": 36408,
+          "end": 36679,
+          "source": "Shot-AR 时间线从 Cut2Next 的 next-shot conditioning 开始，核心仍是相邻镜头关系。OneStory 把历史范围扩到全部过去镜头，但通过语义选择和压缩控制预算。随后 FilmWeaver 和 StoryMem 把不同时间尺度的历史分开管理。",
+          "english": "The Shot-AR timeline begins with Cut2Next's next-shot conditioning, which still centers on relationships between adjacent shots. OneStory expands the historical scope to all preceding shots while controlling the budget through semantic selection and compression. FilmWeaver and StoryMem then manage history at different temporal scales separately."
+        },
+        {
+          "start": 36686,
+          "end": 36935,
+          "source": "到 2026 年，EM-Vid 不再存整帧，而是按实体存 latent patches；Memento 更进一步，要求 memory 能够重建主体。可以看到，memory 从被动输入变成具有选择、压缩、分工、更新和验证机制的生成状态。",
+          "english": "By 2026, EM-Vid stores entity-specific latent patches rather than full frames; Memento goes further by requiring memory to reconstruct the subject. Memory thus evolves from a passive input into generative state with mechanisms for selection, compression, specialization, updating, and verification."
+        },
+        {
+          "start": 36999,
+          "end": 37007,
+          "source": "OneStory",
+          "english": "OneStory: global but compact history"
+        },
+        {
+          "start": 37244,
+          "end": 37252,
+          "source": "OneStory",
+          "english": "OneStory: "
+        },
+        {
+          "start": 37281,
+          "end": 37290,
+          "source": "CVPR 2026",
+          "english": "global "
+        },
+        {
+          "start": 37304,
+          "end": 37358,
+          "source": "：从全部历史中检索当前 shot 需要的记忆",
+          "english": "but compact history"
+        },
+        {
+          "start": 37554,
+          "end": 37663,
+          "source": "当前 caption 作为 query，从所有历史 shots 选择语义相关帧；不等同于只取最近一镜。",
+          "english": "The current caption serves as a query to select semantically relevant frames from all previous shots—not merely the most recent shot."
+        },
+        {
+          "start": 37779,
+          "end": 37888,
+          "source": "按重要性 adaptive patchify，把视觉上下文压成 memory tokens，再与当前 noise tokens concat。",
+          "english": "Adaptive patchification by importance compresses the visual context into memory tokens, which are then concatenated with the current noise tokens."
+        },
+        {
+          "start": 38143,
+          "end": 38152,
+          "source": "局限：",
+          "english": "Limitation:"
+        },
+        {
+          "start": 38156,
+          "end": 38231,
+          "source": "没有自动 story planner；memory 的正确性取决于已生成历史。",
+          "english": "no automatic story planner; memory quality depends on previously generated history."
+        },
+        {
+          "start": 38593,
+          "end": 38881,
+          "source": "OneStory 的清晰贡献是把 multi-shot 改写为 next-shot generation，同时允许当前 caption 从全部历史中选择证据。Frame Selection 用 caption 查询历史 latent frames，避免机械地只看最近镜头；Adaptive Conditioner 再按重要性压缩选中上下文。",
+          "english": "OneStory's central contribution is to reformulate multi-shot generation as next-shot generation while allowing the current caption to select evidence from the entire history. Frame Selection queries historical latent frames with the caption, avoiding a mechanical reliance on only the latest shot; the Adaptive Conditioner then compresses the selected context according to importance."
+        },
+        {
+          "start": 38888,
+          "end": 39169,
+          "source": "压缩后的 memory tokens 与当前噪声 token 一起进入生成器，所以历史范围可以是全局的，但条件预算仍然紧凑。它支持逐轮追加 shot caption，不过不负责自动规划故事，而且任何历史错误都会成为后续检索的错误证据。",
+          "english": "The compressed memory tokens enter the generator alongside the current noise tokens, enabling global historical scope within a compact conditioning budget. Shot captions can be appended iteratively, but the method does not plan the story automatically, and any historical error may become incorrect evidence for later retrieval."
+        },
+        {
+          "start": 39233,
+          "end": 39243,
+          "source": "FilmWeaver",
+          "english": "FilmWeaver: two temporal scales"
+        },
+        {
+          "start": 39470,
+          "end": 39480,
+          "source": "FilmWeaver",
+          "english": "FilmWeaver: "
+        },
+        {
+          "start": 39509,
+          "end": 39518,
+          "source": "AAAI 2026",
+          "english": "two "
+        },
+        {
+          "start": 39532,
+          "end": 39580,
+          "source": "：跨镜头身份与镜头内动作，分开记",
+          "english": "temporal scales"
+        },
+        {
+          "start": 40165,
+          "end": 40192,
+          "source": "一个模型，四种模式",
+          "english": "One model, four modes"
+        },
+        {
+          "start": 40323,
+          "end": 40338,
+          "source": "关键分工：",
+          "english": "Division of labor:"
+        },
+        {
+          "start": 40342,
+          "end": 40422,
+          "source": "Shot Cache 负责长程概念召回；Temporal Cache 负责镜头内部连续。",
+          "english": "Shot Cache handles long-range concept recall; Temporal Cache handles within-shot continuity."
+        },
+        {
+          "start": 40466,
+          "end": 40487,
+          "source": "不要过度解读：",
+          "english": "Do not overinterpret:"
+        },
+        {
+          "start": 40491,
+          "end": 40573,
+          "source": "“arbitrary length”是架构可扩展性，不等于无限 rollout 无漂移。",
+          "english": "“arbitrary length” means architectural extensibility, not drift-free infinite rollout."
+        },
+        {
+          "start": 40942,
+          "end": 41191,
+          "source": "FilmWeaver 的主要洞见是把两种时间尺度拆开。Shot Cache 从全部旧镜头中按当前 prompt 检索关键帧，承担人物与背景的长程召回；Temporal Cache 保存当前镜头的近期帧，承担动作连续和镜头延展。",
+          "english": "FilmWeaver's main insight is to separate two temporal scales. Shot Cache retrieves keyframes from all earlier shots according to the current prompt, supporting long-range recall of characters and backgrounds; Temporal Cache stores recent frames from the current shot, supporting motion continuity and shot extension."
+        },
+        {
+          "start": 41198,
+          "end": 41506,
+          "source": "这两类 cache 作为 in-context 条件进入同一 diffusion model，并覆盖文本到视频、新镜头、镜头延展等模式。它说明跨镜头 identity 与镜头内 motion 不应该用同一种记忆解决。但“任意长度”只代表接口可扩展，不能等同于无限 rollout 不漂移。",
+          "english": "Both caches condition the same diffusion model in context, covering text-to-video, new-shot, and shot-extension modes. This shows that cross-shot identity and within-shot motion should not be addressed by the same memory. However, “arbitrary length” describes interface extensibility, not drift-free infinite rollout."
+        },
+        {
+          "start": 41570,
+          "end": 41577,
+          "source": "Memento",
+          "english": "Memento: memory should reconstruct the subject"
+        },
+        {
+          "start": 41820,
+          "end": 41827,
+          "source": "Memento",
+          "english": "Memento: "
+        },
+        {
+          "start": 41856,
+          "end": 41861,
+          "source": "arXiv",
+          "english": "memory "
+        },
+        {
+          "start": 41875,
+          "end": 41904,
+          "source": "：好的 memory 应该能够",
+          "english": "should reconstruct the "
+        },
+        {
+          "start": 41932,
+          "end": 41944,
+          "source": "重建主体",
+          "english": "subject"
+        },
+        {
+          "start": 42840,
+          "end": 42855,
+          "source": "核心变化：",
+          "english": "Key shift:"
+        },
+        {
+          "start": 42859,
+          "end": 42935,
+          "source": "next-shot generation 与 memory-based subject reconstruction 联合训练。",
+          "english": "next-shot generation is jointly trained with memory-based subject reconstruction."
+        },
+        {
+          "start": 43073,
+          "end": 43121,
+          "source": "找身份最稳定、跨距最远的 evidence。",
+          "english": "Find the most identity-stable evidence across the longest temporal span."
+        },
+        {
+          "start": 43217,
+          "end": 43263,
+          "source": "找动作、姿态与局部 continuity cues。",
+          "english": "Find cues for motion, pose, and local continuity."
+        },
+        {
+          "start": 43311,
+          "end": 43326,
+          "source": "开放问题：",
+          "english": "Open question:"
+        },
+        {
+          "start": 43330,
+          "end": 43402,
+          "source": "重建监督能否扩展到道具状态、空间关系和事件结果？",
+          "english": "can reconstruction supervision extend to prop states, spatial relations, and event outcomes?"
+        },
+        {
+          "start": 43617,
+          "end": 43828,
+          "source": "Memento 把“记忆是否好用”变成一个可以监督的问题。它不仅优化 next-shot generation，还要求从检索到的 memory 重建主体，让身份保持不再只是隐式地依赖相似度。",
+          "english": "Memento turns the question “is this memory useful?” into a supervised objective. It not only optimizes next-shot generation but also requires the retrieved memory to reconstruct the subject, so identity preservation no longer depends solely on implicit similarity."
+        },
+        {
+          "start": 43835,
+          "end": 44162,
+          "source": "Dual-query 把两种检索目标分开：一条找长程身份 evidence，另一条找短期姿态和连续性。这个设计的重要性在于建立了 memory quality 的辅助验证任务。下一步自然是把这种可验证性扩展到道具状态、人物关系、空间布局和事件结果，而不仅是主体外观。",
+          "english": "Dual-query separates two retrieval goals: one query seeks long-range identity evidence, while the other seeks short-term pose and continuity. The importance of this design lies in establishing an auxiliary verification task for memory quality. A natural next step is to extend such verifiability beyond subject appearance to prop states, character relations, spatial layout, and event outcomes."
+        },
+        {
+          "start": 44226,
+          "end": 44240,
+          "source": "Shot-AR Trends",
+          "english": "Memory becomes writable state"
+        },
+        {
+          "start": 44393,
+          "end": 44430,
+          "source": "Shot-AR：从“存哪些帧”走向",
+          "english": "Memory becomes "
+        },
+        {
+          "start": 44458,
+          "end": 44497,
+          "source": "可写、可检索、可验证的状态",
+          "english": "writable state"
+        },
+        {
+          "start": 44750,
+          "end": 44794,
+          "source": "相邻镜头关系与 next-shot reference。",
+          "english": "Adjacent-shot relations and next-shot references."
+        },
+        {
+          "start": 45064,
+          "end": 45121,
+          "source": "动态选择 keyframes；latent concat + negative RoPE。",
+          "english": "Dynamic keyframe selection; latent concatenation + negative RoPE."
+        },
+        {
+          "start": 45411,
+          "end": 45488,
+          "source": "只存实体相关 latent patches，以 entity index 检索并预算更新。",
+          "english": "Stores only entity-related latent patches, retrieved by entity index and updated within a fixed budget."
+        },
+        {
+          "start": 45845,
+          "end": 45911,
+          "source": "具有 context-causal 或 conditional extension 的边界能力。",
+          "english": "Boundary capabilities through context-causal or conditional extension modes."
+        },
+        {
+          "start": 46052,
+          "end": 46061,
+          "source": "趋势：",
+          "english": "Trend:"
+        },
+        {
+          "start": 46068,
+          "end": 46187,
+          "source": "memory 的组织单位从 frame 变成 entity / state；更新策略从无限追加变成固定预算与辅助验证。",
+          "english": "memory is organized by entity / state rather than frame, while update strategies move from unbounded accumulation to fixed budgets and auxiliary verification."
+        },
+        {
+          "start": 46353,
+          "end": 46577,
+          "source": "这一页把支线收束到统一趋势。Cut2Next 从相邻镜头条件开始；StoryMem 用动态 keyframe memory；EM-Vid 进一步只保存实体相关 latent patches，减少背景泄漏，并在固定预算下更新。",
+          "english": "This slide consolidates the side branches into one trend. Cut2Next begins with adjacent-shot conditioning; StoryMem uses dynamic keyframe memory; EM-Vid goes further by storing only entity-related latent patches, reducing background leakage and updating them under a fixed budget."
+        },
+        {
+          "start": 46584,
+          "end": 46895,
+          "source": "另外 LCT 的 context-causal 模式、Mask²DiT 的 conditional extension 说明 joint 与 shot-AR 之间存在混合能力，但分类仍按主要推理接口。总体上，memory 正从“保存更多帧”升级为按实体组织、可写可检索、预算受控并能被辅助任务验证的生成状态。",
+          "english": "LCT's context-causal mode and Mask²DiT's conditional extension also demonstrate hybrid capability between joint and shot-AR methods, although we still classify them by their primary inference interface. Overall, memory is evolving from “store more frames” into entity-organized generative state that is writable, retrievable, budget-controlled, and verifiable through auxiliary tasks."
+        },
+        {
+          "start": 46972,
+          "end": 47000,
+          "source": "Part III · Causal Streaming",
+          "english": "Causal streaming"
+        },
+        {
+          "start": 47350,
+          "end": 47406,
+          "source": "按 frame / chunk 因果 rollout，边生成、边输出",
+          "english": "Causal rollout by frame / chunk, generating and emitting output incrementally"
+        },
+        {
+          "start": 47816,
+          "end": 47825,
+          "source": "在线性",
+          "english": "Online operation"
+        },
+        {
+          "start": 47833,
+          "end": 47873,
+          "source": "逐镜头接收 prompt，尽早输出。",
+          "english": "Receive prompts shot by shot and emit output as early as possible."
+        },
+        {
+          "start": 47903,
+          "end": 47915,
+          "source": "历史复用",
+          "english": "History reuse"
+        },
+        {
+          "start": 47923,
+          "end": 47967,
+          "source": "使用可复用或有界的 cache / state。",
+          "english": "Use reusable or bounded cache / state."
+        },
+        {
+          "start": 48002,
+          "end": 48014,
+          "source": "严格边界",
+          "english": "Strict boundary"
+        },
+        {
+          "start": 48022,
+          "end": 48058,
+          "source": "一次生成完整 shot 还不够。",
+          "english": "Generating one complete shot per call is insufficient."
+        },
+        {
+          "start": 48265,
+          "end": 48515,
+          "source": "Causal Streaming 的严格定义包含三点：镜头内部继续按 frame 或 latent chunk 因果 rollout；历史以有界 KV、latent state 或参考帧复用；新 prompt 可以在生成过程中到达，系统无需重算已经输出的内容。",
+          "english": "A strict definition of Causal Streaming has three components: generation continues causally by frame or latent chunk within each shot; history is reused through bounded KV, latent state, or reference frames; and new prompts may arrive during generation without recomputing already emitted content."
+        },
+        {
+          "start": 48522,
+          "end": 48764,
+          "source": "因此，仅仅多次调用模型、每次完成一个镜头，不属于这一路线。它的优势是低首帧延迟、可任意追加和运行时交互，代价是过去不能被未来反向修正，误差会沿 causal state 持续传播。",
+          "english": "Merely calling a model repeatedly to complete one whole shot at a time does not qualify. The advantages are low time to first frame, open-ended extension, and runtime interaction; the costs are that future content cannot revise the past and errors propagate through causal state."
+        },
+        {
+          "start": 48828,
+          "end": 48855,
+          "source": "Causal Technical Prehistory",
+          "english": "Causal distillation background"
+        },
+        {
+          "start": 49006,
+          "end": 49069,
+          "source": "Multi-shot streaming 建立在 causal video distillation 之上",
+          "english": "Causal distillation background"
+        },
+        {
+          "start": 49797,
+          "end": 49860,
+          "source": "有关 forcing 系列的公式、训练阶段与技术演进，",
+          "english": "For equations, training stages, and the technical evolution of forcing methods,"
+        },
+        {
+          "start": 49864,
+          "end": 49894,
+          "source": "详见下面的组内分享。",
+          "english": "see the group presentation below."
+        },
+        {
+          "start": 50049,
+          "end": 50097,
+          "source": "Forcing 系列｜AR 视频蒸馏技术演进 ↗",
+          "english": "The Forcing Family | Evolution of AR Video Distillation ↗"
+        },
+        {
+          "start": 50339,
+          "end": 50615,
+          "source": "这页只交代技术前史，不展开。CausVid 让架构因果化；Self Forcing 和 AAPT 处理训练时看真值、推理时看自己输出的 history gap；Rolling Forcing 与 LongLive 面向长时 rollout；Causal Forcing 进一步整理 few-step causal distillation。",
+          "english": "This slide provides only the technical background. CausVid makes the architecture causal; Self Forcing and AAPT address the history gap between ground-truth context during training and self-generated outputs during inference; Rolling Forcing and LongLive target long-horizon rollout; Causal Forcing further systematizes few-step causal distillation."
+        },
+        {
+          "start": 50622,
+          "end": 50798,
+          "source": "后面 ShotStream、CausalCine 和 LongLive 2.0 都共享这些基础设施。更详细的公式、forcing 变体与训练阶段，请直接参考页底链接的组内分享。",
+          "english": "ShotStream, CausalCine, and LongLive 2.0 all build on this infrastructure. For detailed equations, forcing variants, and training stages, please consult the group presentation linked at the bottom of the slide."
+        },
+        {
+          "start": 50862,
+          "end": 50872,
+          "source": "ShotStream",
+          "english": "ShotStream: next-shot teacher to streaming student"
+        },
+        {
+          "start": 51134,
+          "end": 51144,
+          "source": "ShotStream",
+          "english": "ShotStream: "
+        },
+        {
+          "start": 51173,
+          "end": 51189,
+          "source": "arXiv · 2026.03",
+          "english": "next-shot "
+        },
+        {
+          "start": 51203,
+          "end": 51261,
+          "source": "：双向 next-shot teacher 蒸馏成实时 causal student",
+          "english": "teacher to streaming student"
+        },
+        {
+          "start": 51441,
+          "end": 51482,
+          "source": "稀疏历史帧 + global / local captions",
+          "english": "Sparse historical frames + global / local captions"
+        },
+        {
+          "start": 51486,
+          "end": 51521,
+          "source": "双向去噪一个完整目标 shot",
+          "english": "Bidirectionally denoise one complete target shot"
+        },
+        {
+          "start": 51683,
+          "end": 51708,
+          "source": "DMD 把约 50 步 teacher",
+          "english": "DMD distills the roughly 50-step teacher"
+        },
+        {
+          "start": 51712,
+          "end": 51743,
+          "source": "蒸馏为 4-step causal student",
+          "english": "into a 4-step causal student"
+        },
+        {
+          "start": 51903,
+          "end": 51923,
+          "source": "shot 间逐镜追加",
+          "english": "Append one shot at a time across shots"
+        },
+        {
+          "start": 51927,
+          "end": 51957,
+          "source": "shot 内按 chunk 因果输出",
+          "english": "Emit causal chunks within each shot"
+        },
+        {
+          "start": 52187,
+          "end": 52205,
+          "source": "跨镜头稀疏帧",
+          "english": "Sparse cross-shot frames"
+        },
+        {
+          "start": 52294,
+          "end": 52319,
+          "source": "当前镜头近期 chunks",
+          "english": "Recent chunks in the current shot"
+        },
+        {
+          "start": 52512,
+          "end": 52616,
+          "source": "在 cut 处引入位置相位跳变，避免把跨镜头全局帧误当成当前镜头的连续前帧。",
+          "english": "Introduces a positional phase discontinuity at each cut, preventing global cross-shot frames from being mistaken for consecutive preceding frames in the current shot."
+        },
+        {
+          "start": 52729,
+          "end": 52820,
+          "source": "先适应当前 shot 内自己的 chunk 历史，再适应由自己生成的历史 shots。",
+          "english": "First adapts to the model's own chunk history within the current shot, then to historical shots generated by the model itself."
+        },
+        {
+          "start": 52879,
+          "end": 52894,
+          "source": "核心思想：",
+          "english": "Core idea:"
+        },
+        {
+          "start": 52898,
+          "end": 53027,
+          "source": "先用双向模型学会“下一个镜头应当长什么样”，再把这项能力迁移到可实时输出的 causal rollout。",
+          "english": "first use a bidirectional model to learn “what the next shot should look like,” then transfer that capability to causal rollout with real-time output."
+        },
+        {
+          "start": 53232,
+          "end": 53471,
+          "source": "ShotStream 先把文本到视频模型微调成 bidirectional next-shot teacher：给它跨镜头稀疏历史帧，让它生成完整目标镜头。随后把 teacher 蒸馏成四步 causal student，使镜头内部也能按 chunk 生成。",
+          "english": "ShotStream first fine-tunes a text-to-video model into a bidirectional next-shot teacher: sparse historical frames from earlier shots condition generation of a complete target shot. The teacher is then distilled into a four-step causal student, enabling chunk-wise generation within each shot."
+        },
+        {
+          "start": 53478,
+          "end": 53766,
+          "source": "历史被拆成 Global Cache 与 Local Cache，分别保存跨镜头条件帧和当前镜头的生成历史；RoPE discontinuity 区分两者。两阶段 self-forcing 先处理镜头内部误差，再把训练扩到自生成的历史镜头。论文在单张 H200 上报告约 15.95 FPS。",
+          "english": "History is divided into Global Cache and Local Cache, which store cross-shot conditioning frames and the current shot's generated history, respectively; a RoPE discontinuity distinguishes the two. Two-stage self-forcing first addresses within-shot error, then extends training to self-generated historical shots. The paper reports approximately 15.95 FPS on a single H200."
+        },
+        {
+          "start": 53830,
+          "end": 53840,
+          "source": "CausalCine",
+          "english": "CausalCine: native multi-shot causal prior"
+        },
+        {
+          "start": 54095,
+          "end": 54105,
+          "source": "CausalCine",
+          "english": "CausalCine: "
+        },
+        {
+          "start": 54134,
+          "end": 54150,
+          "source": "arXiv · 2026.05",
+          "english": "native "
+        },
+        {
+          "start": 54164,
+          "end": 54225,
+          "source": "：先学 multi-shot causal prior，再做 few-step 实时化",
+          "english": "multi-shot causal prior"
+        },
+        {
+          "start": 54448,
+          "end": 54476,
+          "source": "真实 multi-shot long video",
+          "english": "Real multi-shot long video"
+        },
+        {
+          "start": 54668,
+          "end": 54689,
+          "source": "CAMR 从远程 KV 中",
+          "english": "CAMR retrieves the portions of remote KV"
+        },
+        {
+          "start": 54693,
+          "end": 54732,
+          "source": "检索当前内容真正相关的部分",
+          "english": "that are genuinely relevant to current content"
+        },
+        {
+          "start": 55503,
+          "end": 55606,
+          "source": "固定 KV 预算下，远程历史按内容相关性保留；近期历史继续承担局部连续性。",
+          "english": "Under a fixed KV budget, remote history is retained by content relevance, while recent history continues to support local continuity."
+        },
+        {
+          "start": 55695,
+          "end": 55722,
+          "source": "与 ShotStream 的区别：",
+          "english": "Difference from ShotStream:"
+        },
+        {
+          "start": 55726,
+          "end": 55810,
+          "source": "先把生成器本身训练成 native multi-shot causal base，再做实时蒸馏。",
+          "english": "first train the generator itself as a native multi-shot causal base, then perform real-time distillation."
+        },
+        {
+          "start": 55856,
+          "end": 55889,
+          "source": "不要把速度当作主贡献：",
+          "english": "Speed is not the main contribution:"
+        },
+        {
+          "start": 55893,
+          "end": 55994,
+          "source": "不同 backbone 与硬件下的 FPS 不可直接横比；这里关注 causal prior 与历史路由。",
+          "english": "FPS values across different backbones and hardware are not directly comparable; the focus here is the causal prior and history routing."
+        },
+        {
+          "start": 56216,
+          "end": 56500,
+          "source": "CausalCine 的突破口不同：它先通过 2N packing 和 parallel teacher forcing，直接学习 native multi-shot causal base，而不是只把 next-shot teacher 当作最终 prior。随后再用 ODE initialization、自 forcing DMD 和对抗 refinement 蒸馏成四步 student。",
+          "english": "CausalCine takes a different approach: through 2N packing and parallel teacher forcing, it directly learns a native multi-shot causal base rather than treating a next-shot teacher as the final prior. It then uses ODE initialization, self-forcing DMD, and adversarial refinement to distill a four-step student."
+        },
+        {
+          "start": 56507,
+          "end": 56768,
+          "source": "CAMR 是历史管理重点：远程 KV 不按时间距离机械截断，而是按当前内容相关性检索，再与近期局部 KV 合并。论文使用 14B backbone，在八张 H200 上报告 16 FPS，因此不能与 ShotStream 的单卡数字直接横比。",
+          "english": "CAMR is the central history-management mechanism: remote KV is not truncated mechanically by temporal distance, but retrieved according to relevance to the current content and then merged with recent local KV. The paper uses a 14B backbone and reports 16 FPS on eight H200 GPUs, so the figure is not directly comparable to ShotStream's single-GPU result."
+        },
+        {
+          "start": 56832,
+          "end": 56858,
+          "source": "LongLive 2.0 · Multi-Shot",
+          "english": "LongLive 2.0: runtime shot switching"
+        },
+        {
+          "start": 57091,
+          "end": 57103,
+          "source": "LongLive 2.0",
+          "english": "LongLive "
+        },
+        {
+          "start": 57132,
+          "end": 57148,
+          "source": "arXiv · 2026.05",
+          "english": "2.0: runtime "
+        },
+        {
+          "start": 57162,
+          "end": 57207,
+          "source": "：两组参考帧，处理连续镜头切换",
+          "english": "shot switching"
+        },
+        {
+          "start": 57392,
+          "end": 57428,
+          "source": "prompt switch 本身定义 scene cut",
+          "english": "the prompt switch itself defines the scene cut"
+        },
+        {
+          "start": 58091,
+          "end": 58103,
+          "source": "有效 KV：",
+          "english": "Effective KV:"
+        },
+        {
+          "start": 58319,
+          "end": 58388,
+          "source": "永久保留视频最初的少量帧，提供跨镜头身份锚点。",
+          "english": "Permanently retains a small set of frames from the beginning of the video as a cross-shot identity anchor."
+        },
+        {
+          "start": 58494,
+          "end": 58598,
+          "source": "prompt 切换时，将新镜头开头重新绑定为局部锚点；旧历史与 global sink 不重算。",
+          "english": "When the prompt changes, the opening of the new shot is rebound as a local anchor; earlier history and the global sink are not recomputed."
+        },
+        {
+          "start": 58720,
+          "end": 58840,
+          "source": "每个 latent chunk 绑定独立文本，在真实 multi-shot 长视频上直接学习 clean-history → noisy-target。",
+          "english": "Each latent chunk is bound to independent text, directly learning clean-history → noisy-target on real multi-shot long videos."
+        },
+        {
+          "start": 58904,
+          "end": 58933,
+          "source": "本页只聚焦 multi-shot：",
+          "english": "This slide focuses only on multi-shot generation:"
+        },
+        {
+          "start": 58937,
+          "end": 59033,
+          "source": "核心是可交互的 chunk prompt 与双尺度 sink；NVFP4、并行和异步解码不展开。",
+          "english": "the key elements are interactive chunk prompts and dual-scale sinks; NVFP4, parallelism, and asynchronous decoding are omitted."
+        },
+        {
+          "start": 59240,
+          "end": 59535,
+          "source": "LongLive 2.0 与 multi-shot 最相关的部分有两点。第一，每个 latent chunk 可以绑定独立文本，生成过程中切换 prompt，就从当前位置开始新镜头，所以不要求完整分镜预先给定。第二，训练直接使用真实多镜头长视频及逐镜头描述。",
+          "english": "Two aspects of LongLive 2.0 are especially relevant to multi-shot generation. First, each latent chunk may be bound to independent text; switching the prompt during generation starts a new shot at the current position, so a complete storyboard need not be specified in advance. Second, training directly uses real multi-shot long videos with per-shot descriptions."
+        },
+        {
+          "start": 59542,
+          "end": 59799,
+          "source": "Multi-Shot Attention Sink 保留两种时间尺度：视频开头的全局参考帧永久存在，维持跨镜头主体；每次切镜后，再刷新一组当前镜头参考帧，维持镜头内部连贯。本页不展开论文里的量化和部署优化。",
+          "english": "Multi-Shot Attention Sink preserves two temporal scales: global reference frames from the beginning of the video remain permanently available to maintain the subject across shots, while a new set of current-shot reference frames is refreshed after every cut to preserve within-shot coherence. Quantization and deployment optimizations are beyond the scope of this slide."
+        },
+        {
+          "start": 59876,
+          "end": 59901,
+          "source": "Part IV · System / Agent",
+          "english": "Systems and agents"
+        },
+        {
+          "start": 60247,
+          "end": 60316,
+          "source": "在视频模型之外，决定怎样拆分、生成、检查与重试",
+          "english": "Decide how to decompose, generate, inspect, and retry outside the video model"
+        },
+        {
+          "start": 60422,
+          "end": 60434,
+          "source": "拆分故事",
+          "english": "Decompose story"
+        },
+        {
+          "start": 60581,
+          "end": 60593,
+          "source": "管理参考",
+          "english": "Manage references"
+        },
+        {
+          "start": 60735,
+          "end": 60750,
+          "source": "调用生成器",
+          "english": "Invoke generator"
+        },
+        {
+          "start": 60895,
+          "end": 60910,
+          "source": "检查与重试",
+          "english": "Inspect and retry"
+        },
+        {
+          "start": 61035,
+          "end": 61043,
+          "source": "阶段 1",
+          "english": "Stage 1"
+        },
+        {
+          "start": 61051,
+          "end": 61081,
+          "source": "预先规划，单向生成。",
+          "english": "Plan in advance and generate unidirectionally."
+        },
+        {
+          "start": 61118,
+          "end": 61126,
+          "source": "阶段 2",
+          "english": "Stage 2"
+        },
+        {
+          "start": 61134,
+          "end": 61176,
+          "source": "生成过程中的选择与状态管理。",
+          "english": "Selection and state management during generation."
+        },
+        {
+          "start": 61211,
+          "end": 61219,
+          "source": "阶段 3",
+          "english": "Stage 3"
+        },
+        {
+          "start": 61227,
+          "end": 61254,
+          "source": "视觉反馈驱动闭环。",
+          "english": "A closed loop driven by visual feedback."
+        },
+        {
+          "start": 61472,
+          "end": 61728,
+          "source": "System 路线不直接规定视频模型内部怎样生成，而是在模型之外决定怎样拆分故事、按什么顺序生成、保存哪些参考，以及什么时候重试或修改后续输入。它可以调用 joint、shot-AR 或 causal renderer。",
+          "english": "The System route does not prescribe how generation occurs inside the video model. Instead, it decides outside the model how to decompose the story, in what order to generate, which references to preserve, and when to retry or revise subsequent inputs. It may call a joint, shot-AR, or causal renderer."
+        },
+        {
+          "start": 61735,
+          "end": 62052,
+          "source": "这里不按 agent 数量或模块名称分阶段，而是看实际生成结果是否会影响后续决策。由此得到三个清晰阶段：预先规划与单向执行；生成过程中的候选选择和外部状态管理；以及视觉反馈真正改变镜头顺序、提示词、memory 或重试策略的闭环。",
+          "english": "We distinguish stages not by the number of agents or module names, but by whether actual generated results affect subsequent decisions. This yields three clear stages: advance planning with unidirectional execution; candidate selection and external state management during generation; and a closed loop in which visual feedback truly alters shot order, prompts, memory, or retry strategy."
+        },
+        {
+          "start": 62124,
+          "end": 62139,
+          "source": "System Timeline",
+          "english": "Decision-loop evolution"
+        },
+        {
+          "start": 62295,
+          "end": 62334,
+          "source": "从预先规划，到视觉反馈闭环",
+          "english": "Decision-loop evolution"
+        },
+        {
+          "start": 62631,
+          "end": 62658,
+          "source": "预先规划，单向生成",
+          "english": "Advance planning, one-way generation"
+        },
+        {
+          "start": 62864,
+          "end": 62894,
+          "source": "场景、布局与实体计划",
+          "english": "scene, layout, and entity plans"
+        },
+        {
+          "start": 63070,
+          "end": 63100,
+          "source": "多智能体脚本与关键帧",
+          "english": "multi-agent scripts and keyframes"
+        },
+        {
+          "start": 63285,
+          "end": 63315,
+          "source": "keyframe-first 单向流水线",
+          "english": "keyframe-first one-way pipeline"
+        },
+        {
+          "start": 63356,
+          "end": 63401,
+          "source": "成片通常不会反过来修改原计划。",
+          "english": "The rendered video usually does not revise the original plan."
+        },
+        {
+          "start": 63555,
+          "end": 63576,
+          "source": "选择与状态管理",
+          "english": "Selection and state management"
+        },
+        {
+          "start": 63783,
+          "end": 63810,
+          "source": "评价并选择候选片段",
+          "english": "evaluate and select candidate clips"
+        },
+        {
+          "start": 63985,
+          "end": 64021,
+          "source": "维护人物、道具与背景参考",
+          "english": "maintain character, prop, and background references"
+        },
+        {
+          "start": 64062,
+          "end": 64137,
+          "source": "决策进入生成过程，但主要是局部选择或外部状态维护。",
+          "english": "Decisions enter the generation process, but mainly as local selection or external state maintenance."
+        },
+        {
+          "start": 64284,
+          "end": 64308,
+          "source": "视觉反馈驱动闭环",
+          "english": "Visual-feedback-driven loop"
+        },
+        {
+          "start": 64709,
+          "end": 64746,
+          "source": "异步视觉检查与 identity memory",
+          "english": "asynchronous visual inspection and identity memory"
+        },
+        {
+          "start": 64920,
+          "end": 64956,
+          "source": "成片修订未来 prompt 与 memory",
+          "english": "rendered results revise future prompts and memory"
+        },
+        {
+          "start": 65130,
+          "end": 65157,
+          "source": "重排镜头并验证参考",
+          "english": "reorder shots and verify references"
+        },
+        {
+          "start": 65198,
+          "end": 65237,
+          "source": "生成结果直接改变后续策略。",
+          "english": "Generated results directly change subsequent strategy."
+        },
+        {
+          "start": 65297,
+          "end": 65312,
+          "source": "关键分界：",
+          "english": "Key distinction:"
+        },
+        {
+          "start": 65316,
+          "end": 65394,
+          "source": "画面只是被保存 / 选择，还是会进一步改变后续生成策略？",
+          "english": "are images merely stored / selected, or do they alter subsequent generation strategy?"
+        },
+        {
+          "start": 65596,
+          "end": 65796,
+          "source": "System 的时间线用三个阶段概括。早期 VideoDirectorGPT、DreamFactory 和 ViGoT 都在生成前完成大部分规划，然后按固定步骤执行，实际画面很少返回规划模块。",
+          "english": "The System timeline has three stages. Early systems such as VideoDirectorGPT, DreamFactory, and ViGoT complete most planning before generation, then execute a fixed sequence of steps; actual rendered images rarely return to the planning module."
+        },
+        {
+          "start": 65803,
+          "end": 66122,
+          "source": "2025 年到 2026 年初，AniMaker 在候选之间评价和选择，VideoMemory 在逐镜头生成中维护参考资产，决策开始进入流程。到 2026 年中，A²RD、IAMFlow、CoTriSyGen 与 GroundShot 让视觉检查触发重试、状态更新、提示词修改或镜头重排，才形成更完整的闭环。",
+          "english": "From 2025 to early 2026, AniMaker evaluates and selects among candidates, while VideoMemory maintains reference assets during shot-by-shot generation, bringing decision-making into the process. By mid-2026, A²RD, IAMFlow, CoTriSyGen, and GroundShot allow visual inspection to trigger retries, state updates, prompt revision, or shot reordering, creating a more complete feedback loop."
+        },
+        {
+          "start": 66186,
+          "end": 66218,
+          "source": "VideoDirectorGPT to DreamFactory",
+          "english": "VideoDirectorGPT and DreamFactory"
+        },
+        {
+          "start": 66369,
+          "end": 66427,
+          "source": "早期起点：LLM 先做导演，再交给视频生成器",
+          "english": "VideoDirectorGPT and DreamFactory"
+        },
+        {
+          "start": 67611,
+          "end": 67626,
+          "source": "共同局限：",
+          "english": "Shared limitation:"
+        },
+        {
+          "start": 67633,
+          "end": 67753,
+          "source": "计划描述得再细，实际生成结果通常也不会返回规划模块；系统基本按初始方案单向执行。",
+          "english": "however detailed the plan, actual generated results usually do not return to the planning module; the system largely executes the initial plan in one direction."
+        },
+        {
+          "start": 67957,
+          "end": 68193,
+          "source": "VideoDirectorGPT 是 LLM-as-Director 的早期代表。GPT-4 先把文本拆成场景、布局、实体和一致性分组，再由 Layout2Vid 逐段生成。DreamFactory 则用多个角色分工完成脚本、人物与关键帧设计。",
+          "english": "VideoDirectorGPT is an early example of the LLM-as-Director paradigm. GPT-4 first decomposes text into scenes, layouts, entities, and consistency groups, after which Layout2Vid generates each segment. DreamFactory divides script, character, and keyframe design among several agent roles."
+        },
+        {
+          "start": 68200,
+          "end": 68494,
+          "source": "它们的重要贡献是把影视制作中的结构化中间表示引入视频生成，但共同局限也很明确：规划发生在前面，渲染发生在后面，实际生成画面通常不会回到规划模块。系统知道“想生成什么”，却没有根据成片证据修改计划。",
+          "english": "Their important contribution is to introduce structured intermediate representations from film production into video generation. Their shared limitation is equally clear: planning happens first and rendering afterward, while generated imagery rarely returns to the planning module. The system knows what it intends to generate, but does not revise the plan using evidence from the rendered video."
+        },
+        {
+          "start": 68558,
+          "end": 68563,
+          "source": "ViGoT",
+          "english": "ViGoT: keyframes before video"
+        },
+        {
+          "start": 68811,
+          "end": 68816,
+          "source": "ViGoT",
+          "english": "ViGoT: "
+        },
+        {
+          "start": 68845,
+          "end": 68866,
+          "source": "NeurIPS 2025 Workshop",
+          "english": "keyframes "
+        },
+        {
+          "start": 68880,
+          "end": 68928,
+          "source": "：先关键帧、后视频的完整系统基线",
+          "english": "before video"
+        },
+        {
+          "start": 69579,
+          "end": 69588,
+          "source": "批评：",
+          "english": "Critique:"
+        },
+        {
+          "start": 69592,
+          "end": 69685,
+          "source": "身份主要靠显式 reference；长期动作、道具状态与世界状态 memory 较弱。",
+          "english": "identity relies mainly on explicit references; memory for long-term action, prop state, and world state is weak."
+        },
+        {
+          "start": 70038,
+          "end": 70297,
+          "source": "ViGoT 是一个很适合作为系统基线的 training-free pipeline。GPT-4o 先产生逐镜头五字段脚本；portrait 或 IP embedding 锚定人物；每个镜头先生成关键帧，再用 DynamiCrafter 做 I2V；相邻 latent transition 缓和边界。",
+          "english": "ViGoT is a useful training-free system baseline. GPT-4o first produces a five-field script for each shot; portrait or IP embeddings anchor characters; a keyframe is generated for every shot, followed by I2V generation with DynamiCrafter; adjacent latent transitions soften the boundaries."
+        },
+        {
+          "start": 70304,
+          "end": 70593,
+          "source": "它的优点是用户只给一句故事，系统能完成从规划到成片的完整流程。但论文所谓 end-to-end 更接近用户体验上的一键完成，不是联合训练。身份一致性主要靠显式 reference，长期动作、道具状态与世界状态记忆仍然较弱。",
+          "english": "Its advantage is that a user can provide a single-sentence story and receive a complete pipeline from planning to final video. However, the paper's “end-to-end” claim is closer to one-click completion from the user's perspective than to joint training. Identity consistency relies mainly on explicit references, while memory for long-term actions, prop state, and world state remains weak."
+        },
+        {
+          "start": 70657,
+          "end": 70668,
+          "source": "VideoMemory",
+          "english": "VideoMemory: persistent external assets"
+        },
+        {
+          "start": 70905,
+          "end": 70916,
+          "source": "VideoMemory",
+          "english": "VideoMemory: persistent "
+        },
+        {
+          "start": 70945,
+          "end": 70950,
+          "source": "arXiv",
+          "english": "external "
+        },
+        {
+          "start": 70964,
+          "end": 71003,
+          "source": "：人物、道具、背景分别维护",
+          "english": "assets"
+        },
+        {
+          "start": 71936,
+          "end": 71945,
+          "source": "价值：",
+          "english": "Value:"
+        },
+        {
+          "start": 71949,
+          "end": 72042,
+          "source": "支持远距离实体重现与故事中的状态变化，而不是每镜重新采样外观。",
+          "english": "supports long-range entity recurrence and state changes within the story, instead of resampling appearance in every shot."
+        },
+        {
+          "start": 72086,
+          "end": 72095,
+          "source": "边界：",
+          "english": "Boundary:"
+        },
+        {
+          "start": 72099,
+          "end": 72222,
+          "source": "它维护参考信息，但不检查实际成片、诊断错误并触发局部重做，因此还不是视觉反馈闭环。",
+          "english": "it maintains reference information but does not inspect the rendered video, diagnose errors, or trigger local regeneration; it is therefore not yet a visual-feedback loop."
+        },
+        {
+          "start": 72593,
+          "end": 72855,
+          "source": "VideoMemory 的核心是 Dynamic Memory Bank，把人物、道具和背景分别存储为图像参考与文字属性。Storyboard Agent 规划脚本，每个镜头生成前检索需要的实体；如果状态变化或没有匹配项，就创建或更新参考。",
+          "english": "VideoMemory centers on a Dynamic Memory Bank that stores characters, props, and backgrounds separately as image references and textual attributes. A Storyboard Agent plans the script and retrieves required entities before generating each shot; when state changes or no match exists, it creates or updates a reference."
+        },
+        {
+          "start": 72862,
+          "end": 73198,
+          "source": "它比简单复用首帧更适合长故事，因为同一人物可以换衣服、变老，道具也可以变化而仍保持可识别。但它主要维护“系统打算使用的参考”，并不会检查最终成片是否真的正确，也不会据此触发局部重做，所以仍属于状态管理，而非完整视觉反馈闭环。",
+          "english": "This is better suited to long stories than simply reusing the first frame: a character can change clothes or age, and a prop can change while remaining recognizable. However, the system mainly maintains the references it intends to use. It does not verify whether the final video is actually correct or trigger local regeneration accordingly, so it remains state management rather than a complete visual-feedback loop."
+        },
+        {
+          "start": 73262,
+          "end": 73292,
+          "source": "GroundShot and Visual Feedback",
+          "english": "GroundShot: generated visuals become decision evidence"
+        },
+        {
+          "start": 73537,
+          "end": 73547,
+          "source": "GroundShot",
+          "english": "GroundShot: "
+        },
+        {
+          "start": 73576,
+          "end": 73592,
+          "source": "arXiv · 2026.06",
+          "english": "generated visuals become "
+        },
+        {
+          "start": 73606,
+          "end": 73647,
+          "source": "：先生成最适合作为参考的 shot",
+          "english": "decision evidence"
+        },
+        {
+          "start": 74507,
+          "end": 74525,
+          "source": "真正的闭环：",
+          "english": "A genuine closed loop:"
+        },
+        {
+          "start": 74529,
+          "end": 74616,
+          "source": "生成结果影响镜头顺序、是否保存参考、后续提示词与是否重试。",
+          "english": "generated results affect shot order, whether a reference is saved, subsequent prompts, and whether to retry."
+        },
+        {
+          "start": 74793,
+          "end": 74845,
+          "source": "生成候选并由 reviewer 局部评价 / 选择。",
+          "english": "Generates candidates for local evaluation / selection by a reviewer."
+        },
+        {
+          "start": 75040,
+          "end": 75106,
+          "source": "持续维护人物、道具与背景参考，但无成片诊断。",
+          "english": "Continuously maintains character, prop, and background references, but does not diagnose rendered output."
+        },
+        {
+          "start": 75439,
+          "end": 75508,
+          "source": "生成后检查、更新状态、修正后续输入或触发重做。",
+          "english": "Inspect after generation, update state, revise subsequent inputs, or trigger regeneration."
+        },
+        {
+          "start": 75601,
+          "end": 75618,
+          "source": "2026 的变化：",
+          "english": "The change in 2026:"
+        },
+        {
+          "start": 75622,
+          "end": 75683,
+          "source": "不是更多 agent 角色，而是视觉证据进入决策。",
+          "english": "not more agent roles, but visual evidence entering the decision process."
+        },
+        {
+          "start": 75902,
+          "end": 76154,
+          "source": "GroundShot 的关键不是多加几个 agent，而是改变镜头生成顺序。它不机械地按故事顺序执行，而是先找到最适合作为实体参考的镜头，生成并验证；只有参考可靠才写入 memory，再服务其他镜头。",
+          "english": "GroundShot's key contribution is not adding more agents, but changing the order in which shots are generated. Rather than following story order mechanically, it first identifies, generates, and verifies the shot best suited to serve as an entity reference. Only a reliable reference is written to memory and used for other shots."
+        },
+        {
+          "start": 76161,
+          "end": 76454,
+          "source": "这使实际画面成为后续决策的证据。与 AniMaker 的局部候选选择、VideoMemory 的持续状态维护相比，GroundShot 以及同一时期的闭环工作会根据成片调整镜头顺序、状态记录、提示词和重试策略。这是 System 路线真正的阶段跃迁。",
+          "english": "This makes actual imagery evidence for subsequent decisions. Compared with AniMaker's local candidate selection and VideoMemory's continuous state maintenance, GroundShot and contemporaneous closed-loop methods adjust shot order, state records, prompts, and retry strategies according to the rendered output. This marks a genuine phase transition for the System route."
+        },
+        {
+          "start": 76526,
+          "end": 76547,
+          "source": "Four-Route Comparison",
+          "english": "Four-route trade-offs"
+        },
+        {
+          "start": 76681,
+          "end": 76712,
+          "source": "四条路线的统一 trade-off",
+          "english": "Four-route trade-offs"
+        },
+        {
+          "start": 76811,
+          "end": 76817,
+          "source": "维度",
+          "english": "Dimension"
+        },
+        {
+          "start": 76963,
+          "end": 76981,
+          "source": "全局双向协调",
+          "english": "Global bidirectional coordination"
+        },
+        {
+          "start": 76990,
+          "end": 76993,
+          "source": "强",
+          "english": "Strong"
+        },
+        {
+          "start": 77002,
+          "end": 77014,
+          "source": "弱 / 间接",
+          "english": "Weak / indirect"
+        },
+        {
+          "start": 77023,
+          "end": 77035,
+          "source": "弱 / 间接",
+          "english": "Weak / indirect"
+        },
+        {
+          "start": 77044,
+          "end": 77070,
+          "source": "取决于 planner / repair",
+          "english": "Depends on planner / repair"
+        },
+        {
+          "start": 77099,
+          "end": 77111,
+          "source": "任意追加",
+          "english": "Open-ended extension"
+        },
+        {
+          "start": 77120,
+          "end": 77123,
+          "source": "弱",
+          "english": "Weak"
+        },
+        {
+          "start": 77132,
+          "end": 77135,
+          "source": "强",
+          "english": "Strong"
+        },
+        {
+          "start": 77144,
+          "end": 77147,
+          "source": "强",
+          "english": "Strong"
+        },
+        {
+          "start": 77156,
+          "end": 77159,
+          "source": "强",
+          "english": "Strong"
+        },
+        {
+          "start": 77188,
+          "end": 77200,
+          "source": "首帧延迟",
+          "english": "Time to first frame"
+        },
+        {
+          "start": 77209,
+          "end": 77212,
+          "source": "高",
+          "english": "High"
+        },
+        {
+          "start": 77221,
+          "end": 77224,
+          "source": "中",
+          "english": "Medium"
+        },
+        {
+          "start": 77233,
+          "end": 77236,
+          "source": "低",
+          "english": "Low"
+        },
+        {
+          "start": 77245,
+          "end": 77266,
+          "source": "通常高且不稳定",
+          "english": "Usually high and variable"
+        },
+        {
+          "start": 77295,
+          "end": 77307,
+          "source": "历史成本",
+          "english": "History cost"
+        },
+        {
+          "start": 77316,
+          "end": 77328,
+          "source": "全上下文",
+          "english": "Full context"
+        },
+        {
+          "start": 77384,
+          "end": 77412,
+          "source": "外部资产 / API dependent",
+          "english": "External asset / API dependent"
+        },
+        {
+          "start": 77441,
+          "end": 77453,
+          "source": "局部修正",
+          "english": "Local correction"
+        },
+        {
+          "start": 77462,
+          "end": 77483,
+          "source": "通常需重做全部",
+          "english": "Usually regenerate everything"
+        },
+        {
+          "start": 77492,
+          "end": 77519,
+          "source": "从该 shot 起重做后续",
+          "english": "Regenerate subsequent shots from the target shot onward"
+        },
+        {
+          "start": 77528,
+          "end": 77563,
+          "source": "过去难修改，可继续 rollout",
+          "english": "Past output is difficult to modify; rollout can continue"
+        },
+        {
+          "start": 77572,
+          "end": 77608,
+          "source": "可重做指定 shot 并更新后续",
+          "english": "Regenerate a specified shot and update subsequent shots"
+        },
+        {
+          "start": 77637,
+          "end": 77649,
+          "source": "主要风险",
+          "english": "Primary risk"
+        },
+        {
+          "start": 77931,
+          "end": 77951,
+          "source": "没有单一 SOTA：",
+          "english": "There is no single SOTA: the"
+        },
+        {
+          "start": 77979,
+          "end": 77991,
+          "source": "任务接口",
+          "english": "task interface"
+        },
+        {
+          "start": 77998,
+          "end": 78019,
+          "source": "决定合理架构。",
+          "english": "determines the appropriate architecture."
+        },
+        {
+          "start": 78255,
+          "end": 78569,
+          "source": "统一比较后可以看到，没有单一路线在所有维度胜出。Holistic 最擅长固定脚本下的全局双向协调，但首帧延迟高、局部修改代价大。Shot-AR 能追加并重用完整双向生成器，但会受到 memory drift。Causal Streaming 延迟最低，却承担持续误差累积。",
+          "english": "The unified comparison shows that no single route wins on every dimension. Holistic methods excel at global bidirectional coordination under a fixed script, but have high time to first frame and expensive local edits. Shot-AR supports extension and reuses a fully bidirectional generator, but is vulnerable to memory drift. Causal Streaming has the lowest latency, but continually accumulates error."
+        },
+        {
+          "start": 78576,
+          "end": 78801,
+          "source": "Agent system 可以重排、检查和重做，但成本与 verifier 偏差不可忽视。因此讨论 SOTA 之前，必须先固定用户是否要求在线追加、是否需要局部编辑、允许多少重试和外部 API。",
+          "english": "Agentic systems can reorder, inspect, and regenerate, yet their cost and verifier bias cannot be ignored. Before discussing SOTA, we must therefore fix whether the user requires online extension or local editing, and how many retries and external API calls are permitted."
+        },
+        {
+          "start": 78873,
+          "end": 78892,
+          "source": "Benchmark Landscape",
+          "english": "Benchmarks are emerging, without a shared standard"
+        },
+        {
+          "start": 79030,
+          "end": 79062,
+          "source": "有 benchmark 尝试，但尚无",
+          "english": "Benchmarks are emerging, without a shared "
+        },
+        {
+          "start": 79090,
+          "end": 79102,
+          "source": "统一标准",
+          "english": "standard"
+        },
+        {
+          "start": 79209,
+          "end": 79251,
+          "source": "目前仍占主流：各论文自建测试",
+          "english": "Still dominant: paper-specific test sets"
+        },
+        {
+          "start": 79812,
+          "end": 79845,
+          "source": "各自 100-prompt multi-shot test",
+          "english": "Separate 100-prompt multi-shot tests"
+        },
+        {
+          "start": 80093,
+          "end": 80204,
+          "source": "prompt、shot 数、reference、分辨率、evaluator 与硬件均不同，数字不能直接组成排行榜。",
+          "english": "Prompts, shot counts, references, resolution, evaluators, and hardware all differ; the reported numbers cannot be assembled into a direct ranking."
+        },
+        {
+          "start": 80420,
+          "end": 80493,
+          "source": "hierarchical scripts + references；20 methods。偏离线综合评测。",
+          "english": "Hierarchical scripts + references; 20 methods. Primarily an offline comprehensive evaluation."
+        },
+        {
+          "start": 80668,
+          "end": 80737,
+          "source": "140 episodes · 2,491 shots · up to 50；长程 entity recurrence。",
+          "english": "140 episodes · 2,491 shots · up to 50; long-range entity recurrence."
+        },
+        {
+          "start": 80912,
+          "end": 80969,
+          "source": "受控难度下诊断人物、物体与场景一致性。",
+          "english": "Diagnoses consistency of characters, objects, and scenes under controlled difficulty."
+        },
+        {
+          "start": 81137,
+          "end": 81191,
+          "source": "multi-shot subject-to-video；输入条件更专门。",
+          "english": "Multi-shot subject-to-video with a more specialized input condition."
+        },
+        {
+          "start": 81389,
+          "end": 81490,
+          "source": "multi-shot audio-video；不能直接覆盖纯视频、在线交互与 agent 系统的全部设置。",
+          "english": "Multi-shot audio-video; it does not directly cover every setting in video-only generation, online interaction, or agentic systems."
+        },
+        {
+          "start": 81563,
+          "end": 81572,
+          "source": "结论：",
+          "english": "Conclusion:"
+        },
+        {
+          "start": 81576,
+          "end": 81685,
+          "source": "不是“没有 benchmark”，而是刚开始成形，尚未成为四条路线共同复用的事实标准。",
+          "english": "benchmarks are not absent; they are just beginning to take shape and have not yet become a shared de facto standard across all four routes."
+        },
+        {
+          "start": 81903,
+          "end": 82233,
+          "source": "目前评测的准确表述不是“完全没有 benchmark”，而是专门 benchmark 刚开始出现，尚未形成统一事实标准。多数论文仍使用自建 prompts：ShotAdapter 的 48 条，FilmWeaver 的 20 个五镜头故事，ShotStream 与 CausalCine 各自的 100 条测试，以及 VideoMemory 的 54 个案例。",
+          "english": "The accurate characterization of evaluation today is not that benchmarks are entirely absent, but that specialized benchmarks are only beginning to emerge and no unified de facto standard exists. Most papers still use custom prompts: 48 for ShotAdapter, 20 five-shot stories for FilmWeaver, separate 100-prompt tests for ShotStream and CausalCine, and 54 cases for VideoMemory."
+        },
+        {
+          "start": 82240,
+          "end": 82440,
+          "source": "2026 年出现 MSVBench、EntityBench、GroundBench、MuSS 和 MSAVBench，但它们分别偏综合离线、实体复现、grounding、subject-to-video 或音视频，不能直接覆盖所有路线。",
+          "english": "MSVBench, EntityBench, GroundBench, MuSS, and MSAVBench appeared in 2026, but emphasize offline comprehensive evaluation, entity recurrence, grounding, subject-to-video, and audiovisual generation, respectively. They do not directly cover every route."
+        },
+        {
+          "start": 82517,
+          "end": 82527,
+          "source": "Discussion",
+          "english": "Shared world state: discussion"
+        },
+        {
+          "start": 82711,
+          "end": 82747,
+          "source": "从“共享像素历史”，走向",
+          "english": "Shared world state: "
+        },
+        {
+          "start": 82775,
+          "end": 82793,
+          "source": "共享世界状态",
+          "english": "discussion"
+        },
+        {
+          "start": 82896,
+          "end": 82920,
+          "source": "架构的边界在哪？",
+          "english": "Where is the architectural boundary?"
+        },
+        {
+          "start": 82928,
+          "end": 83045,
+          "source": "什么时候应该用 holistic 作为全局 quality ceiling，什么时候用 causal rollout，再周期性 repair？",
+          "english": "When should holistic generation define the global quality ceiling, and when should causal rollout be used with periodic repair?"
+        },
+        {
+          "start": 83191,
+          "end": 83216,
+          "source": "Memory 应该存什么？",
+          "english": "What should memory store?"
+        },
+        {
+          "start": 83224,
+          "end": 83356,
+          "source": "帧、latent patch、实体资产，还是可更新的 world state？怎样验证道具与事件状态而不只验证人物外观？",
+          "english": "Frames, latent patches, entity assets, or an updatable world state? How can prop and event state be verified rather than only character appearance?"
+        },
+        {
+          "start": 83504,
+          "end": 83537,
+          "source": "闭环系统怎样公平比较？",
+          "english": "How should closed-loop systems be compared fairly?"
+        },
+        {
+          "start": 83545,
+          "end": 83669,
+          "source": "如果允许不同数量的候选、API 调用与重试，应该怎样把质量、延迟和成本合成可解释的评测？",
+          "english": "If systems may use different numbers of candidates, API calls, and retries, how should quality, latency, and cost be combined into an interpretable evaluation?"
+        },
+        {
+          "start": 83873,
+          "end": 83926,
+          "source": "2025：让多个 shots 进入同一生成上下文。",
+          "english": "2025: bring multiple shots into one generative context."
+        },
+        {
+          "start": 83930,
+          "end": 84006,
+          "source": "2026：在线扩展、管理历史，并让视觉结果进入决策闭环。",
+          "english": "2026: extend online, manage history, and bring visual results into the decision loop."
+        },
+        {
+          "start": 84183,
+          "end": 84473,
+          "source": "最后用三个问题进入讨论。第一，holistic 与 causal 的混合点在哪里：能否用 causal 保持交互性，再周期性做双向修复。第二，memory 最终应保存帧、latent patch、实体资产，还是显式 world state；并且怎样验证道具与事件结果。",
+          "english": "We conclude with three questions for discussion. First, where should holistic and causal approaches meet? Can causal generation preserve interactivity while periodic bidirectional repair restores global quality? Second, should memory ultimately store frames, latent patches, entity assets, or explicit world state—and how should prop and event outcomes be verified?"
+        },
+        {
+          "start": 84480,
+          "end": 84777,
+          "source": "第三，agent 系统允许候选、重试与外部 API 后，如何公平比较质量、延迟与成本。总体来看，2025 年主要解决多个镜头如何进入同一生成上下文；2026 年的重点转向在线扩展、历史状态管理，以及让视觉结果真正进入后续决策。",
+          "english": "Third, once agentic systems allow candidates, retries, and external APIs, how can quality, latency, and cost be compared fairly? Broadly, 2025 focused on bringing multiple shots into one generative context; in 2026, the emphasis shifts to online extension, historical state management, and using visual results in subsequent decisions."
+        },
+        {
+          "start": 84924,
+          "end": 85008,
+          "source": "S 演讲者视图 · ← → 翻页 · F 全屏 · O 总览 · 虚线术语可悬停",
+          "english": "S Presenter View · ← → Navigate · F Fullscreen · O Overview · Hover dotted terms"
+        },
+        {
+          "start": 85174,
+          "end": 85199,
+          "source": "assets/runtime/runtime.js",
+          "english": "assets/runtime/runtime-en.js"
+        },
+        {
+          "start": 85801,
+          "end": 85917,
+          "source": "'生成由明确镜头边界分隔、并在人物、道具、环境和叙事状态上相互关联的多个镜头。'",
+          "english": "\"Generation of multiple shots separated by explicit shot boundaries and linked through characters, props, environments, and narrative state.\""
+        },
+        {
+          "start": 85986,
+          "end": 86078,
+          "source": "'不使用渐变或叠化，直接从一个镜头切换到另一个镜头的剪辑边界。'",
+          "english": "\"An editing boundary that switches directly from one shot to another without a fade or dissolve.\""
+        },
+        {
+          "start": 86156,
+          "end": 86266,
+          "source": "'跨镜头保持应当稳定的身份、道具、环境和风格，同时允许脚本要求的状态变化。'",
+          "english": "\"Preserving identities, props, environments, and style that should remain stable across shots while allowing script-required state changes.\""
+        },
+        {
+          "start": 86393,
+          "end": 86509,
+          "source": "'在一次模型调用和同一去噪上下文中联合生成全部镜头，镜头之间可以双向交换信息。'",
+          "english": "\"Generating all shots jointly within one model call and one denoising context, with bidirectional information exchange across shots.\""
+        },
+        {
+          "start": 86556,
+          "end": 86646,
+          "source": "'Diffusion Transformer：用 Transformer 执行扩散或流匹配去噪的生成骨干。'",
+          "english": "\"Diffusion Transformer: a generative backbone that uses a Transformer for diffusion or flow-matching denoising.\""
+        },
+        {
+          "start": 86789,
+          "end": 86893,
+          "source": "'让第 i 条镜头描述主要控制第 i 个镜头，避免不同镜头的文本条件相互串扰。'",
+          "english": "\"Ensuring that shot description i primarily controls shot i, avoiding interference among text conditions for different shots.\""
+        },
+        {
+          "start": 86980,
+          "end": 87074,
+          "source": "'显式规定每个文本或视觉 token 可以读取哪些其他 token 的可见性矩阵。'",
+          "english": "\"A visibility matrix that explicitly specifies which other tokens each text or visual token may read.\""
+        },
+        {
+          "start": 87123,
+          "end": 87246,
+          "source": "'Rotary Position Embedding：通过旋转特征编码相对位置；视频模型常把时间和空间坐标一起编码。'",
+          "english": "\"Rotary Position Embedding: encodes relative position by rotating features; video models often encode temporal and spatial coordinates together.\""
+        },
+        {
+          "start": 87339,
+          "end": 87437,
+          "source": "'插在镜头边界附近的可学习 token，用来给模型一个显式的切镜控制信号。'",
+          "english": "\"A learnable token inserted near a shot boundary to provide an explicit control signal for cutting to a new shot.\""
+        },
+        {
+          "start": 87574,
+          "end": 87675,
+          "source": "'以完整镜头为生成单位：先固定已经生成的镜头，再据此生成下一个镜头。'",
+          "english": "\"Generation in complete-shot units: fix the shots already generated, then use them to generate the next shot.\""
+        },
+        {
+          "start": 87738,
+          "end": 87854,
+          "source": "'被保存并供后续镜头读取的历史表示，可以是帧、latent token、实体资产或结构化状态。'",
+          "english": "\"A historical representation stored for later shots to read, such as frames, latent tokens, entity assets, or structured state.\""
+        },
+        {
+          "start": 87938,
+          "end": 88066,
+          "source": "'训练时看到干净历史，推理时却只能看到模型自己的带误差输出，由此产生的训练—推理差距。'",
+          "english": "\"The training–inference gap created when a model sees clean history during training but only its own error-bearing outputs at inference.\""
+        },
+        {
+          "start": 88159,
+          "end": 88287,
+          "source": "'按帧或视频块沿时间因果生成，只读取过去状态，因此能够边生成边输出并在运行时追加指令。'",
+          "english": "\"Causal generation by frame or video chunk using only past state, enabling incremental output and runtime instruction updates.\""
+        },
+        {
+          "start": 88357,
+          "end": 88464,
+          "source": "'连续若干帧组成的视频块；流式模型通常每次生成一个 chunk，而不是整段视频。'",
+          "english": "\"A video block containing several consecutive frames; streaming models typically generate one chunk at a time rather than an entire video.\""
+        },
+        {
+          "start": 88539,
+          "end": 88645,
+          "source": "'保存历史注意力的 key/value 中间结果，后续生成可以直接复用，减少重复计算。'",
+          "english": "\"Stored key/value intermediates from historical attention that later generation can reuse to avoid redundant computation.\""
+        },
+        {
+          "start": 88754,
+          "end": 88867,
+          "source": "'训练时用真实或干净历史作为条件，便于并行监督，但可能与真实推理历史不一致。'",
+          "english": "\"Training with ground-truth or clean history as context, which enables parallel supervision but may differ from real inference history.\""
+        },
+        {
+          "start": 88964,
+          "end": 89067,
+          "source": "'训练时让模型在自己的生成历史上继续 rollout，使训练条件更接近真实推理。'",
+          "english": "\"Training a model to continue rollout from its own generated history so that the training condition more closely matches inference.\""
+        },
+        {
+          "start": 89114,
+          "end": 89228,
+          "source": "'Distribution Matching Distillation：让少步学生的生成分布逼近高质量教师或真实数据分布。'",
+          "english": "\"Distribution Matching Distillation: trains a few-step student distribution to approximate a high-quality teacher or the real data distribution.\""
+        },
+        {
+          "start": 89349,
+          "end": 89450,
+          "source": "'长期保留的一小组早期帧或特征，作为滑动窗口之外仍可访问的稳定锚点。'",
+          "english": "\"A small set of early frames or features retained long term as a stable anchor accessible beyond the sliding window.\""
+        },
+        {
+          "start": 89548,
+          "end": 89667,
+          "source": "'由模型外部的规划器、工具调用、记忆和检查模块决定镜头拆分、生成顺序与重试策略。'",
+          "english": "\"A system in which external planners, tool calls, memory, and inspection modules determine shot decomposition, generation order, and retry strategy.\""
+        },
+        {
+          "start": 89739,
+          "end": 89855,
+          "source": "'固定数据、任务协议和指标的评测集合；只有协议一致时，跨方法数字才可直接比较。'",
+          "english": "\"An evaluation suite with fixed data, task protocol, and metrics; cross-method numbers are directly comparable only under a shared protocol.\""
+        },
+        {
+          "start": 89921,
+          "end": 89998,
+          "source": "'模型连续使用自己的输出作为历史继续向后生成的过程。'",
+          "english": "\"The process in which a model repeatedly uses its own output as history to continue generation.\""
+        },
+        {
+          "start": 91554,
+          "end": 91564,
+          "source": "术语 · ",
+          "english": "Term · "
+        }
+      ]
+    },
+    {
+      "source": "assets/runtime/runtime.js",
+      "output": "assets/runtime/runtime-en.js",
+      "sha256": "2b076240fa68b43645f797a5b34a094b7a025ae4bdaa0af9afa2c23fca0058a5",
+      "patches": [
+        {
+          "start": 13402,
+          "end": 13449,
+          "source": "'请允许弹出窗口以使用演讲者视图'",
+          "english": "\"Please allow pop-ups to use Presenter View\""
+        },
+        {
+          "start": 14071,
+          "end": 21602,
+          "source": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>Presenter View</title>\n<style>\n  * { margin: 0; padding: 0; box-sizing: border-box; }\n  html, body {\n    width: 100%; height: 100%; overflow: hidden;\n    background: #1a1d24;\n    background-image:\n      radial-gradient(circle at 20% 30%, rgba(88,166,255,.04), transparent 50%),\n      radial-gradient(circle at 80% 70%, rgba(188,140,255,.04), transparent 50%);\n    color: #e6edf3;\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans SC\", sans-serif;\n  }\n  /* Stage: positioned area where cards live */\n  #stage { position: absolute; inset: 0; overflow: hidden; }\n\n  /* Magnetic card */\n  .pcard {\n    position: absolute;\n    background: #0d1117;\n    border: 1px solid rgba(255,255,255,.1);\n    border-radius: 12px;\n    box-shadow: 0 8px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.02);\n    display: flex; flex-direction: column;\n    overflow: hidden;\n    min-width: 180px; min-height: 100px;\n    transition: box-shadow .2s, border-color .2s;\n  }\n  .pcard.dragging { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(88,166,255,.5); border-color: #58a6ff; transition: none; z-index: 9999; }\n  .pcard.resizing { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(63,185,80,.5); border-color: #3fb950; transition: none; z-index: 9999; }\n  .pcard:hover { border-color: rgba(88,166,255,.3); }\n\n  /* Card header (drag handle) */\n  .pcard-head {\n    display: flex; align-items: center; gap: 10px;\n    padding: 8px 12px;\n    background: rgba(255,255,255,.04);\n    border-bottom: 1px solid rgba(255,255,255,.06);\n    cursor: move;\n    user-select: none;\n    flex-shrink: 0;\n  }\n  .pcard-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot-color, #58a6ff); flex-shrink: 0; }\n  .pcard-title {\n    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;\n    font-weight: 700; color: #8b949e; flex: 1;\n  }\n  .pcard-meta { font-size: 11px; color: #6e7681; }\n\n  /* Card body */\n  .pcard-body { flex: 1; position: relative; overflow: hidden; min-height: 0; }\n\n  /* Preview cards (CURRENT/NEXT) — iframe-based pixel-perfect render */\n  .pcard-preview .pcard-body { background: #000; }\n  .pcard-preview iframe {\n    position: absolute; top: 0; left: 0;\n    width: 1920px; height: 1080px;\n    border: none;\n    transform-origin: top left;\n    pointer-events: none;\n    background: transparent;\n  }\n  .pcard-preview .preview-end {\n    position: absolute; inset: 0;\n    display: flex; align-items: center; justify-content: center;\n    color: #484f58; font-size: 14px; letter-spacing: .12em;\n  }\n\n  /* Notes card */\n  .pcard-notes .pcard-body {\n    padding: 14px 18px;\n    overflow-y: auto;\n    font-size: 18px; line-height: 1.75;\n    color: #d0d7de;\n    font-family: \"Noto Sans SC\", -apple-system, sans-serif;\n  }\n  .pcard-notes .pcard-body p { margin: 0 0 .7em 0; }\n  .pcard-notes .pcard-body strong { color: #f0883e; }\n  .pcard-notes .pcard-body em { color: #58a6ff; font-style: normal; }\n  .pcard-notes .pcard-body code {\n    font-family: \"SF Mono\", monospace; font-size: .9em;\n    background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px;\n  }\n  .pcard-notes .empty { color: #484f58; font-style: italic; }\n\n  /* Timer card */\n  .pcard-timer .pcard-body {\n    display: flex; flex-direction: column; gap: 14px;\n    padding: 18px 20px; justify-content: center;\n  }\n  .timer-display {\n    font-family: \"SF Mono\", \"JetBrains Mono\", monospace;\n    font-size: 42px; font-weight: 700;\n    color: #3fb950;\n    letter-spacing: .04em;\n    line-height: 1;\n  }\n  .timer-row {\n    display: flex; align-items: center; gap: 12px;\n    font-size: 14px; color: #8b949e;\n  }\n  .timer-row .label { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #6e7681; }\n  .timer-row .val { color: #e6edf3; font-weight: 600; font-family: \"SF Mono\", monospace; }\n  .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; }\n  .timer-btn {\n    background: rgba(255,255,255,.06);\n    border: 1px solid rgba(255,255,255,.1);\n    color: #e6edf3;\n    padding: 6px 12px;\n    border-radius: 6px;\n    font-size: 12px;\n    cursor: pointer;\n    font-family: inherit;\n  }\n  .timer-btn:hover { background: rgba(88,166,255,.15); border-color: #58a6ff; }\n  .timer-btn:active { transform: translateY(1px); }\n\n  /* Resize handle */\n  .pcard-resize {\n    position: absolute; right: 0; bottom: 0;\n    width: 18px; height: 18px;\n    cursor: nwse-resize;\n    background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.25) 60%, transparent 60%, transparent 70%, rgba(255,255,255,.25) 70%, rgba(255,255,255,.25) 80%, transparent 80%);\n    z-index: 5;\n  }\n  .pcard-resize:hover { background: linear-gradient(135deg, transparent 50%, #58a6ff 50%, #58a6ff 60%, transparent 60%, transparent 70%, #58a6ff 70%, #58a6ff 80%, transparent 80%); }\n\n  /* Bottom hint bar */\n  .hint-bar {\n    position: fixed; bottom: 0; left: 0; right: 0;\n    background: rgba(0,0,0,.6);\n    backdrop-filter: blur(10px);\n    border-top: 1px solid rgba(255,255,255,.08);\n    padding: 6px 16px;\n    font-size: 11px; color: #8b949e;\n    display: flex; gap: 18px; align-items: center;\n    z-index: 1000;\n  }\n  .hint-bar kbd {\n    background: rgba(255,255,255,.08);\n    padding: 1px 6px; border-radius: 3px;\n    font-family: \"SF Mono\", monospace;\n    font-size: 10px;\n    border: 1px solid rgba(255,255,255,.1);\n    color: #e6edf3;\n  }\n  .hint-bar .reset-layout {\n    margin-left: auto;\n    background: transparent; border: 1px solid rgba(255,255,255,.15);\n    color: #8b949e; padding: 3px 10px; border-radius: 4px;\n    font-size: 11px; cursor: pointer; font-family: inherit;\n  }\n  .hint-bar .reset-layout:hover { background: rgba(248,81,73,.15); border-color: #f85149; color: #f85149; }\n\n  body.is-dragging-card * { user-select: none !important; }\n  body.is-dragging-card iframe { pointer-events: none !important; }\n</style>\n</head>\n<body>\n\n<div id=\"stage\">\n  <div class=\"pcard pcard-preview\" id=\"card-cur\" style=\"--dot-color:#58a6ff\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"></span>\n      <span class=\"pcard-title\">CURRENT</span>\n      <span class=\"pcard-meta\" id=\"cur-meta\">—</span>\n    </div>\n    <div class=\"pcard-body\"><iframe id=\"iframe-cur\"></iframe></div>\n    <div class=\"pcard-resize\" data-resize></div>\n  </div>\n\n  <div class=\"pcard pcard-preview\" id=\"card-nxt\" style=\"--dot-color:#bc8cff\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"></span>\n      <span class=\"pcard-title\">NEXT</span>\n      <span class=\"pcard-meta\" id=\"nxt-meta\">—</span>\n    </div>\n    <div class=\"pcard-body\"><iframe id=\"iframe-nxt\"></iframe></div>\n    <div class=\"pcard-resize\" data-resize></div>\n  </div>\n\n  <div class=\"pcard pcard-notes\" id=\"card-notes\" style=\"--dot-color:#f0883e\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"></span>\n      <span class=\"pcard-title\">SPEAKER SCRIPT · 逐字稿</span>\n    </div>\n    <div class=\"pcard-body\" id=\"notes-body\"></div>\n    <div class=\"pcard-resize\" data-resize></div>\n  </div>\n\n  <div class=\"pcard pcard-timer\" id=\"card-timer\" style=\"--dot-color:#3fb950\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"></span>\n      <span class=\"pcard-title\">TIMER</span>\n    </div>\n    <div class=\"pcard-body\">\n      <div class=\"timer-display\" id=\"timer-display\">00:00</div>\n      <div class=\"timer-row\">\n        <span class=\"label\">Slide</span>\n        <span class=\"val\" id=\"timer-count\">1 / ",
+          "english": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Presenter View<\\/title>\n<style>\n  * { margin: 0; padding: 0; box-sizing: border-box; }\n  html, body {\n    width: 100%; height: 100%; overflow: hidden;\n    background: #1a1d24;\n    background-image:\n      radial-gradient(circle at 20% 30%, rgba(88,166,255,.04), transparent 50%),\n      radial-gradient(circle at 80% 70%, rgba(188,140,255,.04), transparent 50%);\n    color: #e6edf3;\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans SC\", sans-serif;\n  }\n  /* Stage: positioned area where cards live */\n  #stage { position: absolute; inset: 0; overflow: hidden; }\n\n  /* Magnetic card */\n  .pcard {\n    position: absolute;\n    background: #0d1117;\n    border: 1px solid rgba(255,255,255,.1);\n    border-radius: 12px;\n    box-shadow: 0 8px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.02);\n    display: flex; flex-direction: column;\n    overflow: hidden;\n    min-width: 180px; min-height: 100px;\n    transition: box-shadow .2s, border-color .2s;\n  }\n  .pcard.dragging { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(88,166,255,.5); border-color: #58a6ff; transition: none; z-index: 9999; }\n  .pcard.resizing { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(63,185,80,.5); border-color: #3fb950; transition: none; z-index: 9999; }\n  .pcard:hover { border-color: rgba(88,166,255,.3); }\n\n  /* Card header (drag handle) */\n  .pcard-head {\n    display: flex; align-items: center; gap: 10px;\n    padding: 8px 12px;\n    background: rgba(255,255,255,.04);\n    border-bottom: 1px solid rgba(255,255,255,.06);\n    cursor: move;\n    user-select: none;\n    flex-shrink: 0;\n  }\n  .pcard-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot-color, #58a6ff); flex-shrink: 0; }\n  .pcard-title {\n    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;\n    font-weight: 700; color: #8b949e; flex: 1;\n  }\n  .pcard-meta { font-size: 11px; color: #6e7681; }\n\n  /* Card body */\n  .pcard-body { flex: 1; position: relative; overflow: hidden; min-height: 0; }\n\n  /* Preview cards (CURRENT/NEXT) — iframe-based pixel-perfect render */\n  .pcard-preview .pcard-body { background: #000; }\n  .pcard-preview iframe {\n    position: absolute; top: 0; left: 0;\n    width: 1920px; height: 1080px;\n    border: none;\n    transform-origin: top left;\n    pointer-events: none;\n    background: transparent;\n  }\n  .pcard-preview .preview-end {\n    position: absolute; inset: 0;\n    display: flex; align-items: center; justify-content: center;\n    color: #484f58; font-size: 14px; letter-spacing: .12em;\n  }\n\n  /* Notes card */\n  .pcard-notes .pcard-body {\n    padding: 14px 18px;\n    overflow-y: auto;\n    font-size: 18px; line-height: 1.75;\n    color: #d0d7de;\n    font-family: \"Noto Sans SC\", -apple-system, sans-serif;\n  }\n  .pcard-notes .pcard-body p { margin: 0 0 .7em 0; }\n  .pcard-notes .pcard-body strong { color: #f0883e; }\n  .pcard-notes .pcard-body em { color: #58a6ff; font-style: normal; }\n  .pcard-notes .pcard-body code {\n    font-family: \"SF Mono\", monospace; font-size: .9em;\n    background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px;\n  }\n  .pcard-notes .empty { color: #484f58; font-style: italic; }\n\n  /* Timer card */\n  .pcard-timer .pcard-body {\n    display: flex; flex-direction: column; gap: 14px;\n    padding: 18px 20px; justify-content: center;\n  }\n  .timer-display {\n    font-family: \"SF Mono\", \"JetBrains Mono\", monospace;\n    font-size: 42px; font-weight: 700;\n    color: #3fb950;\n    letter-spacing: .04em;\n    line-height: 1;\n  }\n  .timer-row {\n    display: flex; align-items: center; gap: 12px;\n    font-size: 14px; color: #8b949e;\n  }\n  .timer-row .label { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #6e7681; }\n  .timer-row .val { color: #e6edf3; font-weight: 600; font-family: \"SF Mono\", monospace; }\n  .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; }\n  .timer-btn {\n    background: rgba(255,255,255,.06);\n    border: 1px solid rgba(255,255,255,.1);\n    color: #e6edf3;\n    padding: 6px 12px;\n    border-radius: 6px;\n    font-size: 12px;\n    cursor: pointer;\n    font-family: inherit;\n  }\n  .timer-btn:hover { background: rgba(88,166,255,.15); border-color: #58a6ff; }\n  .timer-btn:active { transform: translateY(1px); }\n\n  /* Resize handle */\n  .pcard-resize {\n    position: absolute; right: 0; bottom: 0;\n    width: 18px; height: 18px;\n    cursor: nwse-resize;\n    background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.25) 60%, transparent 60%, transparent 70%, rgba(255,255,255,.25) 70%, rgba(255,255,255,.25) 80%, transparent 80%);\n    z-index: 5;\n  }\n  .pcard-resize:hover { background: linear-gradient(135deg, transparent 50%, #58a6ff 50%, #58a6ff 60%, transparent 60%, transparent 70%, #58a6ff 70%, #58a6ff 80%, transparent 80%); }\n\n  /* Bottom hint bar */\n  .hint-bar {\n    position: fixed; bottom: 0; left: 0; right: 0;\n    background: rgba(0,0,0,.6);\n    backdrop-filter: blur(10px);\n    border-top: 1px solid rgba(255,255,255,.08);\n    padding: 6px 16px;\n    font-size: 11px; color: #8b949e;\n    display: flex; gap: 18px; align-items: center;\n    z-index: 1000;\n  }\n  .hint-bar kbd {\n    background: rgba(255,255,255,.08);\n    padding: 1px 6px; border-radius: 3px;\n    font-family: \"SF Mono\", monospace;\n    font-size: 10px;\n    border: 1px solid rgba(255,255,255,.1);\n    color: #e6edf3;\n  }\n  .hint-bar .reset-layout {\n    margin-left: auto;\n    background: transparent; border: 1px solid rgba(255,255,255,.15);\n    color: #8b949e; padding: 3px 10px; border-radius: 4px;\n    font-size: 11px; cursor: pointer; font-family: inherit;\n  }\n  .hint-bar .reset-layout:hover { background: rgba(248,81,73,.15); border-color: #f85149; color: #f85149; }\n\n  body.is-dragging-card * { user-select: none !important; }\n  body.is-dragging-card iframe { pointer-events: none !important; }\n<\\/style>\n<\\/head>\n<body>\n\n<div id=\"stage\">\n  <div class=\"pcard pcard-preview\" id=\"card-cur\" style=\"--dot-color:#58a6ff\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"><\\/span>\n      <span class=\"pcard-title\">CURRENT<\\/span>\n      <span class=\"pcard-meta\" id=\"cur-meta\">—<\\/span>\n    <\\/div>\n    <div class=\"pcard-body\"><iframe id=\"iframe-cur\"><\\/iframe><\\/div>\n    <div class=\"pcard-resize\" data-resize><\\/div>\n  <\\/div>\n\n  <div class=\"pcard pcard-preview\" id=\"card-nxt\" style=\"--dot-color:#bc8cff\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"><\\/span>\n      <span class=\"pcard-title\">NEXT<\\/span>\n      <span class=\"pcard-meta\" id=\"nxt-meta\">—<\\/span>\n    <\\/div>\n    <div class=\"pcard-body\"><iframe id=\"iframe-nxt\"><\\/iframe><\\/div>\n    <div class=\"pcard-resize\" data-resize><\\/div>\n  <\\/div>\n\n  <div class=\"pcard pcard-notes\" id=\"card-notes\" style=\"--dot-color:#f0883e\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"><\\/span>\n      <span class=\"pcard-title\">SPEAKER SCRIPT · Verbatim transcript<\\/span>\n    <\\/div>\n    <div class=\"pcard-body\" id=\"notes-body\"><\\/div>\n    <div class=\"pcard-resize\" data-resize><\\/div>\n  <\\/div>\n\n  <div class=\"pcard pcard-timer\" id=\"card-timer\" style=\"--dot-color:#3fb950\">\n    <div class=\"pcard-head\" data-drag>\n      <span class=\"pcard-dot\"><\\/span>\n      <span class=\"pcard-title\">TIMER<\\/span>\n    <\\/div>\n    <div class=\"pcard-body\">\n      <div class=\"timer-display\" id=\"timer-display\">00:00<\\/div>\n      <div class=\"timer-row\">\n        <span class=\"label\">Slide<\\/span>\n        <span class=\"val\" id=\"timer-count\">1 / "
+        },
+        {
+          "start": 21610,
+          "end": 22310,
+          "source": "</span>\n      </div>\n      <div class=\"timer-controls\">\n        <button class=\"timer-btn\" id=\"btn-prev\">← Prev</button>\n        <button class=\"timer-btn\" id=\"btn-next\">Next →</button>\n        <button class=\"timer-btn\" id=\"btn-reset\">⏱ Reset</button>\n      </div>\n    </div>\n    <div class=\"pcard-resize\" data-resize></div>\n  </div>\n</div>\n\n<div class=\"hint-bar\">\n  <span><kbd>← →</kbd> 翻页</span>\n  <span><kbd>R</kbd> 重置计时</span>\n  <span><kbd>Esc</kbd> 关闭</span>\n  <span style=\"color:#6e7681\">拖动卡片头部移动 · 拖动右下角调整大小</span>\n  <button class=\"reset-layout\" id=\"reset-layout\">重置布局</button>\n</div>\n\n<script>\n(function(){\n  var slideMeta = ",
+          "english": "<\\/span>\n      <\\/div>\n      <div class=\"timer-controls\">\n        <button class=\"timer-btn\" id=\"btn-prev\">← Prev<\\/button>\n        <button class=\"timer-btn\" id=\"btn-next\">Next →<\\/button>\n        <button class=\"timer-btn\" id=\"btn-reset\">⏱ Reset<\\/button>\n      <\\/div>\n    <\\/div>\n    <div class=\"pcard-resize\" data-resize><\\/div>\n  <\\/div>\n<\\/div>\n\n<div class=\"hint-bar\">\n  <span><kbd>← →<\\/kbd> Change slide<\\/span>\n  <span><kbd>R<\\/kbd> Reset timer<\\/span>\n  <span><kbd>Esc<\\/kbd> Close<\\/span>\n  <span style=\"color:#6e7681\">Drag the card header to move · Drag the bottom-right corner to resize<\\/span>\n  <button class=\"reset-layout\" id=\"reset-layout\">Reset layout<\\/button>\n<\\/div>\n\n<script>\n(function(){\n  var slideMeta = "
+        },
+        {
+          "start": 28364,
+          "end": 33523,
+          "source": ";\n  window.addEventListener('message', function(e) {\n    if (!e.data || e.data.type !== 'preview-ready') return;\n    var iframe = null;\n    if (e.source === iframeCur.contentWindow) {\n      iframeReady.cur = true;\n      iframe = iframeCur;\n      postPreviewGoto(iframeCur, idx);\n    } else if (e.source === iframeNxt.contentWindow) {\n      iframeReady.nxt = true;\n      iframe = iframeNxt;\n      postPreviewGoto(iframeNxt, idx + 1 < total ? idx + 1 : idx);\n    }\n    /* Sync current theme to the iframe */\n    if (iframe && currentTheme) {\n      try { iframe.contentWindow.postMessage({ type: 'preview-theme', name: currentTheme }, '*'); } catch(err) {}\n    }\n    if (iframe) rescaleIframe(iframe);\n  });\n\n  function postPreviewGoto(iframe, n) {\n    try {\n      iframe.contentWindow.postMessage({ type: 'preview-goto', idx: n }, '*');\n    } catch(e) {}\n  }\n\n  /* ===== Update content =====\n   * Smooth (no-reload) navigation: send postMessage to iframes instead of\n   * resetting src. Iframes stay loaded, just switch visible .slide.\n   */\n  function update(n) {\n    n = Math.max(0, Math.min(total - 1, n));\n    idx = n;\n\n    /* Current preview — postMessage (smooth) */\n    if (iframeReady.cur) postPreviewGoto(iframeCur, n);\n    curMeta.textContent = (n + 1) + '/' + total;\n\n    /* Next preview */\n    if (n + 1 < total) {\n      iframeNxt.style.display = '';\n      var endEl = document.querySelector('#card-nxt .preview-end');\n      if (endEl) endEl.remove();\n      if (iframeReady.nxt) postPreviewGoto(iframeNxt, n + 1);\n      nxtMeta.textContent = (n + 2) + '/' + total;\n    } else {\n      iframeNxt.style.display = 'none';\n      var body = document.querySelector('#card-nxt .pcard-body');\n      if (body && !body.querySelector('.preview-end')) {\n        var end = document.createElement('div');\n        end.className = 'preview-end';\n        end.textContent = '— END OF DECK —';\n        body.appendChild(end);\n      }\n      nxtMeta.textContent = 'END';\n    }\n\n    /* Notes */\n    var note = slideMeta[n].notes;\n    notesBody.innerHTML = note || '<span class=\"empty\">（这一页还没有逐字稿）</span>';\n\n    /* Timer count */\n    timerCount.textContent = (n + 1) + ' / ' + total;\n  }\n\n  /* ===== Timer ===== */\n  var tStart = Date.now();\n  setInterval(function(){\n    var s = Math.floor((Date.now() - tStart) / 1000);\n    var mm = String(Math.floor(s/60)).padStart(2,'0');\n    var ss = String(s%60).padStart(2,'0');\n    timerDisplay.textContent = mm + ':' + ss;\n  }, 1000);\n  function resetTimer(){ tStart = Date.now(); timerDisplay.textContent = '00:00'; }\n\n  /* ===== BroadcastChannel sync ===== */\n  if (bc) {\n    bc.onmessage = function(e){\n      if (!e.data) return;\n      if (e.data.type === 'go') update(e.data.idx);\n      else if (e.data.type === 'theme' && e.data.name) {\n        currentTheme = e.data.name;\n        /* Forward theme change to preview iframes */\n        [iframeCur, iframeNxt].forEach(function(iframe){\n          try {\n            iframe.contentWindow.postMessage({ type: 'preview-theme', name: e.data.name }, '*');\n          } catch(err) {}\n        });\n      }\n    };\n  }\n  function go(n) {\n    update(n);\n    if (bc) bc.postMessage({ type: 'go', idx: idx });\n  }\n\n  /* ===== Buttons ===== */\n  document.getElementById('btn-prev').addEventListener('click', function(){ go(idx - 1); });\n  document.getElementById('btn-next').addEventListener('click', function(){ go(idx + 1); });\n  document.getElementById('btn-reset').addEventListener('click', resetTimer);\n  document.getElementById('reset-layout').addEventListener('click', function(){\n    if (confirm('恢复默认卡片布局？')) {\n      try { localStorage.removeItem(STORAGE_KEY); } catch(e){}\n      applyLayout(defaultLayout());\n    }\n  });\n\n  /* ===== Keyboard ===== */\n  document.addEventListener('keydown', function(e){\n    if (e.metaKey || e.ctrlKey || e.altKey) return;\n    switch(e.key) {\n      case 'ArrowRight': case ' ': case 'PageDown': go(idx + 1); e.preventDefault(); break;\n      case 'ArrowLeft':  case 'PageUp':   go(idx - 1); e.preventDefault(); break;\n      case 'Home': go(0); break;\n      case 'End':  go(total - 1); break;\n      case 'r': case 'R': resetTimer(); break;\n      case 'Escape': window.close(); break;\n    }\n  });\n\n  /* ===== Iframe load → rescale (catches initial size) ===== */\n  iframeCur.addEventListener('load', function(){ rescaleIframe(iframeCur); });\n  iframeNxt.addEventListener('load', function(){ rescaleIframe(iframeNxt); });\n\n  /* ===== Init =====\n   * Load each iframe ONCE with the deck file. After they post\n   * 'preview-ready', all subsequent navigation is via postMessage\n   * (smooth, no reload, no flicker).\n   */\n  applyLayout(readLayout());\n  iframeCur.src = deckUrl + '?preview=' + (idx + 1);\n  if (idx + 1 < total) iframeNxt.src = deckUrl + '?preview=' + (idx + 2);\n  /* Initialize notes/timer/count without touching iframes */\n  notesBody.innerHTML = slideMeta[idx].notes || '<span class=\"empty\">（这一页还没有逐字稿）</span>';\n  curMeta.textContent = (idx + 1) + '/' + total;\n  nxtMeta.textContent = (idx + 2) + '/' + total;\n  timerCount.textContent = (idx + 1) + ' / ' + total;\n})();\n</",
+          "english": ";\n  window.addEventListener('message', function(e) {\n    if (!e.data || e.data.type !== 'preview-ready') return;\n    var iframe = null;\n    if (e.source === iframeCur.contentWindow) {\n      iframeReady.cur = true;\n      iframe = iframeCur;\n      postPreviewGoto(iframeCur, idx);\n    } else if (e.source === iframeNxt.contentWindow) {\n      iframeReady.nxt = true;\n      iframe = iframeNxt;\n      postPreviewGoto(iframeNxt, idx + 1 < total ? idx + 1 : idx);\n    }\n    /* Sync current theme to the iframe */\n    if (iframe && currentTheme) {\n      try { iframe.contentWindow.postMessage({ type: 'preview-theme', name: currentTheme }, '*'); } catch(err) {}\n    }\n    if (iframe) rescaleIframe(iframe);\n  });\n\n  function postPreviewGoto(iframe, n) {\n    try {\n      iframe.contentWindow.postMessage({ type: 'preview-goto', idx: n }, '*');\n    } catch(e) {}\n  }\n\n  /* ===== Update content =====\n   * Smooth (no-reload) navigation: send postMessage to iframes instead of\n   * resetting src. Iframes stay loaded, just switch visible .slide.\n   */\n  function update(n) {\n    n = Math.max(0, Math.min(total - 1, n));\n    idx = n;\n\n    /* Current preview — postMessage (smooth) */\n    if (iframeReady.cur) postPreviewGoto(iframeCur, n);\n    curMeta.textContent = (n + 1) + '/' + total;\n\n    /* Next preview */\n    if (n + 1 < total) {\n      iframeNxt.style.display = '';\n      var endEl = document.querySelector('#card-nxt .preview-end');\n      if (endEl) endEl.remove();\n      if (iframeReady.nxt) postPreviewGoto(iframeNxt, n + 1);\n      nxtMeta.textContent = (n + 2) + '/' + total;\n    } else {\n      iframeNxt.style.display = 'none';\n      var body = document.querySelector('#card-nxt .pcard-body');\n      if (body && !body.querySelector('.preview-end')) {\n        var end = document.createElement('div');\n        end.className = 'preview-end';\n        end.textContent = '— END OF DECK —';\n        body.appendChild(end);\n      }\n      nxtMeta.textContent = 'END';\n    }\n\n    /* Notes */\n    var note = slideMeta[n].notes;\n    notesBody.innerHTML = note || '<span class=\"empty\">（This slide does not yet have a verbatim script)<\\/span>';\n\n    /* Timer count */\n    timerCount.textContent = (n + 1) + ' / ' + total;\n  }\n\n  /* ===== Timer ===== */\n  var tStart = Date.now();\n  setInterval(function(){\n    var s = Math.floor((Date.now() - tStart) / 1000);\n    var mm = String(Math.floor(s/60)).padStart(2,'0');\n    var ss = String(s%60).padStart(2,'0');\n    timerDisplay.textContent = mm + ':' + ss;\n  }, 1000);\n  function resetTimer(){ tStart = Date.now(); timerDisplay.textContent = '00:00'; }\n\n  /* ===== BroadcastChannel sync ===== */\n  if (bc) {\n    bc.onmessage = function(e){\n      if (!e.data) return;\n      if (e.data.type === 'go') update(e.data.idx);\n      else if (e.data.type === 'theme' && e.data.name) {\n        currentTheme = e.data.name;\n        /* Forward theme change to preview iframes */\n        [iframeCur, iframeNxt].forEach(function(iframe){\n          try {\n            iframe.contentWindow.postMessage({ type: 'preview-theme', name: e.data.name }, '*');\n          } catch(err) {}\n        });\n      }\n    };\n  }\n  function go(n) {\n    update(n);\n    if (bc) bc.postMessage({ type: 'go', idx: idx });\n  }\n\n  /* ===== Buttons ===== */\n  document.getElementById('btn-prev').addEventListener('click', function(){ go(idx - 1); });\n  document.getElementById('btn-next').addEventListener('click', function(){ go(idx + 1); });\n  document.getElementById('btn-reset').addEventListener('click', resetTimer);\n  document.getElementById('reset-layout').addEventListener('click', function(){\n    if (confirm('Restore the default card layout?')) {\n      try { localStorage.removeItem(STORAGE_KEY); } catch(e){}\n      applyLayout(defaultLayout());\n    }\n  });\n\n  /* ===== Keyboard ===== */\n  document.addEventListener('keydown', function(e){\n    if (e.metaKey || e.ctrlKey || e.altKey) return;\n    switch(e.key) {\n      case 'ArrowRight': case ' ': case 'PageDown': go(idx + 1); e.preventDefault(); break;\n      case 'ArrowLeft':  case 'PageUp':   go(idx - 1); e.preventDefault(); break;\n      case 'Home': go(0); break;\n      case 'End':  go(total - 1); break;\n      case 'r': case 'R': resetTimer(); break;\n      case 'Escape': window.close(); break;\n    }\n  });\n\n  /* ===== Iframe load → rescale (catches initial size) ===== */\n  iframeCur.addEventListener('load', function(){ rescaleIframe(iframeCur); });\n  iframeNxt.addEventListener('load', function(){ rescaleIframe(iframeNxt); });\n\n  /* ===== Init =====\n   * Load each iframe ONCE with the deck file. After they post\n   * 'preview-ready', all subsequent navigation is via postMessage\n   * (smooth, no reload, no flicker).\n   */\n  applyLayout(readLayout());\n  iframeCur.src = deckUrl + '?preview=' + (idx + 1);\n  if (idx + 1 < total) iframeNxt.src = deckUrl + '?preview=' + (idx + 2);\n  /* Initialize notes/timer/count without touching iframes */\n  notesBody.innerHTML = slideMeta[idx].notes || '<span class=\"empty\">（This slide does not yet have a verbatim script)<\\/span>';\n  curMeta.textContent = (idx + 1) + '/' + total;\n  nxtMeta.textContent = (idx + 2) + '/' + total;\n  timerCount.textContent = (idx + 1) + ' / ' + total;\n})();\n<\\/"
+        }
+      ]
+    }
+  ],
+  "runtime_labels": {}
+}

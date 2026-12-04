@@ -1,0 +1,3818 @@
+{
+  "version": 1,
+  "translation_method": "English localization of the original slide HTML and UI strings; original layout, assets, and interaction code retained.",
+  "sources": [
+    {
+      "source": "presentation.html",
+      "output": "presentation-en.html",
+      "sha256": "0ceb6a228f355e318674043729a0e7baf9b31150dab8817fadaf2be22f9ca57b",
+      "patches": [
+        {
+          "start": 28,
+          "end": 33,
+          "source": "zh-CN",
+          "english": "en"
+        },
+        {
+          "start": 179,
+          "end": 221,
+          "source": "Forcing 系列 AR 视频蒸馏演示材料",
+          "english": "Presentation on the evolution of autoregressive video distillation in the Forcing family"
+        },
+        {
+          "start": 235,
+          "end": 279,
+          "source": "Forcing 系列｜AR 视频蒸馏技术演进",
+          "english": "Forcing series: autoregressive video distillation · English presentation"
+        },
+        {
+          "start": 43109,
+          "end": 43115,
+          "source": "封面",
+          "english": "Forcing series: autoregressive video distillation"
+        },
+        {
+          "start": 43519,
+          "end": 43533,
+          "source": "Forcing 系列",
+          "english": "Forcing series: autoregressive "
+        },
+        {
+          "start": 43539,
+          "end": 43554,
+          "source": "AR 视频蒸馏",
+          "english": "video distillation"
+        },
+        {
+          "start": 43601,
+          "end": 43709,
+          "source": "从双向视频扩散到少步、因果、可流式生成器：核心问题、关键修正与技术分叉。",
+          "english": "From bidirectional video diffusion to few-step, causal, streaming generators: core challenges, key corrections, and divergent technical paths."
+        },
+        {
+          "start": 43769,
+          "end": 43775,
+          "source": "28 页",
+          "english": "28 slides"
+        },
+        {
+          "start": 43801,
+          "end": 43816,
+          "source": "问题链叙事",
+          "english": "Problem-chain narrative"
+        },
+        {
+          "start": 43842,
+          "end": 43859,
+          "source": "更新至 2026-07",
+          "english": "Updated July 2026"
+        },
+        {
+          "start": 44580,
+          "end": 44598,
+          "source": "两个耦合误差",
+          "english": "Two coupled errors"
+        },
+        {
+          "start": 44718,
+          "end": 44757,
+          "source": "整个系列在解决两个耦合误差",
+          "english": "Two coupled errors"
+        },
+        {
+          "start": 44797,
+          "end": 44902,
+          "source": "少步扩散误差会进入自回归历史；被污染的历史又会放大下一轮少步生成误差。",
+          "english": "Few-step diffusion errors enter the autoregressive history; that corrupted history then amplifies errors in the next round of few-step generation."
+        },
+        {
+          "start": 45057,
+          "end": 45072,
+          "source": "扩散轴误差",
+          "english": "Diffusion-axis error"
+        },
+        {
+          "start": 45098,
+          "end": 45123,
+          "source": "50 步压缩到 1–4 步",
+          "english": "Compressing 50 steps into 1–4"
+        },
+        {
+          "start": 45132,
+          "end": 45156,
+          "source": "画质与动态性下降",
+          "english": "Degraded visual quality and motion"
+        },
+        {
+          "start": 45165,
+          "end": 45193,
+          "source": "DMD 模糊 / CM 运动不足",
+          "english": "DMD blur / insufficient motion with CM"
+        },
+        {
+          "start": 45381,
+          "end": 45399,
+          "source": "自回归轴误差",
+          "english": "Autoregressive-axis error"
+        },
+        {
+          "start": 45425,
+          "end": 45458,
+          "source": "生成结果重新进入 KV cache",
+          "english": "Generated outputs re-enter the KV cache"
+        },
+        {
+          "start": 45467,
+          "end": 45491,
+          "source": "局部误差持续累积",
+          "english": "Local errors accumulate continuously"
+        },
+        {
+          "start": 45500,
+          "end": 45539,
+          "source": "漂移、遗忘、重复、运动停滞",
+          "english": "Drift, forgetting, repetition, and motion collapse"
+        },
+        {
+          "start": 45620,
+          "end": 45629,
+          "source": "目标：",
+          "english": "Goal: achieve"
+        },
+        {
+          "start": 45635,
+          "end": 45683,
+          "source": "高质量 + 低延迟 + 长时稳定 + 可交互",
+          "english": "high quality + low latency + long-horizon stability + interactivity"
+        },
+        {
+          "start": 45690,
+          "end": 45711,
+          "source": "，四者同时成立",
+          "english": "simultaneously"
+        },
+        {
+          "start": 45816,
+          "end": 45825,
+          "source": "问题链",
+          "english": "A chain of progressively exposed problems"
+        },
+        {
+          "start": 45952,
+          "end": 45997,
+          "source": "问题不是一次解决，而是逐层暴露",
+          "english": "A chain of progressively exposed problems"
+        },
+        {
+          "start": 46037,
+          "end": 46097,
+          "source": "每一代工作都在修正前一代配方中的新瓶颈。",
+          "english": "Each generation of work corrects a new bottleneck exposed by the previous recipe."
+        },
+        {
+          "start": 46216,
+          "end": 46228,
+          "source": "不能流式",
+          "english": "No streaming"
+        },
+        {
+          "start": 46236,
+          "end": 46275,
+          "source": "双向注意力需要看完整未来。",
+          "english": "Bidirectional attention requires the entire future."
+        },
+        {
+          "start": 46402,
+          "end": 46423,
+          "source": "历史分布不一致",
+          "english": "History distribution mismatch"
+        },
+        {
+          "start": 46431,
+          "end": 46479,
+          "source": "训练看干净历史，推理看自身误差。",
+          "english": "Training sees clean history; inference sees the model's own errors."
+        },
+        {
+          "start": 46611,
+          "end": 46632,
+          "source": "初始化架构错配",
+          "english": "Initialization architecture mismatch"
+        },
+        {
+          "start": 46640,
+          "end": 46688,
+          "source": "双向教师不能直接定义因果 flow map。",
+          "english": "A bidirectional teacher cannot directly define a causal flow map."
+        },
+        {
+          "start": 46822,
+          "end": 46840,
+          "source": "长程误差累积",
+          "english": "Long-horizon error accumulation"
+        },
+        {
+          "start": 46848,
+          "end": 46896,
+          "source": "超过训练时域后漂移、过曝、重复。",
+          "english": "Drift, overexposure, and repetition beyond the training horizon."
+        },
+        {
+          "start": 47040,
+          "end": 47061,
+          "source": "长学生、短教师",
+          "english": "Long student, short teacher"
+        },
+        {
+          "start": 47069,
+          "end": 47110,
+          "source": "5 秒教师无法教授几十秒依赖。",
+          "english": "A 5-second teacher cannot teach dependencies spanning tens of seconds."
+        },
+        {
+          "start": 47245,
+          "end": 47266,
+          "source": "固定 Sink 副作用",
+          "english": "Fixed-sink side effects"
+        },
+        {
+          "start": 47274,
+          "end": 47313,
+          "source": "复制首帧，动态性逐渐衰减。",
+          "english": "First-frame copying and gradually decaying motion."
+        },
+        {
+          "start": 47447,
+          "end": 47465,
+          "source": "一步生成崩溃",
+          "english": "One-step collapse"
+        },
+        {
+          "start": 47473,
+          "end": 47519,
+          "source": "1-step 下质量、动态和稳定性冲突。",
+          "english": "Quality, motion, and stability conflict at one step."
+        },
+        {
+          "start": 47659,
+          "end": 47677,
+          "source": "历史越来越贵",
+          "english": "Ever-costlier history"
+        },
+        {
+          "start": 47685,
+          "end": 47733,
+          "source": "KV cache 增长，无效历史污染注意力。",
+          "english": "The KV cache grows while irrelevant history pollutes attention."
+        },
+        {
+          "start": 47915,
+          "end": 47922,
+          "source": "CausVid",
+          "english": "CausVid: the basic recipe"
+        },
+        {
+          "start": 48042,
+          "end": 48079,
+          "source": "CausVid：先把双向扩散变成 AR",
+          "english": "CausVid: the basic recipe"
+        },
+        {
+          "start": 48174,
+          "end": 48216,
+          "source": "它建立了后续工作的共同底座：",
+          "english": "It established the shared foundation for subsequent work:"
+        },
+        {
+          "start": 48224,
+          "end": 48268,
+          "source": "因果架构、ODE 初始化、非对称 DMD",
+          "english": "causal architecture, ODE initialization, and asymmetric DMD"
+        },
+        {
+          "start": 48324,
+          "end": 48402,
+          "source": "后续 forcing 工作，基本都在修改右侧配方中的某一个环节。",
+          "english": "Later Forcing methods largely modify one component of the recipe shown on the right."
+        },
+        {
+          "start": 48557,
+          "end": 48599,
+          "source": "高质量、多步、整段视频注意力",
+          "english": "High quality, many steps, full-video attention"
+        },
+        {
+          "start": 48801,
+          "end": 48845,
+          "source": "用教师 PF-ODE 轨迹初始化少步学生",
+          "english": "Initialize the few-step student with the teacher's PF-ODE trajectory"
+        },
+        {
+          "start": 49052,
+          "end": 49111,
+          "source": "学生使用 block-causal attention，教师仍保持双向",
+          "english": "The student uses block-causal attention while the teacher remains bidirectional"
+        },
+        {
+          "start": 49229,
+          "end": 49238,
+          "source": "来源：",
+          "english": "Source:"
+        },
+        {
+          "start": 49604,
+          "end": 49627,
+          "source": "CausVid · 因果架构",
+          "english": "CausVid: block-causal video DiT"
+        },
+        {
+          "start": 49764,
+          "end": 49797,
+          "source": "把视频 DiT 改成 block-causal",
+          "english": "CausVid: block-causal video DiT"
+        },
+        {
+          "start": 49837,
+          "end": 49858,
+          "source": "不是逐帧单向：",
+          "english": "This is not frame-wise unidirectional modeling:"
+        },
+        {
+          "start": 49866,
+          "end": 49917,
+          "source": "chunk 内保留双向建模，chunk 间只看过去",
+          "english": "bidirectional modeling is retained within each chunk, while each chunk attends only to preceding chunks"
+        },
+        {
+          "start": 49926,
+          "end": 49977,
+          "source": "，因此可以最大程度继承预训练权重。",
+          "english": ", preserving as much of the pretrained weights as possible."
+        },
+        {
+          "start": 50096,
+          "end": 50147,
+          "source": "CausVid 配置：每个 chunk = 5 个 latent frames",
+          "english": "CausVid configuration: each chunk = 5 latent frames"
+        },
+        {
+          "start": 50231,
+          "end": 50251,
+          "source": "切成 latent chunks",
+          "english": "Split into latent chunks"
+        },
+        {
+          "start": 50259,
+          "end": 50327,
+          "source": "3D VAE 编码视频；各 chunk 独立编码，形成 C₁…C₄。",
+          "english": "A 3D VAE encodes the video; each chunk is encoded independently to form C₁…C₄."
+        },
+        {
+          "start": 50421,
+          "end": 50442,
+          "source": "替换 attention mask",
+          "english": "Replace the attention mask"
+        },
+        {
+          "start": 50450,
+          "end": 50521,
+          "source": "同一 chunk 内双向注意；跨 chunk 只能访问当前与历史。",
+          "english": "Attention is bidirectional within a chunk; across chunks, only the current and past chunks are visible."
+        },
+        {
+          "start": 50615,
+          "end": 50638,
+          "source": "顺序生成 + KV cache",
+          "english": "Sequential generation + KV cache"
+        },
+        {
+          "start": 50646,
+          "end": 50708,
+          "source": "完成一个 chunk 后缓存 K/V，再生成下一个 chunk。",
+          "english": "After completing one chunk, cache its K/V states before generating the next."
+        },
+        {
+          "start": 52622,
+          "end": 52634,
+          "source": "块内双向",
+          "english": "Bidirectional within chunk"
+        },
+        {
+          "start": 52647,
+          "end": 52680,
+          "source": "同时还原一小段局部运动",
+          "english": "Reconstruct a short local motion segment jointly"
+        },
+        {
+          "start": 52780,
+          "end": 52792,
+          "source": "历史可见",
+          "english": "History visible"
+        },
+        {
+          "start": 52805,
+          "end": 52830,
+          "source": "维持跨 chunk 连贯性",
+          "english": "Maintain coherence across chunks"
+        },
+        {
+          "start": 52930,
+          "end": 52942,
+          "source": "未来屏蔽",
+          "english": "Future masked"
+        },
+        {
+          "start": 52955,
+          "end": 52977,
+          "source": "获得流式 AR 能力",
+          "english": "Enable streaming AR generation"
+        },
+        {
+          "start": 53095,
+          "end": 53121,
+          "source": "来源：CausVid §4.1 · ",
+          "english": "Source: CausVid Section 4.1 · "
+        },
+        {
+          "start": 53319,
+          "end": 53343,
+          "source": "CausVid · ODE 初始化",
+          "english": "CausVid: four-step ODE initialization"
+        },
+        {
+          "start": 53489,
+          "end": 53534,
+          "source": "把 Teacher 的长轨迹压成学生的 4 步",
+          "english": "CausVid: four-step ODE initialization"
+        },
+        {
+          "start": 53574,
+          "end": 53719,
+          "source": "先用双向 Teacher 的 PF-ODE 解出高质量轨迹，再抽取与学生时间步对应的解做回归；这是进入 DMD 前的稳定起点。",
+          "english": "First compute a high-quality trajectory by solving the bidirectional teacher's PF-ODE, then regress the student to the solutions at the corresponding student timesteps; this provides a stable starting point before DMD."
+        },
+        {
+          "start": 53878,
+          "end": 53896,
+          "source": "采样视频噪声",
+          "english": "Sample video noise"
+        },
+        {
+          "start": 53904,
+          "end": 53966,
+          "source": "从 z ∼ N(0, I) 出发，作为整段视频的 ODE 初态。",
+          "english": "Start from z ∼ N(0, I) as the ODE initial state for the entire video."
+        },
+        {
+          "start": 54060,
+          "end": 54083,
+          "source": "Teacher 求密集轨迹",
+          "english": "Compute a dense teacher trajectory"
+        },
+        {
+          "start": 54091,
+          "end": 54178,
+          "source": "用多步 ODE solver 从纯噪声积分到干净视频，离线保存 solution pairs。",
+          "english": "Use a multi-step ODE solver to integrate from pure noise to a clean video, saving solution pairs offline."
+        },
+        {
+          "start": 54272,
+          "end": 54290,
+          "source": "抽点回归学生",
+          "english": "Regress the student on selected points"
+        },
+        {
+          "start": 54298,
+          "end": 54389,
+          "source": "选出学生 4 个推理时间步对应的解，让 causal student 拟合这些轨迹点。",
+          "english": "Select the solutions corresponding to the student's four inference timesteps and fit the causal student to those trajectory points."
+        },
+        {
+          "start": 54443,
+          "end": 54498,
+          "source": "论文实现：约 1,000 条 Teacher ODE solution pairs",
+          "english": "Paper implementation: approximately 1,000 teacher ODE solution pairs"
+        },
+        {
+          "start": 56178,
+          "end": 56190,
+          "source": "监督信号",
+          "english": "Supervision"
+        },
+        {
+          "start": 56199,
+          "end": 56245,
+          "source": "：Teacher 轨迹中选定时间点的 ODE 解",
+          "english": ": ODE solutions at selected points on the teacher trajectory"
+        },
+        {
+          "start": 56266,
+          "end": 56272,
+          "source": "更新",
+          "english": "Updated model"
+        },
+        {
+          "start": 56376,
+          "end": 56402,
+          "source": "来源：CausVid §4.3 · ",
+          "english": "Source: CausVid Section 4.3 · "
+        },
+        {
+          "start": 56595,
+          "end": 56620,
+          "source": "CausVid · Asymmetric DMD",
+          "english": "CausVid: asymmetric DMD"
+        },
+        {
+          "start": 56763,
+          "end": 56812,
+          "source": "Asymmetric DMD：双向 Teacher 教因果 Student",
+          "english": "CausVid: asymmetric DMD"
+        },
+        {
+          "start": 56852,
+          "end": 56959,
+          "source": "Teacher 保留完整未来视野，Student 只看过去；两种 score 的差值提供分布匹配方向。",
+          "english": "The teacher retains full access to the future while the student sees only the past; the difference between their two scores provides the distribution-matching direction."
+        },
+        {
+          "start": 57115,
+          "end": 57132,
+          "source": "学生先 rollout",
+          "english": "Student rolls out first"
+        },
+        {
+          "start": 57140,
+          "end": 57221,
+          "source": "4-step causal student 生成整段视频，再随机采样一个噪声时间 t。",
+          "english": "The four-step causal student generates an entire video, after which a noise time t is sampled at random."
+        },
+        {
+          "start": 57315,
+          "end": 57341,
+          "source": "两个 score 看同一 x̂",
+          "english": "Two scores inspect the same x̂"
+        },
+        {
+          "start": 57361,
+          "end": 57444,
+          "source": "冻结的双向 Teacher 估计 data score；在线 critic 估计 generator score。",
+          "english": "The frozen bidirectional teacher estimates the data score; an online critic estimates the generator score."
+        },
+        {
+          "start": 57538,
+          "end": 57558,
+          "source": "差值更新 Student",
+          "english": "The score difference updates the student"
+        },
+        {
+          "start": 57602,
+          "end": 57678,
+          "source": " 构成 DMD 梯度；critic 则用生成样本的去噪损失单独训练。",
+          "english": " forms the DMD gradient; the critic is trained separately with a denoising loss on generated samples."
+        },
+        {
+          "start": 57732,
+          "end": 57782,
+          "source": "“Asymmetric” = Teacher 双向 / Student 因果",
+          "english": "\"Asymmetric\" = bidirectional teacher / causal student"
+        },
+        {
+          "start": 58645,
+          "end": 58692,
+          "source": "generated samples + denoising loss → 更新 s",
+          "english": "generated samples + denoising loss → update s"
+        },
+        {
+          "start": 59122,
+          "end": 59155,
+          "source": "让生成分布靠近数据分布",
+          "english": "Move the generated distribution toward the data distribution"
+        },
+        {
+          "start": 59241,
+          "end": 59258,
+          "source": "Teacher 不更新",
+          "english": "Teacher remains frozen"
+        },
+        {
+          "start": 59271,
+          "end": 59304,
+          "source": "继续提供高质量全局监督",
+          "english": "Continues to provide high-quality global supervision"
+        },
+        {
+          "start": 59323,
+          "end": 59340,
+          "source": "Student 可流式",
+          "english": "Student can stream"
+        },
+        {
+          "start": 59353,
+          "end": 59384,
+          "source": "训练后按 chunk 顺序生成",
+          "english": "Generates chunks sequentially after training"
+        },
+        {
+          "start": 59461,
+          "end": 59487,
+          "source": "来源：CausVid §4.2 · ",
+          "english": "Source: CausVid Section 4.2 · "
+        },
+        {
+          "start": 59678,
+          "end": 59690,
+          "source": "Self Forcing",
+          "english": "Self Forcing: use the student&#x27;s own history"
+        },
+        {
+          "start": 59814,
+          "end": 59859,
+          "source": "Self Forcing：学生必须看自己的历史",
+          "english": "Self Forcing: use the student&#x27;s own history"
+        },
+        {
+          "start": 60163,
+          "end": 60169,
+          "source": "预测",
+          "english": "Prediction"
+        },
+        {
+          "start": 60198,
+          "end": 60297,
+          "source": "训练条件来自真实或干净历史；推理时却只能使用学生自身的有误差输出。",
+          "english": "Training conditions come from ground-truth or clean history, whereas inference can only use the student's own error-bearing outputs."
+        },
+        {
+          "start": 60745,
+          "end": 60863,
+          "source": "训练时真正执行 AR rollout；当前 chunk 条件于学生此前生成的 chunk，并在整段视频上做 DMD。",
+          "english": "Training performs an actual AR rollout: the current chunk is conditioned on chunks previously generated by the student, and DMD is applied over the full video."
+        },
+        {
+          "start": 61006,
+          "end": 61015,
+          "source": "来源：",
+          "english": "Source:"
+        },
+        {
+          "start": 61296,
+          "end": 61310,
+          "source": "Causal Forcing",
+          "english": "Causal Forcing: initialization must also be causal"
+        },
+        {
+          "start": 61435,
+          "end": 61482,
+          "source": "Causal Forcing：初始化教师也必须因果",
+          "english": "Causal Forcing: initialization must also be causal"
+        },
+        {
+          "start": 61522,
+          "end": 61638,
+          "source": "Self Forcing 修正了 rollout 分布，但仍继承了“双向教师 → 因果学生”的 ODE 初始化错配。",
+          "english": "Self Forcing corrects the rollout distribution, but still inherits the ODE initialization mismatch between a bidirectional teacher and a causal student."
+        },
+        {
+          "start": 61776,
+          "end": 61790,
+          "source": "双向 Teacher",
+          "english": "Bidirectional Teacher"
+        },
+        {
+          "start": 61801,
+          "end": 61819,
+          "source": "可看完整视频",
+          "english": "Sees the full video"
+        },
+        {
+          "start": 61896,
+          "end": 61911,
+          "source": "条件期望解",
+          "english": "Conditional-expectation solution"
+        },
+        {
+          "start": 61915,
+          "end": 61934,
+          "source": "≠ 因果 flow map",
+          "english": "≠ causal flow map"
+        },
+        {
+          "start": 62029,
+          "end": 62041,
+          "source": "只看历史",
+          "english": "Sees only history"
+        },
+        {
+          "start": 62119,
+          "end": 62134,
+          "source": "正确的因果",
+          "english": "Correct causal"
+        },
+        {
+          "start": 62289,
+          "end": 62322,
+          "source": "训练多步 AR Diffusion Teacher",
+          "english": "Train a Multi-step AR Diffusion Teacher"
+        },
+        {
+          "start": 62330,
+          "end": 62392,
+          "source": "先用 teacher forcing 得到与学生同构的因果教师。",
+          "english": "First use teacher forcing to obtain a causal teacher architecturally aligned with the student."
+        },
+        {
+          "start": 62516,
+          "end": 62575,
+          "source": "使用 AR teacher 的 PF-ODE 轨迹初始化少步学生。",
+          "english": "Initialize the few-step student with the AR teacher's PF-ODE trajectory."
+        },
+        {
+          "start": 62701,
+          "end": 62757,
+          "source": "最后沿用 Self Forcing 的 on-policy 非对称 DMD。",
+          "english": "Finally, retain Self Forcing's on-policy asymmetric DMD."
+        },
+        {
+          "start": 62838,
+          "end": 62847,
+          "source": "来源：",
+          "english": "Source:"
+        },
+        {
+          "start": 63032,
+          "end": 63044,
+          "source": "技术分叉",
+          "english": "Main lineage and four branches"
+        },
+        {
+          "start": 63170,
+          "end": 63212,
+          "source": "主干逐步修正，再分成四类任务",
+          "english": "Main lineage and four branches"
+        },
+        {
+          "start": 63370,
+          "end": 63406,
+          "source": "高质量，但慢、不可流式。",
+          "english": "High quality, but slow and non-streaming."
+        },
+        {
+          "start": 63515,
+          "end": 63557,
+          "source": "建立 ODE init + asymmetric DMD 配方。",
+          "english": "Establishes the ODE initialization + asymmetric DMD recipe."
+        },
+        {
+          "start": 63676,
+          "end": 63718,
+          "source": "在学生自身 rollout 分布上训练。",
+          "english": "Trains on the student's own rollout distribution."
+        },
+        {
+          "start": 63839,
+          "end": 63887,
+          "source": "使用 AR teacher 恢复正确因果 flow map。",
+          "english": "Uses an AR teacher to recover the correct causal flow map."
+        },
+        {
+          "start": 64546,
+          "end": 64582,
+          "source": "Causal Forcing 之后的四类任务",
+          "english": "Four task families after Causal Forcing"
+        },
+        {
+          "start": 64665,
+          "end": 64680,
+          "source": "少步与延迟",
+          "english": "Few steps and latency"
+        },
+        {
+          "start": 64782,
+          "end": 64797,
+          "source": "长视频稳定",
+          "english": "Long-video stability"
+        },
+        {
+          "start": 64926,
+          "end": 64941,
+          "source": "系统与记忆",
+          "english": "Systems and memory"
+        },
+        {
+          "start": 65048,
+          "end": 65060,
+          "source": "交互应用",
+          "english": "Interactive applications"
+        },
+        {
+          "start": 65281,
+          "end": 65306,
+          "source": "长视频 · 方法概览",
+          "english": "Four long-horizon intervention points"
+        },
+        {
+          "start": 65448,
+          "end": 65499,
+          "source": "长视频：四篇工作修改了四个不同位置",
+          "english": "Four long-horizon intervention points"
+        },
+        {
+          "start": 65539,
+          "end": 65674,
+          "source": "共同目标是阻止误差在超出训练时域后持续累积，但切入点分别位于生成、监督、记忆和教师上下文。",
+          "english": "Their shared goal is to stop errors from accumulating beyond the training horizon, but they intervene respectively in generation, supervision, memory, and teacher context."
+        },
+        {
+          "start": 65790,
+          "end": 65805,
+          "source": "改生成过程",
+          "english": "Modify generation"
+        },
+        {
+          "start": 65857,
+          "end": 65893,
+          "source": "严格逐块因果传播误差太快",
+          "english": "Strict chunk-wise causality propagates errors too quickly"
+        },
+        {
+          "start": 65902,
+          "end": 65969,
+          "source": "多个不同噪声级别的 chunk 在滚动窗口中联合去噪。",
+          "english": "Jointly denoise chunks at different noise levels within a rolling window."
+        },
+        {
+          "start": 65993,
+          "end": 66021,
+          "source": "联合去噪 · 渐进噪声",
+          "english": "Joint denoising · Progressive noise"
+        },
+        {
+          "start": 66115,
+          "end": 66130,
+          "source": "改监督样本",
+          "english": "Modify supervision samples"
+        },
+        {
+          "start": 66181,
+          "end": 66217,
+          "source": "短教师无法直接生成长视频",
+          "english": "A short teacher cannot directly generate long videos"
+        },
+        {
+          "start": 66226,
+          "end": 66295,
+          "source": "从学生长 rollout 中抽短片段，让短教师做局部纠偏。",
+          "english": "Extract short clips from a long student rollout so the short teacher can correct them locally."
+        },
+        {
+          "start": 66445,
+          "end": 66463,
+          "source": "改锚点与目标",
+          "english": "Modify anchor and objective"
+        },
+        {
+          "start": 66514,
+          "end": 66553,
+          "source": "固定首帧 sink 导致复制与静止",
+          "english": "A fixed first-frame sink causes copying and stasis"
+        },
+        {
+          "start": 66562,
+          "end": 66621,
+          "source": "动态更新 EMA-Sink，并让 DMD 偏向高动态样本。",
+          "english": "Dynamically update the EMA-Sink and bias DMD toward high-motion samples."
+        },
+        {
+          "start": 66766,
+          "end": 66781,
+          "source": "改教师信息",
+          "english": "Modify teacher information"
+        },
+        {
+          "start": 66833,
+          "end": 66866,
+          "source": "短教师教不会几十秒依赖",
+          "english": "A short teacher cannot teach dependencies spanning tens of seconds"
+        },
+        {
+          "start": 66875,
+          "end": 66943,
+          "source": "让教师也访问完整长历史，并压缩为 Slow-Fast Memory。",
+          "english": "Give the teacher access to the full long history and compress it into Slow-Fast Memory."
+        },
+        {
+          "start": 67463,
+          "end": 67491,
+          "source": "长视频 · 生成与记忆",
+          "english": "Long horizons: generation and dynamic anchors"
+        },
+        {
+          "start": 67640,
+          "end": 67694,
+          "source": "先控制误差怎么传播，再让历史保持动态",
+          "english": "Long horizons: generation and dynamic anchors"
+        },
+        {
+          "start": 67734,
+          "end": 67779,
+          "source": "这组方法不换教师，而是直接修改",
+          "english": "These methods retain the teacher and directly modify the"
+        },
+        {
+          "start": 67787,
+          "end": 67814,
+          "source": "生成过程与长期锚点",
+          "english": "generation process and long-term anchor"
+        },
+        {
+          "start": 68044,
+          "end": 68129,
+          "source": "问题：严格逐帧/逐块因果会把上一时刻误差立刻传给下一时刻。",
+          "english": "Problem: strict frame-wise or chunk-wise causality immediately propagates each error to the next timestep."
+        },
+        {
+          "start": 68186,
+          "end": 68216,
+          "source": "不要一次只完成一帧：",
+          "english": "Do not complete only one frame at a time:"
+        },
+        {
+          "start": 68225,
+          "end": 68294,
+          "source": "让滚动窗口中的多帧一起去噪，局部放松严格因果。",
+          "english": "denoise multiple frames jointly in a rolling window, locally relaxing strict causality."
+        },
+        {
+          "start": 68344,
+          "end": 68371,
+          "source": "窗口内多帧联合去噪",
+          "english": "Joint multi-frame denoising within the window"
+        },
+        {
+          "start": 68380,
+          "end": 68419,
+          "source": "未来方向使用渐进升高的噪声",
+          "english": "Progressively increasing noise toward the future"
+        },
+        {
+          "start": 68428,
+          "end": 68468,
+          "source": "首帧 attention sink 保留全局锚点",
+          "english": "A first-frame attention sink preserves the global anchor"
+        },
+        {
+          "start": 68477,
+          "end": 68510,
+          "source": "在扩展窗口上做少步蒸馏",
+          "english": "Few-step distillation over an expanded window"
+        },
+        {
+          "start": 68560,
+          "end": 68617,
+          "source": "结果：抑制误差增长，支持实时分钟级生成",
+          "english": "Result: suppresses error growth and supports real-time, minute-scale generation"
+        },
+        {
+          "start": 68828,
+          "end": 68921,
+          "source": "问题：固定首帧 sink 虽然稳定，却让后续帧复制开头、运动逐渐消失。",
+          "english": "Problem: although a fixed first-frame sink is stable, it makes later frames copy the beginning and gradually lose motion."
+        },
+        {
+          "start": 68978,
+          "end": 69008,
+          "source": "锚点也要随视频更新：",
+          "english": "The anchor must evolve with the video:"
+        },
+        {
+          "start": 69017,
+          "end": 69059,
+          "source": "长期记忆不能永远停在第一帧。",
+          "english": "long-term memory cannot remain fixed at the first frame forever."
+        },
+        {
+          "start": 69109,
+          "end": 69157,
+          "source": "EMA-Sink 融合滑窗中被移出的历史 token",
+          "english": "EMA-Sink incorporates historical tokens evicted from the sliding window"
+        },
+        {
+          "start": 69166,
+          "end": 69211,
+          "source": "固定缓存规模，同时吸收近期动态",
+          "english": "Maintains fixed cache size while absorbing recent dynamics"
+        },
+        {
+          "start": 69220,
+          "end": 69278,
+          "source": "Re-DMD 用视觉语言模型的动态奖励重加权样本",
+          "english": "Re-DMD reweights samples using motion rewards from a vision-language model"
+        },
+        {
+          "start": 69328,
+          "end": 69394,
+          "source": "结果：稳定性不丢，同时减少首帧复制与运动衰减",
+          "english": "Result: preserves stability while reducing first-frame copying and motion decay"
+        },
+        {
+          "start": 69746,
+          "end": 69771,
+          "source": "长视频 · 教师监督",
+          "english": "Long horizons: teacher supervision"
+        },
+        {
+          "start": 69924,
+          "end": 69981,
+          "source": "短教师如何教一个比自己长几十倍的学生？",
+          "english": "Long horizons: teacher supervision"
+        },
+        {
+          "start": 70021,
+          "end": 70084,
+          "source": "两篇工作都修正 teacher–student horizon gap，但一个",
+          "english": "Both works correct the teacher-student horizon gap, but one"
+        },
+        {
+          "start": 70092,
+          "end": 70107,
+          "source": "切窗口纠错",
+          "english": "extracts windows for correction"
+        },
+        {
+          "start": 70116,
+          "end": 70125,
+          "source": "，一个",
+          "english": "while the other"
+        },
+        {
+          "start": 70133,
+          "end": 70154,
+          "source": "扩展教师上下文",
+          "english": "extends the teacher context"
+        },
+        {
+          "start": 70405,
+          "end": 70486,
+          "source": "问题：短视频 Teacher 无法直接生成或监督几分钟的完整轨迹。",
+          "english": "Problem: a short-video teacher cannot directly generate or supervise a complete multi-minute trajectory."
+        },
+        {
+          "start": 70543,
+          "end": 70594,
+          "source": "学生负责走远，教师只负责局部纠偏：",
+          "english": "The student travels far; the teacher only makes local corrections:"
+        },
+        {
+          "start": 70603,
+          "end": 70645,
+          "source": "从学生的长 rollout 中抽短窗口。",
+          "english": "extract short windows from the student's long rollout."
+        },
+        {
+          "start": 70695,
+          "end": 70740,
+          "source": "学生先生成超出训练长度的长视频",
+          "english": "The student first generates a video beyond the training length"
+        },
+        {
+          "start": 70749,
+          "end": 70796,
+          "source": "随机抽取短片段送入短时双向 Teacher",
+          "english": "Randomly extract short clips for a short-horizon bidirectional teacher"
+        },
+        {
+          "start": 70805,
+          "end": 70852,
+          "source": "Teacher 修正局部窗口，再蒸馏回学生",
+          "english": "The teacher corrects each local window, which is distilled back into the student"
+        },
+        {
+          "start": 70861,
+          "end": 70967,
+          "source": "Backward-noise initialization：对抽取的学生 latent 重新加噪，保留它与前文的内容关联",
+          "english": "Backward-noise initialization: re-noise the extracted student latent while preserving its content relationship to the preceding context"
+        },
+        {
+          "start": 71017,
+          "end": 71067,
+          "source": "不需要真实长视频数据或长视频 Teacher",
+          "english": "Requires neither real long-video data nor a long-video teacher"
+        },
+        {
+          "start": 71280,
+          "end": 71381,
+          "source": "问题：Teacher 只看短片段，而 Student 根据长历史预测，二者条件信息不一致。",
+          "english": "Problem: the teacher sees only a short clip, while the student predicts from long history, so their conditioning information differs."
+        },
+        {
+          "start": 71438,
+          "end": 71474,
+          "source": "监督者也要知道完整历史：",
+          "english": "The supervisor must also know the full history:"
+        },
+        {
+          "start": 71483,
+          "end": 71537,
+          "source": "让 Teacher 与 Student 使用匹配的长上下文。",
+          "english": "give the teacher and student matching long contexts."
+        },
+        {
+          "start": 71587,
+          "end": 71636,
+          "source": "Teacher 访问长历史，消除 context mismatch",
+          "english": "The teacher accesses long history, eliminating context mismatch"
+        },
+        {
+          "start": 71645,
+          "end": 71681,
+          "source": "Slow Memory 保存稀疏长期语义",
+          "english": "Slow Memory preserves sparse long-term semantics"
+        },
+        {
+          "start": 71690,
+          "end": 71729,
+          "source": "Fast Memory 保留近期细节与运动",
+          "english": "Fast Memory retains recent details and motion"
+        },
+        {
+          "start": 71738,
+          "end": 71780,
+          "source": "在计算预算内扩大有效监督时域",
+          "english": "Extends the effective supervision horizon within the compute budget"
+        },
+        {
+          "start": 71830,
+          "end": 71881,
+          "source": "解决“短教师监督长学生”的信息缺口",
+          "english": "Closes the information gap in short-teacher, long-student supervision"
+        },
+        {
+          "start": 72218,
+          "end": 72246,
+          "source": "长视频 · LongLive 系列",
+          "english": "LongLive: train long and test long"
+        },
+        {
+          "start": 72401,
+          "end": 72457,
+          "source": "另一条长视频主线：直接 train-long–test-long",
+          "english": "LongLive: train long and test long"
+        },
+        {
+          "start": 72497,
+          "end": 72590,
+          "source": "它与 forcing 蒸馏主线相邻，但不依赖“ODE 初始化 → DMD”；演进顺序是",
+          "english": "It runs alongside the Forcing-distillation lineage but does not rely on ODE initialization followed by DMD; its progression is"
+        },
+        {
+          "start": 72598,
+          "end": 72647,
+          "source": "训练时域 → 系统效率 → 可召回历史",
+          "english": "training horizon, system efficiency, then retrievable history"
+        },
+        {
+          "start": 72883,
+          "end": 72969,
+          "source": "问题：短片模型直接外推会退化；流式 Prompt 切换还会污染旧 KV。",
+          "english": "Problem: a short-clip model degrades when directly extrapolated; streaming prompt changes also contaminate stale KV states."
+        },
+        {
+          "start": 73026,
+          "end": 73077,
+          "source": "测试要生成多长，训练就真实走多长：",
+          "english": "Train for the full duration required at test time:"
+        },
+        {
+          "start": 73086,
+          "end": 73128,
+          "source": "直接缩小 train-long–test-long gap。",
+          "english": "directly narrow the train-long-test-long gap."
+        },
+        {
+          "start": 73238,
+          "end": 73267,
+          "source": "短窗 attention + Frame Sink",
+          "english": "Short-window attention + Frame Sink"
+        },
+        {
+          "start": 73276,
+          "end": 73307,
+          "source": "KV-Recache 刷新 Prompt 条件",
+          "english": "KV-Recache refreshes prompt conditioning"
+        },
+        {
+          "start": 73357,
+          "end": 73408,
+          "source": "模型层：分钟级、实时、可交互长视频",
+          "english": "Model level: minute-scale, real-time, interactive long-video generation"
+        },
+        {
+          "start": 73627,
+          "end": 73729,
+          "source": "问题：长序列 AR 训练显存高、并行负载不均；部署吞吐仍受精度与 VAE 限制。",
+          "english": "Problem: long-sequence AR training consumes substantial memory and has imbalanced parallel workloads; deployment throughput remains limited by precision and the VAE."
+        },
+        {
+          "start": 73786,
+          "end": 73856,
+          "source": "不再堆蒸馏阶段，而是协同设计 AR 训练与硬件执行。",
+          "english": "Instead of stacking more distillation stages, co-design AR training and hardware execution."
+        },
+        {
+          "start": 74006,
+          "end": 74039,
+          "source": "NVFP4 KV cache + 异步流式 VAE",
+          "english": "NVFP4 KV cache + asynchronous streaming VAE"
+        },
+        {
+          "start": 74048,
+          "end": 74084,
+          "source": "可选 LoRA 将 4-step 转为 2-step",
+          "english": "Optional LoRA converts four-step generation to two-step"
+        },
+        {
+          "start": 74134,
+          "end": 74181,
+          "source": "系统层：直接 AR tuning 的全流程加速",
+          "english": "System level: end-to-end acceleration for direct AR tuning"
+        },
+        {
+          "start": 74391,
+          "end": 74496,
+          "source": "问题：滑窗一旦累积错误，模型只能沿退化轨迹继续生成，旧身份也无法找回。",
+          "english": "Problem: once errors accumulate in the sliding window, the model can only continue along a degraded trajectory and cannot recover earlier identities."
+        },
+        {
+          "start": 74545,
+          "end": 74577,
+          "source": "把自生成 latent 历史变成",
+          "english": "Turn self-generated latent history into"
+        },
+        {
+          "start": 74585,
+          "end": 74615,
+          "source": "按内容检索的外部记忆",
+          "english": "content-addressable external memory"
+        },
+        {
+          "start": 74624,
+          "end": 74654,
+          "source": "，而非只看最近窗口。",
+          "english": "rather than consulting only the most recent window."
+        },
+        {
+          "start": 74704,
+          "end": 74745,
+          "source": "每个新 block 查询相关历史 latent",
+          "english": "Each new block queries relevant historical latents"
+        },
+        {
+          "start": 74754,
+          "end": 74790,
+          "source": "非局部检索结果回注生成器",
+          "english": "Nonlocal retrieval results are fed back into the generator"
+        },
+        {
+          "start": 74799,
+          "end": 74844,
+          "source": "Window Temporal Delta Loss 抑制局部冗余",
+          "english": "Window Temporal Delta Loss suppresses local redundancy"
+        },
+        {
+          "start": 74894,
+          "end": 74945,
+          "source": "记忆层：从不可逆滑窗变为可召回历史",
+          "english": "Memory level: replaces an irreversible sliding window with retrievable history"
+        },
+        {
+          "start": 75350,
+          "end": 75375,
+          "source": "极少步 · 方法概览",
+          "english": "From 50 steps to one or two"
+        },
+        {
+          "start": 75512,
+          "end": 75564,
+          "source": "少步竞争：从 50 步走向 frame-wise 1–2 步",
+          "english": "From 50 steps to one or two"
+        },
+        {
+          "start": 75694,
+          "end": 75706,
+          "source": "双向教师",
+          "english": "Bidirectional teacher"
+        },
+        {
+          "start": 75736,
+          "end": 75778,
+          "source": "高质量，但不具备实时交互能力",
+          "english": "High quality, but incapable of real-time interaction"
+        },
+        {
+          "start": 75930,
+          "end": 75953,
+          "source": "Chunk-wise 主流配置",
+          "english": "Mainstream chunk-wise configuration"
+        },
+        {
+          "start": 76104,
+          "end": 76133,
+          "source": "Causal CD 或 TF-CM 初始化",
+          "english": "Causal CD or TF-CM initialization"
+        },
+        {
+          "start": 76273,
+          "end": 76301,
+          "source": "DMD + GAN 稳定一步生成",
+          "english": "DMD + GAN stabilize one-step generation"
+        },
+        {
+          "start": 76363,
+          "end": 76378,
+          "source": "核心矛盾：",
+          "english": "Core tension:"
+        },
+        {
+          "start": 76386,
+          "end": 76462,
+          "source": "Consistency 路线容易动态不足，DMD 路线在一步下容易模糊。",
+          "english": "consistency-based methods tend to lack motion, while DMD-based methods tend to blur at one step."
+        },
+        {
+          "start": 76844,
+          "end": 76859,
+          "source": "极少步生成",
+          "english": "Redesigning initialization for one or two steps"
+        },
+        {
+          "start": 76996,
+          "end": 77068,
+          "source": "1–2 步的关键不是“少算几次”，而是重新设计初始化",
+          "english": "Redesigning initialization for one or two steps"
+        },
+        {
+          "start": 77298,
+          "end": 77370,
+          "source": "完整 causal PF-ODE 轨迹昂贵，难扩展到 frame-wise 1–2 步。",
+          "english": "Complete causal PF-ODE trajectories are expensive and difficult to scale to 1-2 frame-wise steps."
+        },
+        {
+          "start": 77419,
+          "end": 77425,
+          "source": "只学",
+          "english": "Learn only"
+        },
+        {
+          "start": 77433,
+          "end": 77469,
+          "source": "相邻时间步的一小段 flow map",
+          "english": "a short flow-map segment between adjacent timesteps"
+        },
+        {
+          "start": 77478,
+          "end": 77513,
+          "source": "，不再预存整条 ODE 轨迹。",
+          "english": ", eliminating the need to store an entire ODE trajectory."
+        },
+        {
+          "start": 77603,
+          "end": 77634,
+          "source": "在线 Teacher ODE 单步监督",
+          "english": "Online single-step teacher ODE supervision"
+        },
+        {
+          "start": 77643,
+          "end": 77664,
+          "source": "再接 asymmetric DMD",
+          "english": "Followed by asymmetric DMD"
+        },
+        {
+          "start": 77714,
+          "end": 77757,
+          "source": "2-step · 更低首帧延迟与训练成本",
+          "english": "Two steps · Lower first-frame latency and training cost"
+        },
+        {
+          "start": 77958,
+          "end": 78022,
+          "source": "Consistency 一步容易缺运动；DMD 一步又容易模糊。",
+          "english": "One-step consistency tends to lack motion, while one-step DMD tends to blur."
+        },
+        {
+          "start": 78071,
+          "end": 78078,
+          "source": "DMD 管",
+          "english": "DMD governs"
+        },
+        {
+          "start": 78086,
+          "end": 78101,
+          "source": "分布与动态",
+          "english": "distribution and motion"
+        },
+        {
+          "start": 78110,
+          "end": 78127,
+          "source": "，辅助 GAN 管",
+          "english": "; an auxiliary GAN governs"
+        },
+        {
+          "start": 78135,
+          "end": 78147,
+          "source": "单步锐度",
+          "english": "one-step sharpness"
+        },
+        {
+          "start": 78209,
+          "end": 78242,
+          "source": "保留 self-forcing DMD 主目标",
+          "english": "Retain the self-forcing DMD primary objective"
+        },
+        {
+          "start": 78251,
+          "end": 78288,
+          "source": "加入 adversarial image/video signal",
+          "english": "Add adversarial image and video signals"
+        },
+        {
+          "start": 78297,
+          "end": 78326,
+          "source": "专门稳定一步 AR rollout",
+          "english": "Specifically stabilize one-step AR rollout"
+        },
+        {
+          "start": 78376,
+          "end": 78413,
+          "source": "1-step · 兼顾清晰度与动态性",
+          "english": "One step · Balances sharpness and motion"
+        },
+        {
+          "start": 78623,
+          "end": 78686,
+          "source": "只用 CM 容易平均化，只用 DMD 又缺稳定初始化。",
+          "english": "CM alone tends to average modes, while DMD alone lacks stable initialization."
+        },
+        {
+          "start": 78735,
+          "end": 78762,
+          "source": "把两者变成两阶段：",
+          "english": "Turn them into two stages:"
+        },
+        {
+          "start": 78770,
+          "end": 78804,
+          "source": "TF-CM 找覆盖，SF-DMD 做锐化",
+          "english": "TF-CM establishes coverage; SF-DMD sharpens the distribution"
+        },
+        {
+          "start": 78944,
+          "end": 78980,
+          "source": "统一 frame/chunk-wise 开放配方",
+          "english": "A unified open recipe for frame-wise and chunk-wise models"
+        },
+        {
+          "start": 79030,
+          "end": 79074,
+          "source": "1–2 step · 初始化与分布细化互补",
+          "english": "1-2 steps · Complementary initialization and distribution refinement"
+        },
+        {
+          "start": 79487,
+          "end": 79515,
+          "source": "替代训练 · 方法概览",
+          "english": "Alternatives to the full distillation chain"
+        },
+        {
+          "start": 79655,
+          "end": 79706,
+          "source": "另一条问题：能否摆脱复杂蒸馏链路？",
+          "english": "Alternatives to the full distillation chain"
+        },
+        {
+          "start": 79746,
+          "end": 79838,
+          "source": "从左到右，对外部双向 Teacher、ODE 数据和在线 critic 的依赖逐渐降低。",
+          "english": "From left to right, reliance on an external bidirectional teacher, ODE data, and an online critic progressively decreases."
+        },
+        {
+          "start": 80052,
+          "end": 80093,
+          "source": "双向教师 + ODE 初始化 + DMD critic",
+          "english": "Bidirectional teacher + ODE initialization + DMD critic"
+        },
+        {
+          "start": 80193,
+          "end": 80222,
+          "source": "额外加入多步 AR teacher",
+          "english": "Adds a multi-step AR teacher"
+        },
+        {
+          "start": 80459,
+          "end": 80508,
+          "source": "Self-resampling 模拟推理误差，从头训练",
+          "english": "Self-resampling simulates inference errors; training starts from scratch"
+        },
+        {
+          "start": 80608,
+          "end": 80657,
+          "source": "少步/多步模式共享参数并互相自蒸馏",
+          "english": "Few-step and multi-step modes share parameters and distill each other"
+        },
+        {
+          "start": 81052,
+          "end": 81070,
+          "source": "替代训练路线",
+          "english": "Three alternative training routes"
+        },
+        {
+          "start": 81210,
+          "end": 81257,
+          "source": "不沿用完整 DMD 蒸馏链路的三种选择",
+          "english": "Three alternative training routes"
+        },
+        {
+          "start": 81297,
+          "end": 81382,
+          "source": "共同目标是降低对“双向 Teacher + ODE 数据 + 在线 critic”的依赖。",
+          "english": "Their shared goal is to reduce reliance on a bidirectional teacher, ODE data, and an online critic."
+        },
+        {
+          "start": 81577,
+          "end": 81643,
+          "source": "少步扩散蒸馏链路复杂，推理仍有多次网络调用。",
+          "english": "The few-step diffusion-distillation pipeline is complex, and inference still requires multiple network evaluations."
+        },
+        {
+          "start": 81679,
+          "end": 81709,
+          "source": "把因果生成器直接做成",
+          "english": "Turn the causal generator directly into a"
+        },
+        {
+          "start": 81735,
+          "end": 81768,
+          "source": "，并在自身历史上训练。",
+          "english": "and train it on its own history."
+        },
+        {
+          "start": 81878,
+          "end": 81902,
+          "source": "避免 DMD critic 配方",
+          "english": "Avoids the DMD critic recipe"
+        },
+        {
+          "start": 81939,
+          "end": 81972,
+          "source": "用对抗训练换取一步速度",
+          "english": "Trades adversarial training for one-step speed"
+        },
+        {
+          "start": 82143,
+          "end": 82214,
+          "source": "蒸馏依赖昂贵 Teacher，且训练条件仍难复现推理误差。",
+          "english": "Distillation relies on an expensive teacher, and training conditions still struggle to reproduce inference-time errors."
+        },
+        {
+          "start": 82250,
+          "end": 82262,
+          "source": "在训练时",
+          "english": "During training"
+        },
+        {
+          "start": 82270,
+          "end": 82300,
+          "source": "反复重采样自己的输出",
+          "english": "Repeatedly resample the model's own outputs"
+        },
+        {
+          "start": 82309,
+          "end": 82357,
+          "source": "，主动制造未来会遇到的历史分布。",
+          "english": ", explicitly creating the distribution of histories the model will encounter later."
+        },
+        {
+          "start": 82394,
+          "end": 82428,
+          "source": "Self-resampling 模拟累积误差",
+          "english": "Self-resampling simulates accumulated errors"
+        },
+        {
+          "start": 82437,
+          "end": 82471,
+          "source": "History routing 控制条件来源",
+          "english": "History routing controls the source of conditioning"
+        },
+        {
+          "start": 82480,
+          "end": 82501,
+          "source": "从头端到端训练",
+          "english": "End-to-end training from scratch"
+        },
+        {
+          "start": 82538,
+          "end": 82571,
+          "source": "绕开 Teacher 与在线判别器",
+          "english": "Bypasses both the teacher and online discriminator"
+        },
+        {
+          "start": 82750,
+          "end": 82801,
+          "source": "额外双向 Teacher 带来架构与能力错配。",
+          "english": "An additional bidirectional teacher introduces architecture and capability mismatches."
+        },
+        {
+          "start": 82837,
+          "end": 82870,
+          "source": "让同一个原生因果模型的",
+          "english": "Let the"
+        },
+        {
+          "start": 82878,
+          "end": 82917,
+          "source": "多步模式与少步模式互相教学",
+          "english": "multi-step and few-step modes of one natively causal model teach each other"
+        },
+        {
+          "start": 82966,
+          "end": 83004,
+          "source": "共享参数的 slow / fast generation",
+          "english": "Shared-parameter slow / fast generation"
+        },
+        {
+          "start": 83013,
+          "end": 83043,
+          "source": "少步与多步双向自蒸馏",
+          "english": "Mutual self-distillation between the few-step and multi-step modes"
+        },
+        {
+          "start": 83052,
+          "end": 83079,
+          "source": "面向同步音视频生成",
+          "english": "Designed for synchronized audio-video generation"
+        },
+        {
+          "start": 83116,
+          "end": 83161,
+          "source": "把 Teacher 内化为模型自身的慢模式",
+          "english": "Internalizes the teacher as the model's own slow mode"
+        },
+        {
+          "start": 83563,
+          "end": 83593,
+          "source": "Mutual Forcing · 快慢模式",
+          "english": "Mutual Forcing: one model, two step sizes"
+        },
+        {
+          "start": 83745,
+          "end": 83802,
+          "source": "快、慢不是两个模型：同一参数，两种步长",
+          "english": "Mutual Forcing: one model, two step sizes"
+        },
+        {
+          "start": 83842,
+          "end": 83976,
+          "source": "Few mode 负责复现真实推理历史；Multi mode 负责提供高质量学习目标。两条训练信号共同更新一套参数。",
+          "english": "The few-step mode reproduces the true inference history; the multi-step mode provides high-quality learning targets. Both training signals update the same parameters."
+        },
+        {
+          "start": 84130,
+          "end": 84142,
+          "source": "少数大跳",
+          "english": "A few large jumps"
+        },
+        {
+          "start": 84171,
+          "end": 84192,
+          "source": "4–8 次网络调用",
+          "english": "4–8 network evaluations"
+        },
+        {
+          "start": 84214,
+          "end": 84304,
+          "source": "一次预测一大段噪声区间的平均变化，快速从噪声跳到干净音视频。",
+          "english": "Predicts the average change across a large noise interval in one pass, rapidly jumping from noise to clean audio-video."
+        },
+        {
+          "start": 84360,
+          "end": 84369,
+          "source": "输入：",
+          "english": "Input:"
+        },
+        {
+          "start": 84378,
+          "end": 84395,
+          "source": "带噪当前块 x",
+          "english": "noisy current block x"
+        },
+        {
+          "start": 84407,
+          "end": 84474,
+          "source": "、已生成历史 ĉ、区间终点 s、文本/首帧/语音控制",
+          "english": ", generated history ĉ, interval endpoint s, and text / first-frame / speech control"
+        },
+        {
+          "start": 84491,
+          "end": 84500,
+          "source": "输出：",
+          "english": "Output:"
+        },
+        {
+          "start": 84509,
+          "end": 84575,
+          "source": "从 t 到 s 的区间平均速度，即一次大跳应移动多少",
+          "english": "average velocity over the interval from t to s, i.e., how far one large jump should move"
+        },
+        {
+          "start": 84592,
+          "end": 84601,
+          "source": "用途：",
+          "english": "Use:"
+        },
+        {
+          "start": 84610,
+          "end": 84664,
+          "source": "训练时生成历史；部署时直接生成音视频",
+          "english": "generate history during training; directly generate audio-video at deployment"
+        },
+        {
+          "start": 84719,
+          "end": 84734,
+          "source": "监督信号：",
+          "english": "Supervision:"
+        },
+        {
+          "start": 84747,
+          "end": 84847,
+          "source": "停止梯度的慢模式多步结果；ShortCut 保证大跳一致，DMD 改善少步分布质量。",
+          "english": "The slow mode's multi-step output, treated as a stop-gradient target; ShortCut enforces large-jump consistency, while DMD improves few-step distribution quality."
+        },
+        {
+          "start": 84924,
+          "end": 84954,
+          "source": "Mutual Forcing 双向训练环",
+          "english": "Mutual Forcing mutual-training loop"
+        },
+        {
+          "start": 85000,
+          "end": 85018,
+          "source": "给慢模式提供",
+          "english": "Provides the slow mode with"
+        },
+        {
+          "start": 85022,
+          "end": 85040,
+          "source": "真实推理历史",
+          "english": "true inference history"
+        },
+        {
+          "start": 85104,
+          "end": 85116,
+          "source": "共享参数",
+          "english": "Shared parameters"
+        },
+        {
+          "start": 85190,
+          "end": 85205,
+          "source": "慢模式提供",
+          "english": "The slow mode provides"
+        },
+        {
+          "start": 85209,
+          "end": 85230,
+          "source": "高质量蒸馏目标",
+          "english": "high-quality distillation targets"
+        },
+        {
+          "start": 85373,
+          "end": 85385,
+          "source": "许多小步",
+          "english": "Many small steps"
+        },
+        {
+          "start": 85414,
+          "end": 85443,
+          "source": "沿 ODE 路径逐小步去噪",
+          "english": "Denoise in small increments along the ODE path"
+        },
+        {
+          "start": 85465,
+          "end": 85558,
+          "source": "每次只预测当前噪声位置下一小段的去噪方向，因此更精细、更稳定。",
+          "english": "Each prediction covers only the next short denoising segment from the current noise position, making it more precise and stable."
+        },
+        {
+          "start": 85614,
+          "end": 85623,
+          "source": "输入：",
+          "english": "Input:"
+        },
+        {
+          "start": 85632,
+          "end": 85673,
+          "source": "由真实当前块 x₀ 加噪得到的 x",
+          "english": "x"
+        },
+        {
+          "start": 85685,
+          "end": 85733,
+          "source": "、快模式历史 ĉ、时间 t 与控制信号",
+          "english": ", obtained by adding noise to the real current block x₀; fast-mode history ĉ; time t; and control signals"
+        },
+        {
+          "start": 85750,
+          "end": 85759,
+          "source": "输出：",
+          "english": "Output:"
+        },
+        {
+          "start": 85768,
+          "end": 85803,
+          "source": "当前时刻的瞬时去噪速度 v",
+          "english": "instantaneous denoising velocity v"
+        },
+        {
+          "start": 85853,
+          "end": 85862,
+          "source": "用途：",
+          "english": "Use:"
+        },
+        {
+          "start": 85871,
+          "end": 85907,
+          "source": "沿许多小步得到高质量轨迹",
+          "english": "obtain a high-quality trajectory through many small steps"
+        },
+        {
+          "start": 85962,
+          "end": 85977,
+          "source": "监督信号：",
+          "english": "Supervision:"
+        },
+        {
+          "start": 85990,
+          "end": 86074,
+          "source": "由真实配对音视频 x₀ 与采样噪声构造的 Flow Matching 目标速度。",
+          "english": "A Flow Matching target velocity constructed from real paired audio-video x₀ and sampled noise."
+        },
+        {
+          "start": 86154,
+          "end": 86160,
+          "source": "闭环",
+          "english": "Closed loop"
+        },
+        {
+          "start": 86204,
+          "end": 86315,
+          "source": "快模式让慢模式适应推理分布；慢模式持续变强后，又把更好的能力蒸馏回快模式。",
+          "english": "The fast mode adapts the slow mode to the inference distribution; as the slow mode improves, it distills better capabilities back into the fast mode."
+        },
+        {
+          "start": 86361,
+          "end": 86394,
+          "source": "来源：Mutual Forcing §3.3 · ",
+          "english": "Source: Mutual Forcing Section 3.3 · "
+        },
+        {
+          "start": 86589,
+          "end": 86620,
+          "source": "系统与记忆 · 方法概览",
+          "english": "History becomes the systems bottleneck"
+        },
+        {
+          "start": 86753,
+          "end": 86798,
+          "source": "蒸馏完成后，历史本身成为新瓶颈",
+          "english": "History becomes the systems bottleneck"
+        },
+        {
+          "start": 86838,
+          "end": 86953,
+          "source": "问题从“如何训练 AR 模型”转向“如何管理越来越长、越来越脏、越来越贵的历史”。",
+          "english": "The question shifts from how to train an AR model to how to manage history that is ever longer, noisier, and more expensive."
+        },
+        {
+          "start": 87109,
+          "end": 87121,
+          "source": "压缩计算",
+          "english": "Compress computation"
+        },
+        {
+          "start": 87125,
+          "end": 87155,
+          "source": "哪些注意力可以不算？",
+          "english": "Which attention computations can be skipped?"
+        },
+        {
+          "start": 87250,
+          "end": 87262,
+          "source": "选择历史",
+          "english": "Select history"
+        },
+        {
+          "start": 87266,
+          "end": 87290,
+          "source": "哪些帧真正有用？",
+          "english": "Which frames are genuinely useful?"
+        },
+        {
+          "start": 87385,
+          "end": 87397,
+          "source": "构建记忆",
+          "english": "Build memory"
+        },
+        {
+          "start": 87401,
+          "end": 87431,
+          "source": "如何保留并召回场景？",
+          "english": "How can scenes be preserved and recalled?"
+        },
+        {
+          "start": 87622,
+          "end": 87649,
+          "source": "Chunk-aware 稀疏注意力",
+          "english": "Chunk-aware sparse attention"
+        },
+        {
+          "start": 87701,
+          "end": 87725,
+          "source": "无历史作用的 heads",
+          "english": "Heads that do not use history"
+        },
+        {
+          "start": 87782,
+          "end": 87805,
+          "source": "Static / Dynamic 分治",
+          "english": "Static / dynamic partitioning"
+        },
+        {
+          "start": 88057,
+          "end": 88084,
+          "source": "Deep Sink + 参与式压缩",
+          "english": "Deep Sink + participative compression"
+        },
+        {
+          "start": 88257,
+          "end": 88285,
+          "source": "Scene Recall 与主动遗忘",
+          "english": "Scene Recall and active forgetting"
+        },
+        {
+          "start": 88394,
+          "end": 88406,
+          "source": "共同目标",
+          "english": "Shared goal"
+        },
+        {
+          "start": 88414,
+          "end": 88448,
+          "source": "有界 cache 下保持长期一致",
+          "english": "Long-term consistency under a bounded cache"
+        },
+        {
+          "start": 88529,
+          "end": 88593,
+          "source": "下一页：稀疏计算 · 再下一页：历史与场景记忆",
+          "english": "Next: sparse computation · Then: history and scene memory"
+        },
+        {
+          "start": 88700,
+          "end": 88722,
+          "source": "系统 · 稀疏计算",
+          "english": "Sparse computation and heterogeneous caches"
+        },
+        {
+          "start": 88864,
+          "end": 88918,
+          "source": "不是所有历史、所有 head 都值得同样计算",
+          "english": "Sparse computation and heterogeneous caches"
+        },
+        {
+          "start": 88958,
+          "end": 89049,
+          "source": "相近直觉：先识别注意力模式，再给不同 chunk 或 head 分配不同预算。",
+          "english": "Shared intuition: first identify attention patterns, then allocate different budgets to different chunks or heads."
+        },
+        {
+          "start": 89242,
+          "end": 89297,
+          "source": "通用稀疏注意力忽略 AR chunk 的历史依赖。",
+          "english": "Generic sparse attention ignores the historical dependencies of AR chunks."
+        },
+        {
+          "start": 89333,
+          "end": 89367,
+          "source": "越往后生成，按 chunk 贡献",
+          "english": "As generation proceeds,"
+        },
+        {
+          "start": 89375,
+          "end": 89396,
+          "source": "渐进增加稀疏度",
+          "english": "progressively increase sparsity"
+        },
+        {
+          "start": 89510,
+          "end": 89536,
+          "source": "frame/block 两级选 mask",
+          "english": "Select masks at both frame and block levels"
+        },
+        {
+          "start": 89573,
+          "end": 89615,
+          "source": "保留关键历史，减少二次复杂度",
+          "english": "Preserves critical history while reducing quadratic complexity"
+        },
+        {
+          "start": 89777,
+          "end": 89850,
+          "source": "约四分之一 heads 几乎只看当前帧，缓存历史纯属浪费。",
+          "english": "Roughly one quarter of heads attend almost exclusively to the current frame, making historical caching wasteful."
+        },
+        {
+          "start": 89886,
+          "end": 89912,
+          "source": "给这些“dummy heads”",
+          "english": "Give these \"dummy heads\""
+        },
+        {
+          "start": 89920,
+          "end": 89929,
+          "source": "短记忆",
+          "english": "short memory"
+        },
+        {
+          "start": 89938,
+          "end": 89972,
+          "source": "，其他 heads 保留长记忆。",
+          "english": ", while other heads retain long memory."
+        },
+        {
+          "start": 90009,
+          "end": 90027,
+          "source": "动态 head 分类",
+          "english": "Dynamic head classification"
+        },
+        {
+          "start": 90036,
+          "end": 90060,
+          "source": "异构 memory allocation",
+          "english": "Heterogeneous memory allocation"
+        },
+        {
+          "start": 90121,
+          "end": 90157,
+          "source": "无需训练即可压缓存与加速",
+          "english": "Compresses the cache and accelerates inference without training"
+        },
+        {
+          "start": 90315,
+          "end": 90371,
+          "source": "统一剪枝会同时伤害画质 head 与运动 head。",
+          "english": "Uniform pruning harms both image-quality heads and motion heads."
+        },
+        {
+          "start": 90407,
+          "end": 90422,
+          "source": "先分功能：",
+          "english": "First separate their functions:"
+        },
+        {
+          "start": 90430,
+          "end": 90476,
+          "source": "static head 看结构，dynamic head 看运动",
+          "english": "static heads model structure; dynamic heads model motion"
+        },
+        {
+          "start": 90525,
+          "end": 90549,
+          "source": "Static：结构化剪枝",
+          "english": "Static: structured pruning"
+        },
+        {
+          "start": 90558,
+          "end": 90592,
+          "source": "Dynamic：按片段相似度剪枝",
+          "english": "Dynamic: pruning by clip similarity"
+        },
+        {
+          "start": 90601,
+          "end": 90627,
+          "source": "head 类型跨样本稳定",
+          "english": "Head types remain stable across samples"
+        },
+        {
+          "start": 90664,
+          "end": 90701,
+          "source": "按功能选择不同 KV 压缩策略",
+          "english": "Selects different KV compression strategies by function"
+        },
+        {
+          "start": 90866,
+          "end": 90940,
+          "source": "不同 heads 的时间依赖形态不同，统一 cache 长度不合理。",
+          "english": "Different heads have different temporal dependency patterns, making a uniform cache length inappropriate."
+        },
+        {
+          "start": 90976,
+          "end": 90992,
+          "source": "把 heads 分成",
+          "english": "Divide heads into three classes:"
+        },
+        {
+          "start": 91029,
+          "end": 91039,
+          "source": " 三类。",
+          "english": " ."
+        },
+        {
+          "start": 91076,
+          "end": 91103,
+          "source": "Anchor：广域长期历史",
+          "english": "Anchor: broad long-term history"
+        },
+        {
+          "start": 91112,
+          "end": 91131,
+          "source": "Wave：周期依赖",
+          "english": "Wave: periodic dependencies"
+        },
+        {
+          "start": 91140,
+          "end": 91165,
+          "source": "Veil：首帧与邻近帧",
+          "english": "Veil: first frame and neighboring frames"
+        },
+        {
+          "start": 91202,
+          "end": 91239,
+          "source": "异构长度 + ragged-cache attention",
+          "english": "Heterogeneous lengths + ragged-cache attention"
+        },
+        {
+          "start": 91688,
+          "end": 91719,
+          "source": "系统 · 历史与场景记忆",
+          "english": "History roles, repair, and scene memory"
+        },
+        {
+          "start": 91860,
+          "end": 91920,
+          "source": "长历史不是越多越好：关键是角色分工与遗忘",
+          "english": "History roles, repair, and scene memory"
+        },
+        {
+          "start": 92121,
+          "end": 92202,
+          "source": "密集保留全部历史既昂贵，也会把错误和旧运动继续传下去。",
+          "english": "Densely retaining all history is expensive and continues propagating errors and stale motion patterns."
+        },
+        {
+          "start": 92238,
+          "end": 92253,
+          "source": "把历史拆成",
+          "english": "Decompose history into three roles:"
+        },
+        {
+          "start": 92261,
+          "end": 92285,
+          "source": "稳定、连续、运动",
+          "english": "stability, continuity, and motion"
+        },
+        {
+          "start": 92294,
+          "end": 92309,
+          "source": "三种角色。",
+          "english": "."
+        },
+        {
+          "start": 92346,
+          "end": 92365,
+          "source": "Sink：全局稳定",
+          "english": "Sink: global stability"
+        },
+        {
+          "start": 92374,
+          "end": 92393,
+          "source": "Tail：短期连续",
+          "english": "Tail: short-term continuity"
+        },
+        {
+          "start": 92402,
+          "end": 92438,
+          "source": "Dynamic History：结构运动指导",
+          "english": "Dynamic History: structural and motion guidance"
+        },
+        {
+          "start": 92475,
+          "end": 92521,
+          "source": "选择相关历史，而非扩大同质 buffer",
+          "english": "Selects relevant history instead of enlarging a homogeneous buffer"
+        },
+        {
+          "start": 92694,
+          "end": 92754,
+          "source": "普通 sink 会造成画质下降、重复与运动减速。",
+          "english": "A standard sink causes quality degradation, repetition, and motion slowdown."
+        },
+        {
+          "start": 92790,
+          "end": 92826,
+          "source": "锚点要更深，旧历史只保留",
+          "english": "The anchor should be deeper, and old history should retain only tokens that"
+        },
+        {
+          "start": 92834,
+          "end": 92858,
+          "source": "近期仍参与注意力",
+          "english": "still participate in recent attention"
+        },
+        {
+          "start": 92867,
+          "end": 92879,
+          "source": "的 token。",
+          "english": "."
+        },
+        {
+          "start": 92916,
+          "end": 92944,
+          "source": "Deep Sink 占据半个滑窗",
+          "english": "Deep Sink occupies half of the sliding window"
+        },
+        {
+          "start": 92953,
+          "end": 92988,
+          "source": "RoPE 相位重新对齐当前时间",
+          "english": "RoPE phases are realigned to the current time"
+        },
+        {
+          "start": 92997,
+          "end": 93041,
+          "source": "Participative Compression 剪掉退化历史",
+          "english": "Participative Compression prunes degraded history"
+        },
+        {
+          "start": 93078,
+          "end": 93113,
+          "source": "Training-free 地延长 12× 以上",
+          "english": "Extends generation by more than 12x without training"
+        },
+        {
+          "start": 93283,
+          "end": 93353,
+          "source": "Prompt 切换后旧背景污染新场景；切回时又无法召回。",
+          "english": "After a prompt switch, the old background contaminates the new scene; the model cannot recall it after switching back."
+        },
+        {
+          "start": 93389,
+          "end": 93410,
+          "source": "记忆需要同时会",
+          "english": "Memory must simultaneously"
+        },
+        {
+          "start": 93418,
+          "end": 93460,
+          "source": "保存场景、响应变化、主动遗忘",
+          "english": "preserve scenes, respond to changes, and actively forget"
+        },
+        {
+          "start": 93546,
+          "end": 93581,
+          "source": "Scene Recall Frames 压缩旧场景",
+          "english": "Scene Recall Frames compress old scenes"
+        },
+        {
+          "start": 93656,
+          "end": 93705,
+          "source": "固定 cache 下支持转场与远程场景召回",
+          "english": "Supports transitions and long-range scene recall with a fixed cache"
+        },
+        {
+          "start": 94084,
+          "end": 94112,
+          "source": "应用扩展 · 方法概览",
+          "english": "Applications beyond real-time generation"
+        },
+        {
+          "start": 94251,
+          "end": 94296,
+          "source": "从实时视频生成走向交互世界模型",
+          "english": "Applications beyond real-time generation"
+        },
+        {
+          "start": 94336,
+          "end": 94450,
+          "source": "底层 forcing 配方相似，但每个应用都需要重新定义控制接口、监督信号与一致性约束。",
+          "english": "The underlying Forcing recipes are similar, but each application must redefine its control interface, supervision signal, and consistency constraints."
+        },
+        {
+          "start": 94557,
+          "end": 94572,
+          "source": "运动与轨迹",
+          "english": "Motion and trajectory"
+        },
+        {
+          "start": 94580,
+          "end": 94643,
+          "source": "绘制轨迹、控制物体和镜头，并实时观察结果。",
+          "english": "Draw trajectories, control objects and cameras, and observe results in real time."
+        },
+        {
+          "start": 94763,
+          "end": 94781,
+          "source": "相机与新视角",
+          "english": "Camera and novel views"
+        },
+        {
+          "start": 94789,
+          "end": 94840,
+          "source": "从单目视频实时合成交互式相机轨迹。",
+          "english": "Synthesize novel views from monocular video in real time under interactive camera control."
+        },
+        {
+          "start": 94955,
+          "end": 94973,
+          "source": "口型与音视频",
+          "english": "Lip motion and audio-video"
+        },
+        {
+          "start": 94981,
+          "end": 95044,
+          "source": "在参考身份、画面质量和语音同步之间取平衡。",
+          "english": "Balance reference identity, visual quality, and speech synchronization."
+        },
+        {
+          "start": 95163,
+          "end": 95178,
+          "source": "多视角与 4D",
+          "english": "Multi-view and 4D"
+        },
+        {
+          "start": 95186,
+          "end": 95237,
+          "source": "同时解决时间延伸与跨视角几何一致。",
+          "english": "Jointly address temporal extension and cross-view geometric consistency."
+        },
+        {
+          "start": 95355,
+          "end": 95373,
+          "source": "交互世界模型",
+          "english": "Interactive world models"
+        },
+        {
+          "start": 95381,
+          "end": 95435,
+          "source": "整合数据、控制训练、蒸馏和流式部署。",
+          "english": "Integrate data, control-conditioned training, distillation, and streaming deployment."
+        },
+        {
+          "start": 95986,
+          "end": 96008,
+          "source": "应用 · 实时控制",
+          "english": "Real-time motion and camera control"
+        },
+        {
+          "start": 96159,
+          "end": 96210,
+          "source": "把控制信号变成可即时响应的流式视频",
+          "english": "Real-time motion and camera control"
+        },
+        {
+          "start": 96409,
+          "end": 96493,
+          "source": "运动控制模型需要看完整序列，几分钟生成延迟使交互不可能。",
+          "english": "Motion-control models require the full sequence, and minutes of generation latency make interaction impossible."
+        },
+        {
+          "start": 96529,
+          "end": 96576,
+          "source": "先训练高质量双向控制 Teacher，再用",
+          "english": "First train a high-quality bidirectional control teacher, then"
+        },
+        {
+          "start": 96584,
+          "end": 96620,
+          "source": "Self Forcing 蒸馏成流式 Student",
+          "english": "distill it into a streaming student with Self Forcing"
+        },
+        {
+          "start": 96669,
+          "end": 96705,
+          "source": "轨迹、相机、运动迁移控制",
+          "english": "Trajectory, camera, and motion-transfer control"
+        },
+        {
+          "start": 96781,
+          "end": 96820,
+          "source": "Sink + rolling KV 保持恒定上下文",
+          "english": "Sink + rolling KV maintain constant context"
+        },
+        {
+          "start": 96857,
+          "end": 96900,
+          "source": "最高约 29 FPS，支持无限长度交互",
+          "english": "Up to 29 FPS, supporting unbounded-length interaction"
+        },
+        {
+          "start": 97064,
+          "end": 97151,
+          "source": "单目视频的新视角合成依赖双向全序列处理，不能边控制边生成。",
+          "english": "Novel-view synthesis from monocular video relies on bidirectional full-sequence processing and cannot generate while the camera is controlled."
+        },
+        {
+          "start": 97187,
+          "end": 97208,
+          "source": "把源帧与目标帧",
+          "english": "Interleave source and target frames into"
+        },
+        {
+          "start": 97216,
+          "end": 97245,
+          "source": "交错成同步 context pairs",
+          "english": "synchronized context pairs"
+        },
+        {
+          "start": 97254,
+          "end": 97284,
+          "source": "，天然适配因果蒸馏。",
+          "english": ", naturally accommodating causal distillation."
+        },
+        {
+          "start": 97411,
+          "end": 97452,
+          "source": "LoopAug 修正闭环相机轨迹不一致",
+          "english": "LoopAug corrects inconsistencies in closed-loop camera trajectories"
+        },
+        {
+          "start": 97489,
+          "end": 97532,
+          "source": "实时、变长、交互式相机控制 V2V",
+          "english": "Real-time, variable-length, interactive camera-controlled V2V"
+        },
+        {
+          "start": 97865,
+          "end": 97893,
+          "source": "应用 · 专用世界模型",
+          "english": "Specialized world-model constraints"
+        },
+        {
+          "start": 98045,
+          "end": 98105,
+          "source": "同一 forcing 配方，针对不同约束重写监督信号",
+          "english": "Specialized world-model constraints"
+        },
+        {
+          "start": 98312,
+          "end": 98403,
+          "source": "口型既要保持参考人脸，又要严格同步语音；CFG 会让两者互相拉扯。",
+          "english": "Lip motion must preserve the reference face while synchronizing precisely with speech; CFG creates tension between the two."
+        },
+        {
+          "start": 98439,
+          "end": 98463,
+          "source": "只在 Teacher 轨迹中",
+          "english": "Apply DMD only within"
+        },
+        {
+          "start": 98471,
+          "end": 98501,
+          "source": "同步最可靠的时间窗口",
+          "english": "the noise-time interval along the teacher trajectory where audio–video synchronization is most reliable"
+        },
+        {
+          "start": 98510,
+          "end": 98520,
+          "source": "做 DMD。",
+          "english": "."
+        },
+        {
+          "start": 98627,
+          "end": 98657,
+          "source": "SyncNet reward + 无推理 CFG",
+          "english": "SyncNet reward + no CFG at inference"
+        },
+        {
+          "start": 98694,
+          "end": 98742,
+          "source": "实时口型同步，兼顾身份与音画对齐",
+          "english": "Real-time lip synchronization that preserves both identity and audio-visual alignment"
+        },
+        {
+          "start": 98917,
+          "end": 99011,
+          "source": "时间 AR 能生成长视频，多视角模型却只能生成短片；二者难同时一致。",
+          "english": "Temporal AR can generate long videos, whereas multi-view models produce only short clips; jointly maintaining both forms of consistency is difficult."
+        },
+        {
+          "start": 99047,
+          "end": 99050,
+          "source": "用",
+          "english": "Use"
+        },
+        {
+          "start": 99058,
+          "end": 99076,
+          "source": "3D 重建与渲染",
+          "english": "3D reconstruction and rendering"
+        },
+        {
+          "start": 99085,
+          "end": 99131,
+          "source": "在连续视角之间搭一座 4D 几何桥。",
+          "english": "to build a 4D geometric bridge between consecutive views."
+        },
+        {
+          "start": 99168,
+          "end": 99204,
+          "source": "时间与视角双重 autoregression",
+          "english": "Dual autoregression over time and views"
+        },
+        {
+          "start": 99213,
+          "end": 99257,
+          "source": "源视角重建 → 目标视角几何 prior",
+          "english": "Source-view reconstruction → target-view geometry prior"
+        },
+        {
+          "start": 99337,
+          "end": 99388,
+          "source": "任意时长、任意视角数的几何一致视频",
+          "english": "Geometrically consistent video of arbitrary duration and number of views"
+        },
+        {
+          "start": 99550,
+          "end": 99619,
+          "source": "单篇算法不能直接变成可复现的实时世界模型系统。",
+          "english": "A single algorithm cannot directly become a reproducible real-time world-model system."
+        },
+        {
+          "start": 99655,
+          "end": 99658,
+          "source": "把",
+          "english": "Connect"
+        },
+        {
+          "start": 99666,
+          "end": 99717,
+          "source": "数据、控制训练、因果蒸馏、流式部署",
+          "english": "data, control-conditioned training, causal distillation, and streaming deployment"
+        },
+        {
+          "start": 99726,
+          "end": 99750,
+          "source": "连成开源流水线。",
+          "english": "into an open-source pipeline."
+        },
+        {
+          "start": 99787,
+          "end": 99825,
+          "source": "先做相机可控 bidirectional model",
+          "english": "First build a camera-controllable bidirectional model"
+        },
+        {
+          "start": 99920,
+          "end": 99947,
+          "source": "适配多种开放 backbone",
+          "english": "Supports multiple open backbones"
+        },
+        {
+          "start": 99984,
+          "end": 100033,
+          "source": "把 Causal Forcing 系列工程化为完整框架",
+          "english": "Engineers the Causal Forcing family into a complete framework"
+        },
+        {
+          "start": 100424,
+          "end": 100451,
+          "source": "Consistency · 问题定义",
+          "english": "Two meanings of consistency"
+        },
+        {
+          "start": 100604,
+          "end": 100652,
+          "source": "先分清：Consistency 在这里有两种含义",
+          "english": "Two meanings of consistency"
+        },
+        {
+          "start": 100692,
+          "end": 100707,
+          "source": "一条发生在",
+          "english": "One occurs along the"
+        },
+        {
+          "start": 100715,
+          "end": 100730,
+          "source": "去噪时间轴",
+          "english": "diffusion-time axis"
+        },
+        {
+          "start": 100739,
+          "end": 100787,
+          "source": "，决定能否少步生成；另一条发生在",
+          "english": "and determines whether few-step generation is possible; the other occurs along the"
+        },
+        {
+          "start": 100795,
+          "end": 100810,
+          "source": "视频时间轴",
+          "english": "video-time axis"
+        },
+        {
+          "start": 100819,
+          "end": 100855,
+          "source": "，决定长 rollout 是否连贯。",
+          "english": "and determines whether a long rollout remains coherent."
+        },
+        {
+          "start": 101081,
+          "end": 101135,
+          "source": "同一内容，不同噪声时刻应指向同一结果",
+          "english": "The same content at different noise times should map to the same result"
+        },
+        {
+          "start": 101175,
+          "end": 101246,
+          "source": "核心问题：如何把 50 个小去噪步压缩成 1–2 个大步？",
+          "english": "Core question: how can 50 small denoising steps be compressed into 1-2 large steps?"
+        },
+        {
+          "start": 101268,
+          "end": 101439,
+          "source": "学生从不同噪声位置出发，都应恢复到同一条教师轨迹对应的干净结果。这是 consistency distillation、CM、ShortCut 讨论的“一致性”。",
+          "english": "Starting from different noise positions, the student should recover the same clean result corresponding to one teacher trajectory. This is the consistency studied by consistency distillation, CM, and ShortCut."
+        },
+        {
+          "start": 101476,
+          "end": 101556,
+          "source": "关注：目标是否正确 · 一步能否跨越轨迹 · 初始化是否稳定",
+          "english": "Focus: correct target · ability to cross the trajectory in one step · stable initialization"
+        },
+        {
+          "start": 101735,
+          "end": 101792,
+          "source": "同一世界，连续帧应保持身份、运动与因果",
+          "english": "Within one world, consecutive frames should preserve identity, motion, and causality"
+        },
+        {
+          "start": 101832,
+          "end": 101910,
+          "source": "核心问题：AR 模型持续使用自己的输出后，为什么会漂移？",
+          "english": "Core question: why does an AR model drift after repeatedly consuming its own outputs?"
+        },
+        {
+          "start": 101932,
+          "end": 102114,
+          "source": "人物、物体、场景和运动规律应在长时间内保持一致；Prompt 改变时又要及时响应。这是 exposure bias、记忆和 long-context 讨论的“一致性”。",
+          "english": "People, objects, scenes, and dynamics should remain consistent over long durations, yet the model must also respond promptly to prompt changes. This is the consistency studied in exposure bias, memory, and long-context work."
+        },
+        {
+          "start": 102151,
+          "end": 102222,
+          "source": "关注：历史分布 · 长程记忆 · 稳定性与动态性的平衡",
+          "english": "Focus: history distribution · long-term memory · balance between stability and motion"
+        },
+        {
+          "start": 102302,
+          "end": 102314,
+          "source": "二者耦合",
+          "english": "The two are coupled"
+        },
+        {
+          "start": 102358,
+          "end": 102460,
+          "source": "少步误差会进入下一帧历史；时间漂移又会让后续每一次少步去噪变得更难。",
+          "english": "Few-step errors enter the next frame's history; temporal drift then makes every subsequent few-step denoising operation more difficult."
+        },
+        {
+          "start": 102585,
+          "end": 102612,
+          "source": "Consistency · 少步蒸馏",
+          "english": "Four few-step consistency failures"
+        },
+        {
+          "start": 102760,
+          "end": 102811,
+          "source": "少步一致性：四个失败模式与当前解法",
+          "english": "Four few-step consistency failures"
+        },
+        {
+          "start": 102968,
+          "end": 102989,
+          "source": "教师轨迹不因果",
+          "english": "The teacher trajectory is not causal"
+        },
+        {
+          "start": 103023,
+          "end": 103107,
+          "source": "双向 Teacher 使用未来帧；因果 Student 永远无法复现同一 flow map。",
+          "english": "The bidirectional teacher uses future frames; the causal student can never reproduce the same flow map."
+        },
+        {
+          "start": 103151,
+          "end": 103160,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 103169,
+          "end": 103252,
+          "source": "先获得 AR Teacher，或直接使用 causal CD 学习正确的 AR 条件映射。",
+          "english": "first obtain an AR teacher, or directly use causal CD to learn the correct AR conditional mapping."
+        },
+        {
+          "start": 103390,
+          "end": 103423,
+          "source": "目标先对齐，再讨论少步",
+          "english": "Align the target before reducing the step count"
+        },
+        {
+          "start": 103546,
+          "end": 103569,
+          "source": "完整 ODE 轨迹太贵",
+          "english": "Complete ODE trajectories are too expensive"
+        },
+        {
+          "start": 103603,
+          "end": 103693,
+          "source": "每个样本都要生成、保存几十步 Teacher 轨迹；配置变化后还要重算。",
+          "english": "Each sample requires generating and storing dozens of teacher trajectory steps; configuration changes require recomputation."
+        },
+        {
+          "start": 103737,
+          "end": 103746,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 103755,
+          "end": 103839,
+          "source": "只对齐相邻噪声时刻，用单次在线 Teacher ODE step 提供局部监督。",
+          "english": "align only adjacent noise times, using one online teacher ODE step for local supervision."
+        },
+        {
+          "start": 103876,
+          "end": 103897,
+          "source": "无需离线轨迹库",
+          "english": "No offline trajectory bank required"
+        },
+        {
+          "start": 103906,
+          "end": 103933,
+          "source": "每一步优化间隔更小",
+          "english": "Smaller optimization interval at each step"
+        },
+        {
+          "start": 104129,
+          "end": 104153,
+          "source": "视频轨迹弯得太急",
+          "english": "Video trajectories curve too sharply"
+        },
+        {
+          "start": 104187,
+          "end": 104281,
+          "source": "高噪声区域的 trajectory curvature 很大；一步直线跳跃会丢失结构和运动。",
+          "english": "Trajectory curvature is high in high-noise regions; a single straight-line jump loses structure and motion."
+        },
+        {
+          "start": 104325,
+          "end": 104334,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 104343,
+          "end": 104423,
+          "source": "保留 2-step 中间锚点，或放弃只追轨迹，直接匹配输出分布。",
+          "english": "retain an intermediate anchor in a two-step scheme, or move beyond trajectory following and directly match the output distribution."
+        },
+        {
+          "start": 104460,
+          "end": 104493,
+          "source": "2-step consistency：跨过弯点",
+          "english": "Two-step consistency: crosses the bend"
+        },
+        {
+          "start": 104562,
+          "end": 104604,
+          "source": "一步时需要额外全局真实感约束",
+          "english": "One-step generation requires an additional global realism constraint"
+        },
+        {
+          "start": 104732,
+          "end": 104756,
+          "source": "覆盖与锐度难兼得",
+          "english": "Coverage and sharpness are difficult to achieve together"
+        },
+        {
+          "start": 104790,
+          "end": 104894,
+          "source": "CM 稳定且覆盖模式，但容易平均化；DMD 更锐利，却易 mode-seeking、依赖初始化。",
+          "english": "CM is stable and covers modes but tends to average them; DMD is sharper but prone to mode-seeking and initialization sensitivity."
+        },
+        {
+          "start": 104938,
+          "end": 104947,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 104956,
+          "end": 105033,
+          "source": "前向目标负责稳定覆盖，反向目标负责 on-policy 分布细化。",
+          "english": "let the forward objective provide stable coverage and the reverse objective perform on-policy distribution refinement."
+        },
+        {
+          "start": 105168,
+          "end": 105213,
+          "source": "不是二选一，而是先稳定、再锐化",
+          "english": "Not either-or: stabilize first, then sharpen"
+        },
+        {
+          "start": 105698,
+          "end": 105731,
+          "source": "Consistency · 长视频连贯性",
+          "english": "Long-video consistency needs reliable history"
+        },
+        {
+          "start": 105872,
+          "end": 105929,
+          "source": "视频一致性：问题都来自“历史不再可靠”",
+          "english": "Long-video consistency needs reliable history"
+        },
+        {
+          "start": 106076,
+          "end": 106097,
+          "source": "训练历史太干净",
+          "english": "Training history is too clean"
+        },
+        {
+          "start": 106131,
+          "end": 106205,
+          "source": "训练看 GT，推理看自己带误差的输出，导致 exposure bias。",
+          "english": "Training sees ground truth, while inference sees the model's own error-bearing outputs, causing exposure bias."
+        },
+        {
+          "start": 106249,
+          "end": 106258,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 106267,
+          "end": 106356,
+          "source": "在训练中真正执行少步 rollout，让模型学会从自己的错误继续生成。",
+          "english": "perform an actual few-step rollout during training so the model learns to continue from its own errors."
+        },
+        {
+          "start": 106414,
+          "end": 106444,
+          "source": "Mutual Forcing 的 Few-history",
+          "english": "Mutual Forcing's Few-history"
+        },
+        {
+          "start": 106453,
+          "end": 106477,
+          "source": "LongLive 的 long tuning",
+          "english": "LongLive's long tuning"
+        },
+        {
+          "start": 106514,
+          "end": 106551,
+          "source": "对齐 train history 与 test history",
+          "english": "Aligns training history with test history"
+        },
+        {
+          "start": 106667,
+          "end": 106694,
+          "source": "短教师教不了长依赖",
+          "english": "A short teacher cannot teach long dependencies"
+        },
+        {
+          "start": 106728,
+          "end": 106809,
+          "source": "短 Teacher 只知道局部窗口，学生却必须根据几十秒历史决策。",
+          "english": "A short teacher knows only a local window, while the student must make decisions from tens of seconds of history."
+        },
+        {
+          "start": 106853,
+          "end": 106862,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 106871,
+          "end": 106949,
+          "source": "学生先走远、教师局部纠错；或者让教师也访问长上下文。",
+          "english": "let the student travel far and the teacher correct locally, or give the teacher long context as well."
+        },
+        {
+          "start": 106986,
+          "end": 107021,
+          "source": "Self-Forcing++：长 rollout 抽窗",
+          "english": "Self-Forcing++: extract windows from a long rollout"
+        },
+        {
+          "start": 107105,
+          "end": 107141,
+          "source": "修正 student–teacher context gap",
+          "english": "Corrects the student-teacher context gap"
+        },
+        {
+          "start": 107257,
+          "end": 107287,
+          "source": "锚点稳定但会冻结运动",
+          "english": "Anchors stabilize but can freeze motion"
+        },
+        {
+          "start": 107321,
+          "end": 107393,
+          "source": "固定首帧 Sink 抑制漂移，却可能复制开头、降低动态。",
+          "english": "A fixed first-frame sink suppresses drift but may copy the beginning and reduce motion."
+        },
+        {
+          "start": 107437,
+          "end": 107446,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 107455,
+          "end": 107527,
+          "source": "让锚点随历史更新，并把长期、近期、运动记忆分工。",
+          "english": "update the anchor with history and assign distinct roles to long-term, recent, and motion memories."
+        },
+        {
+          "start": 107637,
+          "end": 107668,
+          "source": "Deep：Deep Sink + 历史压缩",
+          "english": "Deep: Deep Sink + history compression"
+        },
+        {
+          "start": 107705,
+          "end": 107747,
+          "source": "稳定性与运动活力仍需共同优化",
+          "english": "Stability and dynamism still require joint optimization"
+        },
+        {
+          "start": 107865,
+          "end": 107892,
+          "source": "滑窗走错后无法回头",
+          "english": "No recovery after a sliding-window mistake"
+        },
+        {
+          "start": 107926,
+          "end": 108019,
+          "source": "最近窗口一旦身份漂移，旧场景已被移出，后续只能沿错误轨迹继续。",
+          "english": "Once identity drifts within the recent window, the old scene has been evicted and generation can only continue along the erroneous trajectory."
+        },
+        {
+          "start": 108063,
+          "end": 108072,
+          "source": "解法：",
+          "english": "Solution:"
+        },
+        {
+          "start": 108081,
+          "end": 108153,
+          "source": "把远期历史变成可选择、可召回、可遗忘的外部记忆。",
+          "english": "turn distant history into external memory that can be selected, recalled, and forgotten."
+        },
+        {
+          "start": 108190,
+          "end": 108224,
+          "source": "Echo：场景召回与差异遗忘",
+          "english": "Echo: scene recall and difference-aware forgetting"
+        },
+        {
+          "start": 108233,
+          "end": 108270,
+          "source": "LongLive-RAG：按内容检索 latent",
+          "english": "LongLive-RAG: content-based latent retrieval"
+        },
+        {
+          "start": 108279,
+          "end": 108316,
+          "source": "Pyramid：按 head 分配长期历史",
+          "english": "Pyramid: allocate long-term history by head"
+        },
+        {
+          "start": 108353,
+          "end": 108401,
+          "source": "从“最近窗口”走向“可寻址记忆”",
+          "english": "Moves from the recent window to addressable memory"
+        },
+        {
+          "start": 108470,
+          "end": 108482,
+          "source": "仍未解决",
+          "english": "Still unresolved"
+        },
+        {
+          "start": 108526,
+          "end": 108664,
+          "source": "真正的事件级长期记忆、遮挡后的身份恢复、3D 世界状态，以及能区分“稳定”和“静止”的评测指标。",
+          "english": "True event-level long-term memory, identity recovery after occlusion, 3D world state, and evaluation metrics that distinguish stability from stasis."
+        },
+        {
+          "start": 109141,
+          "end": 109224,
+          "source": "← → / Space 翻页 · F 全屏 · O 总览 · G 术语表 · 虚线词可悬停",
+          "english": "← → / Space: navigate · F: fullscreen · O: overview · G: glossary · Hover over dotted terms"
+        },
+        {
+          "start": 109313,
+          "end": 109328,
+          "source": "打开术语表",
+          "english": "Open glossary"
+        },
+        {
+          "start": 109337,
+          "end": 109353,
+          "source": "术语表（G）",
+          "english": "Glossary (G)"
+        },
+        {
+          "start": 109423,
+          "end": 109435,
+          "source": "总览模式",
+          "english": "Overview mode"
+        },
+        {
+          "start": 109444,
+          "end": 109463,
+          "source": "总览模式（O）",
+          "english": "Overview mode (O)"
+        },
+        {
+          "start": 109776,
+          "end": 109785,
+          "source": "上一页",
+          "english": "Previous slide"
+        },
+        {
+          "start": 109960,
+          "end": 109969,
+          "source": "下一页",
+          "english": "Next slide"
+        },
+        {
+          "start": 110149,
+          "end": 110155,
+          "source": "全屏",
+          "english": "Fullscreen"
+        },
+        {
+          "start": 110164,
+          "end": 110177,
+          "source": "全屏（F）",
+          "english": "Fullscreen (F)"
+        },
+        {
+          "start": 110715,
+          "end": 110724,
+          "source": "术语表",
+          "english": "Glossary"
+        },
+        {
+          "start": 110732,
+          "end": 110822,
+          "source": "页面中的虚线词表示第一次出现；悬停、点击或聚焦即可查看解释。",
+          "english": "A dotted term marks its first occurrence; hover, click, or focus it to see the definition."
+        },
+        {
+          "start": 110894,
+          "end": 110909,
+          "source": "关闭术语表",
+          "english": "Close glossary"
+        },
+        {
+          "start": 111139,
+          "end": 111147,
+          "source": "'蒸馏'",
+          "english": "\"Distillation\""
+        },
+        {
+          "start": 111159,
+          "end": 111167,
+          "source": "'蒸馏'",
+          "english": "\"Distillation\""
+        },
+        {
+          "start": 111175,
+          "end": 111288,
+          "source": "'用一个能力强但速度慢的教师模型，训练出更快、更小或推理步数更少的学生模型。'",
+          "english": "\"Use a capable but slow teacher model to train a student model that is faster, smaller, or uses fewer inference steps.\""
+        },
+        {
+          "start": 111307,
+          "end": 111323,
+          "source": "'AR / 自回归'",
+          "english": "\"AR / Autoregressive\""
+        },
+        {
+          "start": 111383,
+          "end": 111490,
+          "source": "'按时间顺序生成：先生成前面的帧或片段，再把它们作为条件生成后面的内容。'",
+          "english": "\"Generate in chronological order: first generate earlier frames or segments, then use them as conditions for generating what follows.\""
+        },
+        {
+          "start": 111509,
+          "end": 111529,
+          "source": "'视频扩散模型'",
+          "english": "\"Video diffusion model\""
+        },
+        {
+          "start": 111541,
+          "end": 111555,
+          "source": "'视频扩散'",
+          "english": "\"Video diffusion\""
+        },
+        {
+          "start": 111614,
+          "end": 111688,
+          "source": "'从随机噪声开始，经过多次去噪得到视频的生成模型。'",
+          "english": "\"A generative model that starts from random noise and produces video through repeated denoising.\""
+        },
+        {
+          "start": 111707,
+          "end": 111724,
+          "source": "'双向注意力'",
+          "english": "\"Bidirectional attention\""
+        },
+        {
+          "start": 111770,
+          "end": 111787,
+          "source": "'双向注意力'",
+          "english": "\"Bidirectional attention\""
+        },
+        {
+          "start": 111789,
+          "end": 111797,
+          "source": "'双向'",
+          "english": "\"Bidirectional\""
+        },
+        {
+          "start": 111805,
+          "end": 111924,
+          "source": "'生成某一位置时可以同时查看过去和未来位置，整体质量高，但必须一次处理完整视频。'",
+          "english": "\"When generating at a given position, the model can attend to both past and future positions, yielding high overall quality but requiring the entire video to be processed at once.\""
+        },
+        {
+          "start": 111943,
+          "end": 111960,
+          "source": "'因果注意力'",
+          "english": "\"Causal attention\""
+        },
+        {
+          "start": 111992,
+          "end": 112009,
+          "source": "'因果注意力'",
+          "english": "\"Causal attention\""
+        },
+        {
+          "start": 112011,
+          "end": 112019,
+          "source": "'因果'",
+          "english": "\"Causality\""
+        },
+        {
+          "start": 112027,
+          "end": 112128,
+          "source": "'当前帧只能查看当前与过去内容，不能查看未来，因此可以边生成边输出。'",
+          "english": "\"The current frame can attend only to current and past content, with no access to future content, so output can stream as it is generated.\""
+        },
+        {
+          "start": 112147,
+          "end": 112171,
+          "source": "'Teacher / 教师模型'",
+          "english": "\"Teacher / Teacher model\""
+        },
+        {
+          "start": 112205,
+          "end": 112219,
+          "source": "'教师模型'",
+          "english": "\"Teacher model\""
+        },
+        {
+          "start": 112221,
+          "end": 112229,
+          "source": "'教师'",
+          "english": "\"Teacher\""
+        },
+        {
+          "start": 112237,
+          "end": 112317,
+          "source": "'负责提供高质量监督的强模型，通常较慢、推理步数较多。'",
+          "english": "\"A strong model that provides high-quality supervision, typically runs more slowly, and takes more inference steps.\""
+        },
+        {
+          "start": 112336,
+          "end": 112360,
+          "source": "'Student / 学生模型'",
+          "english": "\"Student / Student model\""
+        },
+        {
+          "start": 112394,
+          "end": 112408,
+          "source": "'学生模型'",
+          "english": "\"Student model\""
+        },
+        {
+          "start": 112410,
+          "end": 112418,
+          "source": "'学生'",
+          "english": "\"Student\""
+        },
+        {
+          "start": 112426,
+          "end": 112485,
+          "source": "'接受教师监督、最终用于快速生成的模型。'",
+          "english": "\"The model that receives teacher supervision and is ultimately used for fast generation.\""
+        },
+        {
+          "start": 112504,
+          "end": 112521,
+          "source": "'去噪步 / NFE'",
+          "english": "\"Denoising steps / NFE\""
+        },
+        {
+          "start": 112577,
+          "end": 112588,
+          "source": "'去噪步'",
+          "english": "\"Denoising step\""
+        },
+        {
+          "start": 112596,
+          "end": 112697,
+          "source": "'生成时调用神经网络进行去噪的次数；次数越少通常越快，但任务也越难。'",
+          "english": "\"The number of times the neural network is called to denoise during generation. Fewer calls usually make generation faster but also make the task harder.\""
+        },
+        {
+          "start": 112765,
+          "end": 112905,
+          "source": "'把扩散模型的逐步去噪看成一条连续轨迹；沿这条轨迹逐步计算，可以把同一噪声稳定地变成同一视频。'",
+          "english": "\"Treat the diffusion model's stepwise denoising as a continuous trajectory. Computing along this trajectory step by step reliably turns the same noise into the same video.\""
+        },
+        {
+          "start": 113014,
+          "end": 113121,
+          "source": "'训练模型从不同噪声位置直接映射到同一结果，用于把多步生成压缩成一两步。'",
+          "english": "\"Train the model to map directly from different noise levels to the same result, compressing multi-step generation into one or two steps.\""
+        },
+        {
+          "start": 113221,
+          "end": 113328,
+          "source": "'模型连续使用自己的输出继续向后生成；它反映模型实际推理时会遇到的历史。'",
+          "english": "\"The model keeps generating from its own outputs. This reflects the history it will encounter during actual inference.\""
+        },
+        {
+          "start": 113377,
+          "end": 113509,
+          "source": "'Distribution Matching Distillation，分布匹配蒸馏：让学生生成结果的整体分布靠近真实数据或教师分布。'",
+          "english": "\"Distribution Matching Distillation: bring the overall distribution of student outputs closer to the real data or teacher distribution.\""
+        },
+        {
+          "start": 113562,
+          "end": 113696,
+          "source": "'Teacher-Forcing Consistency Model：用教师或干净历史训练一致性模型，提供稳定、覆盖较广的少步初始化。'",
+          "english": "\"Teacher-Forcing Consistency Model: Train a consistency model on teacher or clean histories to provide a stable few-step initialization with broad coverage.\""
+        },
+        {
+          "start": 113751,
+          "end": 113865,
+          "source": "'Self-Forcing DMD：在学生自己的生成历史上执行分布匹配蒸馏，用来提升真实感和锐度。'",
+          "english": "\"Self-Forcing DMD: Apply distribution matching distillation to the student's own generation history to improve realism and sharpness.\""
+        },
+        {
+          "start": 113914,
+          "end": 114011,
+          "source": "'一种把一致性模型的稳定初始化与 DMD 的分布细化结合起来的蒸馏框架。'",
+          "english": "\"A distillation framework that combines the stable initialization of consistency models with the distribution refinement of DMD.\""
+        },
+        {
+          "start": 114115,
+          "end": 114238,
+          "source": "'扩散模型给出的“应往哪个方向修改带噪样本”的信号；DMD 比较数据与生成器的两个方向。'",
+          "english": "\"A signal from the diffusion model indicating “which direction to move the noisy sample.” DMD compares the two directions from the data and the generator.\""
+        },
+        {
+          "start": 114303,
+          "end": 114416,
+          "source": "'训练期间用于判断学生当前生成分布的辅助网络；它提供监督，部署时通常不需要。'",
+          "english": "\"An auxiliary network used during training to assess the student's current generation distribution; it provides supervision and is usually unnecessary at deployment.\""
+        },
+        {
+          "start": 114435,
+          "end": 114448,
+          "source": "'Frame / 帧'",
+          "english": "\"Frame / Video frame\""
+        },
+        {
+          "start": 114510,
+          "end": 114589,
+          "source": "'视频中的单张画面；frame-wise 表示每次以一帧为生成单位。'",
+          "english": "\"A single image in a video; frame-wise means generating one frame at a time.\""
+        },
+        {
+          "start": 114651,
+          "end": 114740,
+          "source": "'真实数据或标准答案；这里表示训练时提供给模型的真实历史帧。'",
+          "english": "\"Real data or a standard answer. Here it refers to the real past frames provided to the model during training.\""
+        },
+        {
+          "start": 114759,
+          "end": 114778,
+          "source": "'Chunk / 视频块'",
+          "english": "\"Chunk / Video block\""
+        },
+        {
+          "start": 114814,
+          "end": 114917,
+          "source": "'连续若干帧组成的小片段；chunk-wise 模型每次生成一个视频块，而不是一帧。'",
+          "english": "\"A short segment made up of several consecutive frames. A chunk-wise model generates one video chunk at a time instead of one frame.\""
+        },
+        {
+          "start": 114936,
+          "end": 114956,
+          "source": "'Latent / 潜变量'",
+          "english": "\"Latent / latent variable\""
+        },
+        {
+          "start": 114994,
+          "end": 115113,
+          "source": "'视频经过压缩后的内部数字表示；模型通常在这个较小空间中生成，而非直接处理像素。'",
+          "english": "\"The compressed internal numerical representation of a video; the model typically generates in this smaller space rather than operating directly on pixels.\""
+        },
+        {
+          "start": 115172,
+          "end": 115246,
+          "source": "'负责在视频像素与压缩潜变量之间编码、解码的网络。'",
+          "english": "\"The network that encodes video pixels into compressed latents and decodes them back into pixels.\""
+        },
+        {
+          "start": 115295,
+          "end": 115399,
+          "source": "'Diffusion Transformer：用注意力机制理解视频各位置关系并执行扩散去噪的网络。'",
+          "english": "\"Diffusion Transformer: a network that uses attention to model relationships among positions in a video and perform diffusion denoising.\""
+        },
+        {
+          "start": 115482,
+          "end": 115583,
+          "source": "'块内可以双向查看，块与块之间只能查看过去；兼顾局部质量与流式生成。'",
+          "english": "\"Attention is bidirectional within each block and can only look backward across blocks; this balances local quality with streaming generation.\""
+        },
+        {
+          "start": 115672,
+          "end": 115743,
+          "source": "'规定每个位置允许查看哪些其他位置的可见性规则。'",
+          "english": "\"Visibility rules that specify which other positions each position may attend to.\""
+        },
+        {
+          "start": 115826,
+          "end": 115918,
+          "source": "'缓存历史注意力的中间结果，后续生成可直接复用，避免重复计算。'",
+          "english": "\"Cache intermediate attention results for the history so later generation can reuse them directly and avoid recomputation.\""
+        },
+        {
+          "start": 116043,
+          "end": 116177,
+          "source": "'长期保留的一小组早期帧或特征，作为全局稳定锚点；过度依赖它也可能导致画面静止或复制开头。'",
+          "english": "\"A small set of early frames or features retained over time as a global anchor for stability. Overreliance on it can also freeze the scene or cause the opening to be copied.\""
+        },
+        {
+          "start": 116196,
+          "end": 116210,
+          "source": "'滑动窗口'",
+          "english": "\"Sliding window\""
+        },
+        {
+          "start": 116258,
+          "end": 116266,
+          "source": "'滑窗'",
+          "english": "\"Sliding window\""
+        },
+        {
+          "start": 116268,
+          "end": 116282,
+          "source": "'滑动窗口'",
+          "english": "\"Sliding window\""
+        },
+        {
+          "start": 116290,
+          "end": 116391,
+          "source": "'只保留最近一段历史参与计算，旧内容逐步移出，从而让计算量保持固定。'",
+          "english": "\"Use only the most recent window of history for computation, gradually dropping older content to keep the amount of compute fixed.\""
+        },
+        {
+          "start": 116477,
+          "end": 116599,
+          "source": "'训练时看到干净历史，推理时却只能看到自己带误差的输出，由此产生的训练—推理差距。'",
+          "english": "\"The training–inference gap caused by seeing clean history during training but only the model's own error-prone outputs during inference.\""
+        },
+        {
+          "start": 116673,
+          "end": 116792,
+          "source": "'训练数据来自模型当前策略自己的生成过程，而不是只使用预先准备的教师或真实历史。'",
+          "english": "\"Training data come from the model's own generations under its current policy, going beyond preprepared teacher-generated or ground-truth histories.\""
+        },
+        {
+          "start": 116863,
+          "end": 116946,
+          "source": "'描述样本如何从一个噪声时间点演化到另一个时间点的映射。'",
+          "english": "\"A mapping that describes how a sample evolves from one noise timestep to another.\""
+        },
+        {
+          "start": 117038,
+          "end": 117052,
+          "source": "'架构错配'",
+          "english": "\"Architecture Mismatch\""
+        },
+        {
+          "start": 117060,
+          "end": 117179,
+          "source": "'教师与学生的可见信息或网络结构不同，导致教师轨迹并不是学生真正应该学习的轨迹。'",
+          "english": "\"The teacher and student differ in the information they can see or in their network architectures, so the teacher’s trajectories are not the ones the student should actually learn.\""
+        },
+        {
+          "start": 117290,
+          "end": 117409,
+          "source": "'训练时给模型提供真实或教师产生的干净历史；容易训练，但可能与真实推理条件不同。'",
+          "english": "\"Give the model clean ground-truth or teacher-generated history during training; this makes training easy, but the conditions may differ from actual inference.\""
+        },
+        {
+          "start": 117508,
+          "end": 117603,
+          "source": "'训练时让模型以自己的生成历史为条件，使训练环境更接近实际推理。'",
+          "english": "\"Condition the model on its own generated history during training to bring training conditions closer to actual inference.\""
+        },
+        {
+          "start": 117746,
+          "end": 117847,
+          "source": "'让少步学生在不同噪声时刻产生一致结果，从而学习跨越多步的快速映射。'",
+          "english": "\"Have the few-step student produce consistent results at different noise timesteps so it learns a fast mapping that can skip multiple steps.\""
+        },
+        {
+          "start": 117942,
+          "end": 118055,
+          "source": "'同一个潜在视频在不同噪声时刻都应被映射到同一个最终结果，用于减少去噪步数。'",
+          "english": "\"The same latent video at different noise timesteps should map to the same final result, allowing fewer denoising steps.\""
+        },
+        {
+          "start": 118142,
+          "end": 118237,
+          "source": "'人物、物体、场景和运动规律在连续视频帧及长时间生成中保持连贯。'",
+          "english": "\"People, objects, scenes, and motion dynamics remain coherent across consecutive video frames and over long generation horizons.\""
+        },
+        {
+          "start": 118320,
+          "end": 118427,
+          "source": "'去噪路径偏离直线的程度；弯曲越强，就越难用一次直线式大跳准确完成生成。'",
+          "english": "\"How far the denoising path deviates from a straight line; the more it curves, the harder it is to generate accurately in one large straight-line jump.\""
+        },
+        {
+          "start": 118473,
+          "end": 118487,
+          "source": "'覆盖模式'",
+          "english": "\"Coverage mode\""
+        },
+        {
+          "start": 118512,
+          "end": 118619,
+          "source": "'生成模型能够覆盖数据中多种合理结果，而不是只集中到少数容易生成的样式。'",
+          "english": "\"The generative model covers a range of plausible outcomes in the data instead of concentrating on a few easy-to-generate patterns.\""
+        },
+        {
+          "start": 118638,
+          "end": 118658,
+          "source": "'GAN / 对抗训练'",
+          "english": "\"GAN / Adversarial training\""
+        },
+        {
+          "start": 118692,
+          "end": 118706,
+          "source": "'对抗训练'",
+          "english": "\"Adversarial training\""
+        },
+        {
+          "start": 118714,
+          "end": 118824,
+          "source": "'生成器与判别器相互竞争的训练方式，常用于提升一步生成结果的锐度和真实感。'",
+          "english": "\"A training approach in which the generator and discriminator compete, often used to improve the sharpness and realism of one-step generation outputs.\""
+        },
+        {
+          "start": 118843,
+          "end": 118864,
+          "source": "'前向/反向散度'",
+          "english": "\"Forward/reverse divergence\""
+        },
+        {
+          "start": 118920,
+          "end": 118934,
+          "source": "'前向散度'",
+          "english": "\"Forward divergence\""
+        },
+        {
+          "start": 118936,
+          "end": 118950,
+          "source": "'反向散度'",
+          "english": "\"Reverse divergence\""
+        },
+        {
+          "start": 118958,
+          "end": 119077,
+          "source": "'两种衡量分布差异的方向：前向方向更重视覆盖多种可能，反向方向更偏向高质量模式。'",
+          "english": "\"Two directions for measuring differences between distributions: the forward direction emphasizes covering multiple possibilities, and the reverse direction favors high-quality modes.\""
+        },
+        {
+          "start": 119136,
+          "end": 119264,
+          "source": "'不把首帧锚点永久固定，而是用指数移动平均持续吸收被移出窗口的历史，使锚点随视频更新。'",
+          "english": "\"Update the first-frame anchor as the video progresses by continually incorporating history that leaves the window through an exponential moving average, instead of keeping the anchor fixed permanently.\""
+        },
+        {
+          "start": 119319,
+          "end": 119420,
+          "source": "'Rewarded DMD：按照运动等奖励重新加权蒸馏样本，让模型更加重视动态内容。'",
+          "english": "\"Rewarded DMD: Reweight distillation samples by rewards such as motion to make the model emphasize dynamic content.\""
+        },
+        {
+          "start": 119439,
+          "end": 119459,
+          "source": "'视觉语言模型'",
+          "english": "\"Vision-language model\""
+        },
+        {
+          "start": 119471,
+          "end": 119491,
+          "source": "'视觉语言模型'",
+          "english": "\"Vision-language model\""
+        },
+        {
+          "start": 119524,
+          "end": 119625,
+          "source": "'同时理解图像或视频与文字的模型；这里用于给生成视频的运动程度打分。'",
+          "english": "\"A model that understands both images or video and text; used here to score the degree of motion in generated videos.\""
+        },
+        {
+          "start": 119759,
+          "end": 119957,
+          "source": "'从学生长视频中抽取已生成的 latent，再按扩散过程重新加入噪声，作为教师和学生共同的去噪起点；它比全新随机噪声更能保留与前文的内容联系。'",
+          "english": "\"Extract an already generated latent from the student’s long video and add noise back according to the diffusion process, using it as the shared denoising starting point for teacher and student; it preserves more continuity with preceding content than fresh random noise does.\""
+        },
+        {
+          "start": 120064,
+          "end": 120174,
+          "source": "'慢记忆保存稀疏长期信息，快记忆保存近期细节，以较小成本同时覆盖远近历史。'",
+          "english": "\"Slow memory stores sparse long-term information, and fast memory stores recent details, covering both distant and recent history at lower cost.\""
+        },
+        {
+          "start": 120285,
+          "end": 120389,
+          "source": "'训练时就使用长序列，测试时也生成长序列，避免短训练直接外推到长视频。'",
+          "english": "\"Use long sequences during training and generate long sequences at test time, avoiding direct extrapolation from short-sequence training to long videos.\""
+        },
+        {
+          "start": 120454,
+          "end": 120537,
+          "source": "'用户输入的文字指令，用来描述希望生成的内容或场景变化。'",
+          "english": "\"A text instruction from the user describing the content to generate or the desired changes to a scene.\""
+        },
+        {
+          "start": 120614,
+          "end": 120704,
+          "source": "'Prompt 改变后重新计算部分历史缓存，使后续内容及时响应新指令。'",
+          "english": "\"After the prompt changes, part of the cached history is recomputed so subsequent content responds promptly to the new instruction.\""
+        },
+        {
+          "start": 120831,
+          "end": 120943,
+          "source": "'把一条很长的视频序列分到多张 GPU 上并行处理；Balanced 表示尽量均衡各卡工作量。'",
+          "english": "\"Split a very long video sequence across multiple GPUs for parallel processing. Balanced means keeping the workload as even as possible across GPUs.\""
+        },
+        {
+          "start": 120996,
+          "end": 121094,
+          "source": "'面向新一代 NVIDIA GPU 的 4 位浮点格式，用更少显存和计算表示模型数据。'",
+          "english": "\"A 4-bit floating-point format for next-generation NVIDIA GPUs that represents model data with less GPU memory and compute.\""
+        },
+        {
+          "start": 121145,
+          "end": 121240,
+          "source": "'模型权重和中间激活都使用 4 位精度，以换取更快、更省显存的推理。'",
+          "english": "\"Both model weights and intermediate activations use 4-bit precision for faster inference with lower GPU memory use.\""
+        },
+        {
+          "start": 121291,
+          "end": 121380,
+          "source": "'只训练少量附加参数来调整大模型，成本和显存都低于完整微调。'",
+          "english": "\"Train only a small number of additional parameters to adapt a large model, using less compute and GPU memory than full fine-tuning.\""
+        },
+        {
+          "start": 121399,
+          "end": 121419,
+          "source": "'RAG / 检索增强'",
+          "english": "\"RAG / retrieval augmentation\""
+        },
+        {
+          "start": 121470,
+          "end": 121556,
+          "source": "'生成前先从历史库找回相关内容，再把检索结果作为额外条件。'",
+          "english": "\"Before generation, retrieve relevant content from the history store and use the retrieval results as additional conditioning.\""
+        },
+        {
+          "start": 121648,
+          "end": 121749,
+          "source": "'训练时反复采样模型自己的输出，用它主动模拟未来推理中会累积的错误。'",
+          "english": "\"During training, repeatedly sample the model's own outputs to actively simulate the errors that will accumulate during future inference.\""
+        },
+        {
+          "start": 121841,
+          "end": 121930,
+          "source": "'按规则决定当前预测使用真实历史、教师历史还是模型自身历史。'",
+          "english": "\"Use rules to decide whether the current prediction uses ground-truth history, teacher history, or the model's own history.\""
+        },
+        {
+          "start": 122016,
+          "end": 122135,
+          "source": "'让模型学习噪声到真实数据路径上每个位置的移动方向，从而可以沿这条路径逐步生成。'",
+          "english": "\"Have the model learn the direction of motion at each point along the path from noise to real data so it can generate step by step along that path.\""
+        },
+        {
+          "start": 122204,
+          "end": 122317,
+          "source": "'训练模型直接跨越较大的去噪时间区间，并要求大步预测与多个小步结果保持一致。'",
+          "english": "\"Train the model to skip directly across larger denoising time intervals and require its large-step predictions to agree with the results of multiple small steps.\""
+        },
+        {
+          "start": 122386,
+          "end": 122499,
+          "source": "'把某个模型输出只当作训练标签使用，不让这条标签计算反过来修改产生它的分支。'",
+          "english": "\"Use a model output only as a training label, without letting gradients through the label computation update the branch that produced it.\""
+        },
+        {
+          "start": 122588,
+          "end": 122605,
+          "source": "'稀疏注意力'",
+          "english": "\"Sparse attention\""
+        },
+        {
+          "start": 122613,
+          "end": 122705,
+          "source": "'只计算一部分重要位置之间的注意力，而不是让所有位置两两交互。'",
+          "english": "\"Compute attention only between selected important positions, avoiding all-pairs interactions.\""
+        },
+        {
+          "start": 122793,
+          "end": 122915,
+          "source": "'多头注意力中的一条独立观察通道；不同 head 往往负责结构、运动或长期依赖等不同功能。'",
+          "english": "\"An independent observation channel in multi-head attention; different heads often serve different functions, such as structure, motion, or long-range dependencies.\""
+        },
+        {
+          "start": 122934,
+          "end": 122952,
+          "source": "'Pruning / 剪枝'",
+          "english": "\"Pruning / pruning\""
+        },
+        {
+          "start": 122975,
+          "end": 122983,
+          "source": "'剪枝'",
+          "english": "\"Pruning\""
+        },
+        {
+          "start": 122991,
+          "end": 123074,
+          "source": "'删除贡献较小的缓存、连接或计算，以降低速度和显存开销。'",
+          "english": "\"Remove caches, connections, or computations that contribute less to reduce runtime and GPU memory overhead.\""
+        },
+        {
+          "start": 123157,
+          "end": 123252,
+          "source": "'允许不同注意力 head 保留不同长度的历史缓存，而不是强制整齐等长。'",
+          "english": "\"Allow different attention heads to retain different amounts of cached history without forcing them all to use the same length.\""
+        },
+        {
+          "start": 123303,
+          "end": 123395,
+          "source": "'一种给序列位置编码的方法，让模型知道帧在时间轴上的相对位置。'",
+          "english": "\"A way to encode sequence positions so the model knows where frames are relative to each other on the timeline.\""
+        },
+        {
+          "start": 123457,
+          "end": 123555,
+          "source": "'模型处理的基本信息单元；在视频中通常对应压缩后的空间或时间小块。'",
+          "english": "\"The basic unit of information processed by a model. In video, it typically corresponds to a compressed spatial or temporal patch.\""
+        },
+        {
+          "start": 123659,
+          "end": 123787,
+          "source": "'把示例直接放进输入上下文，让模型根据这些示例理解当前任务，而不必为每个样本重新训练。'",
+          "english": "\"Put examples directly into the input context so the model can infer the current task from them without retraining for each sample.\""
+        },
+        {
+          "start": 123871,
+          "end": 123996,
+          "source": "'成对放入上下文的源帧与目标帧，让模型直接看到“输入视角应如何变成输出视角”的示例。'",
+          "english": "\"Pair source and target frames in context so the model directly sees an example of “how the input view should be transformed into the output view.”\""
+        },
+        {
+          "start": 124053,
+          "end": 124178,
+          "source": "'构造闭环相机运动训练样本的数据增强方法，用来减少镜头绕一圈后无法回到原场景的问题。'",
+          "english": "\"A data augmentation method that constructs closed-loop camera-motion training samples to reduce failures to return to the original scene after the camera completes a loop.\""
+        },
+        {
+          "start": 124227,
+          "end": 124315,
+          "source": "'Video-to-Video：输入已有视频，再生成经过控制或编辑后的新视频。'",
+          "english": "\"Video-to-Video: takes an existing video as input and generates a new video with the specified controls or edits.\""
+        },
+        {
+          "start": 124364,
+          "end": 124492,
+          "source": "'Classifier-Free Guidance，通过加强条件指令影响来提高遵循度，但过强可能损害自然度或身份保持。'",
+          "english": "\"Classifier-Free Guidance increases adherence by strengthening the influence of the conditioning instruction, but too much guidance can hurt naturalness or identity preservation.\""
+        },
+        {
+          "start": 124565,
+          "end": 124640,
+          "source": "'只选择教师轨迹中音画同步最可靠的噪声区间执行 DMD。'",
+          "english": "\"Apply DMD only over the noise interval in the teacher trajectory where audio–video synchronization is most reliable.\""
+        },
+        {
+          "start": 124697,
+          "end": 124783,
+          "source": "'评估嘴型运动与音频是否同步的模型，这里用于提供同步奖励。'",
+          "english": "\"A model that evaluates whether lip movements are synchronized with the audio, used here to provide a synchronization reward.\""
+        },
+        {
+          "start": 124830,
+          "end": 124931,
+          "source": "'三维空间加时间；4D 一致表示物体几何在不同视角和不同时刻都保持合理。'",
+          "english": "\"3D space plus time. 4D consistency means object geometry remains plausible across viewpoints and time points.\""
+        },
+        {
+          "start": 125015,
+          "end": 125029,
+          "source": "'几何 prior'",
+          "english": "\"Geometric prior\""
+        },
+        {
+          "start": 125037,
+          "end": 125135,
+          "source": "'由三维重建或渲染得到的结构提示，帮助生成模型保持跨视角几何一致。'",
+          "english": "\"Structural cues from 3D reconstruction or rendering that help the generative model maintain geometric consistency across views.\""
+        },
+        {
+          "start": 125206,
+          "end": 125298,
+          "source": "'承担主要生成能力的基础网络，其他控制或蒸馏模块在它之上扩展。'",
+          "english": "\"The base network that provides the main generation capability, with other control or distillation modules built on top of it.\""
+        },
+        {
+          "start": 125349,
+          "end": 125469,
+          "source": "'Autoregressive Adversarial Post-Training：对自回归生成器进行对抗式后训练，使其能够一步生成。'",
+          "english": "\"Autoregressive Adversarial Post-Training: adversarially post-train an autoregressive generator to enable single-step generation.\""
+        },
+        {
+          "start": 125518,
+          "end": 125606,
+          "source": "'Frames Per Second，每秒生成或播放的帧数；数值越高，实时性越好。'",
+          "english": "\"Frames Per Second, the number of frames generated or played per second; higher values improve real-time performance.\""
+        },
+        {
+          "start": 125673,
+          "end": 125762,
+          "source": "'模型倾向只生成少数容易获得高分的结果，可能造成多样性下降。'",
+          "english": "\"The model tends to generate only a few outcomes that readily score well, which may reduce diversity.\""
+        },
+        {
+          "start": 125781,
+          "end": 125795,
+          "source": "'高斯噪声'",
+          "english": "\"Gaussian noise\""
+        },
+        {
+          "start": 125819,
+          "end": 125833,
+          "source": "'高斯噪声'",
+          "english": "\"Gaussian noise\""
+        },
+        {
+          "start": 125852,
+          "end": 125941,
+          "source": "'数值服从钟形概率分布的随机噪声，是扩散模型常用的生成起点。'",
+          "english": "\"Random noise with values drawn from a bell-shaped probability distribution, a common starting point for generation in diffusion models.\""
+        },
+        {
+          "start": 127877,
+          "end": 127887,
+          "source": "术语 · ",
+          "english": "Term · "
+        }
+      ]
+    }
+  ],
+  "runtime_labels": {}
+}

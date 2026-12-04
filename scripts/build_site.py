@@ -514,6 +514,8 @@ def build(root: Path) -> None:
     for item in discussions:
         if (root / 'discussions' / item.directory / 'presentation-en.html').is_file():
             urls.append(f'{base}/discussions/{item.directory}/presentation-en.html')
+        if (root / 'discussions' / item.directory / 'reading-en.html').is_file():
+            urls.append(f'{base}/discussions/{item.directory}/reading-en.html')
         urls.extend(
             f"{base}/discussions/{item.directory}/{page}"
             for page in (

@@ -1,0 +1,1598 @@
+{
+  "version": 1,
+  "translation_method": "English localization of the original slide HTML and UI strings; original layout, assets, and interaction code retained.",
+  "sources": [
+    {
+      "source": "presentation.html",
+      "output": "presentation-en.html",
+      "sha256": "7bf231cc1baa7fc4453fa1cb91dff405d41de159c7886817b1c3ca579ac05a5c",
+      "patches": [
+        {
+          "start": 28,
+          "end": 33,
+          "source": "zh-CN",
+          "english": "en"
+        },
+        {
+          "start": 179,
+          "end": 288,
+          "source": "视频生成 benchmark 的评测演进：从 VBench 代理指标到 3D、回访与视野外动态一致性。",
+          "english": "The evolution of video-generation benchmark evaluation: from VBench proxy metrics to 3D, revisit, and dynamic out-of-sight consistency."
+        },
+        {
+          "start": 302,
+          "end": 335,
+          "source": "从视频分数到世界一致性",
+          "english": "From video scores to world consistency · English presentation"
+        },
+        {
+          "start": 30317,
+          "end": 30360,
+          "source": "封面 · 从视频分数到世界一致性",
+          "english": "From video scores to world consistency"
+        },
+        {
+          "start": 30373,
+          "end": 30505,
+          "source": "开场只给一条主线：短视频评测关注可感知质量，世界模型评测进一步关注同一世界是否持续存在。",
+          "english": "Opening thesis: short-video evaluation focuses on perceptual quality, while world-model evaluation additionally asks whether the same world persists."
+        },
+        {
+          "start": 30681,
+          "end": 30699,
+          "source": "从视频分数到",
+          "english": "From video scores "
+        },
+        {
+          "start": 30705,
+          "end": 30720,
+          "source": "世界一致性",
+          "english": "to world consistency"
+        },
+        {
+          "start": 30767,
+          "end": 30907,
+          "source": "AR／长视频评测为何持续增加针对性指标？到了 video world model，哪些问题已能测量，哪些仍缺乏有效协议？",
+          "english": "Why do AR and long-video evaluations continue to add targeted metrics? For video world models, which questions can already be measured, and which still lack effective protocols?"
+        },
+        {
+          "start": 31279,
+          "end": 31303,
+          "source": "基于内部数据审计",
+          "english": "Based on an internal data audit"
+        },
+        {
+          "start": 31385,
+          "end": 31419,
+          "source": "主线 · 评价对象已经变化",
+          "english": "The evaluation target has changed"
+        },
+        {
+          "start": 31432,
+          "end": 31582,
+          "source": "将发展分为三个阶段。短视频关注局部质量，长视频暴露累积失败，世界模型还要求干预后的状态空间保持一致。",
+          "english": "The progression has three stages. Short-video evaluation emphasizes local quality, long videos expose cumulative failures, and world models further require a consistent state space under intervention."
+        },
+        {
+          "start": 31710,
+          "end": 31764,
+          "source": "评价对象已发生变化，评测指标尚未同步",
+          "english": "The evaluation target has changed"
+        },
+        {
+          "start": 31885,
+          "end": 31894,
+          "source": "短视频",
+          "english": "Short Video"
+        },
+        {
+          "start": 31902,
+          "end": 31962,
+          "source": "画质、运动、文本对齐、可见帧之间的连续。",
+          "english": "Visual quality, motion, text alignment, and continuity across visible frames."
+        },
+        {
+          "start": 31988,
+          "end": 32003,
+          "source": "这段视频的",
+          "english": "What is the clip's"
+        },
+        {
+          "start": 32023,
+          "end": 32047,
+          "source": "可感知质量如何？",
+          "english": "perceptual quality?"
+        },
+        {
+          "start": 32154,
+          "end": 32163,
+          "source": "长视频",
+          "english": "Long Video"
+        },
+        {
+          "start": 32171,
+          "end": 32234,
+          "source": "误差累积、身份漂移、重复、坍缩与历史退化。",
+          "english": "Error accumulation, identity drift, repetition, collapse, and history degradation."
+        },
+        {
+          "start": 32260,
+          "end": 32269,
+          "source": "它能否",
+          "english": "Can it"
+        },
+        {
+          "start": 32291,
+          "end": 32312,
+          "source": "一直生成下去？",
+          "english": "keep generating indefinitely?"
+        },
+        {
+          "start": 32423,
+          "end": 32435,
+          "source": "世界模型",
+          "english": "World Model"
+        },
+        {
+          "start": 32443,
+          "end": 32515,
+          "source": "相机与动作改变后，几何、记忆和隐藏状态仍需自洽。",
+          "english": "After camera or action changes, geometry, memory, and hidden state must remain coherent."
+        },
+        {
+          "start": 32541,
+          "end": 32550,
+          "source": "这还是",
+          "english": "Is this still"
+        },
+        {
+          "start": 32569,
+          "end": 32590,
+          "source": "同一个世界吗？",
+          "english": "the same world?"
+        },
+        {
+          "start": 32665,
+          "end": 32677,
+          "source": "叙事框架",
+          "english": "Narrative framework"
+        },
+        {
+          "start": 32845,
+          "end": 32882,
+          "source": "证据 · 66 篇论文的数据审计",
+          "english": "Evidence boundaries and audit definitions"
+        },
+        {
+          "start": 32895,
+          "end": 33031,
+          "source": "说明口径：evaluation run 是可复现设置，metric-use 是 paper × run × metric。Metric 和 prompt 的 lineage 分开记录。",
+          "english": "Definitions: an evaluation run is a reproducible setup; a metric-use atom is paper × run × metric. Metric lineage and prompt lineage are recorded separately."
+        },
+        {
+          "start": 33154,
+          "end": 33187,
+          "source": "证据边界与数据审计口径",
+          "english": "Evidence boundaries and audit definitions"
+        },
+        {
+          "start": 33278,
+          "end": 33323,
+          "source": "覆盖 AR、长视频、叙事与世界模型",
+          "english": "spanning AR, long video, narrative, and world models"
+        },
+        {
+          "start": 33400,
+          "end": 33430,
+          "source": "每行是一套可复现设置",
+          "english": "each row represents a reproducible setup"
+        },
+        {
+          "start": 33508,
+          "end": 33538,
+          "source": "精确到测量方法与聚合",
+          "english": "resolved to measurement method and aggregation"
+        },
+        {
+          "start": 33614,
+          "end": 33652,
+          "source": "设计、工作量与 tie 分开记录",
+          "english": "design, workload, and ties recorded separately"
+        },
+        {
+          "start": 34119,
+          "end": 34125,
+          "source": "来源",
+          "english": "Source"
+        },
+        {
+          "start": 34263,
+          "end": 34297,
+          "source": "框架 · 三类评测各有分工",
+          "english": "Three evaluator families form an evidence chain"
+        },
+        {
+          "start": 34310,
+          "end": 34446,
+          "source": "三类评测不是替代关系。传统指标测明确视觉信号，VLM 处理复杂语义，人工负责目标校准和困难分歧。",
+          "english": "The three evaluator families are complementary. Classical metrics measure explicit visual signals, VLMs handle complex semantics, and human evaluation calibrates the target and resolves difficult disagreements."
+        },
+        {
+          "start": 34579,
+          "end": 34633,
+          "source": "三类评测不是替代关系，而是一条证据链",
+          "english": "Three evaluator families form an evidence chain"
+        },
+        {
+          "start": 34762,
+          "end": 34780,
+          "source": "传统自动指标",
+          "english": "Classical Automatic Metrics"
+        },
+        {
+          "start": 34788,
+          "end": 34856,
+          "source": "DINO、CLIP、像素差、光流、深度、位姿、重建误差。",
+          "english": "DINO, CLIP, pixel difference, optical flow, depth, pose, and reconstruction error."
+        },
+        {
+          "start": 34868,
+          "end": 34919,
+          "source": "便宜、稳定；只看得到预先定义的信号",
+          "english": "Inexpensive and stable; limited to predefined signals"
+        },
+        {
+          "start": 35050,
+          "end": 35126,
+          "source": "人物属性、叙事关系、物理异常、交互结果与复杂 rubric。",
+          "english": "Character attributes, narrative relations, physical anomalies, interaction outcomes, and complex rubrics."
+        },
+        {
+          "start": 35138,
+          "end": 35196,
+          "source": "覆盖面大；提示、采样、模型版本都是 metric",
+          "english": "Broad coverage; prompt, sampling, and model version are all part of the metric"
+        },
+        {
+          "start": 35300,
+          "end": 35312,
+          "source": "人工评测",
+          "english": "Human Evaluation"
+        },
+        {
+          "start": 35320,
+          "end": 35401,
+          "source": "偏好、排序、绝对评分、真实辨别，以及难例上的分歧解释。",
+          "english": "Preference, ranking, absolute scores, real-vs-generated discrimination, and explanations of hard-case disagreements."
+        },
+        {
+          "start": 35413,
+          "end": 35464,
+          "source": "最接近目标；昂贵且协议不可随意合并",
+          "english": "Closest to the target; costly, and protocols cannot be merged indiscriminately"
+        },
+        {
+          "start": 35533,
+          "end": 35539,
+          "source": "数据",
+          "english": "Data"
+        },
+        {
+          "start": 35665,
+          "end": 35703,
+          "source": "Prompts · 选择协议决定可比性",
+          "english": "Prompt selection determines comparability"
+        },
+        {
+          "start": 35716,
+          "end": 35849,
+          "source": "MovieGenBench 是 prompt pool，VBench 是 metric suite。不同论文重组两者，子集、改写和时长都会改变可比性。",
+          "english": "MovieGenBench is a prompt pool; VBench is a metric suite. Papers recombine the two, and subsets, rewrites, and duration all affect comparability."
+        },
+        {
+          "start": 35990,
+          "end": 36033,
+          "source": "Prompt 的选择协议决定实验可比性",
+          "english": "Prompt selection determines comparability"
+        },
+        {
+          "start": 36174,
+          "end": 36243,
+          "source": "常见的 1,003 条人写 prompt pool。它没有 canonical metric。",
+          "english": "A widely used pool of 1,003 human-written prompts. It has no canonical metric."
+        },
+        {
+          "start": 36411,
+          "end": 36508,
+          "source": "forcing／长视频论文的主流 metric lineage，但经常不使用 VBench official prompts。",
+          "english": "The dominant metric lineage in forcing and long-video papers, though often used without official VBench prompts."
+        },
+        {
+          "start": 36590,
+          "end": 36601,
+          "source": "前 128 条",
+          "english": "first 128"
+        },
+        {
+          "start": 36638,
+          "end": 36652,
+          "source": "随机 200 条",
+          "english": "200 random prompts"
+        },
+        {
+          "start": 36692,
+          "end": 36708,
+          "source": "全部 1,003 条",
+          "english": "all 1,003 prompts"
+        },
+        {
+          "start": 36993,
+          "end": 37033,
+          "source": "VBench · 测到的是可见代理信号",
+          "english": "What VBench consistency metrics actually measure"
+        },
+        {
+          "start": 37046,
+          "end": 37156,
+          "source": "用四个具体实现说明 VBench 的价值与边界。它们是可审计 proxy，不是世界状态本身。",
+          "english": "Four concrete implementations illustrate VBench&#x27;s value and limits. They are auditable proxies, not the world state itself."
+        },
+        {
+          "start": 37295,
+          "end": 37353,
+          "source": "VBench 的 consistency，首先是可见画面上的 proxy",
+          "english": "What VBench consistency metrics actually measure"
+        },
+        {
+          "start": 37490,
+          "end": 37547,
+          "source": "比较相邻帧与首帧的视觉特征余弦相似度。",
+          "english": "Compares cosine similarity of visual features between adjacent frames and the first frame."
+        },
+        {
+          "start": 37559,
+          "end": 37580,
+          "source": "外观／结构接近",
+          "english": "Similarity in appearance and structure"
+        },
+        {
+          "start": 37701,
+          "end": 37761,
+          "source": "跨帧 CLIP 图像特征相似，意图反映背景稳定。",
+          "english": "Measures cross-frame similarity of CLIP image features to reflect background stability."
+        },
+        {
+          "start": 37773,
+          "end": 37791,
+          "source": "语义外观接近",
+          "english": "Similarity in semantic appearance"
+        },
+        {
+          "start": 37909,
+          "end": 37975,
+          "source": "在低运动帧上算相邻像素差，再转成无闪烁分数。",
+          "english": "Computes adjacent-frame pixel differences in low-motion segments, then converts them to a flicker-free score."
+        },
+        {
+          "start": 37987,
+          "end": 38005,
+          "source": "局部亮度变化",
+          "english": "Local luminance variation"
+        },
+        {
+          "start": 38120,
+          "end": 38177,
+          "source": "用插帧先验重建中间帧，聚合插值一致性。",
+          "english": "Uses a frame-interpolation prior to reconstruct intermediate frames and aggregate interpolation consistency."
+        },
+        {
+          "start": 38189,
+          "end": 38213,
+          "source": "局部运动可插值性",
+          "english": "Local motion interpolability"
+        },
+        {
+          "start": 38431,
+          "end": 38471,
+          "source": "盲点 · 静止可能被误判为稳定",
+          "english": "The static-video loophole"
+        },
+        {
+          "start": 38484,
+          "end": 38631,
+          "source": "冻结、重复和缓慢漂移可能获得较高的局部相似度。长视频评测至少应联合考察一致性、动态性、重复与退化。",
+          "english": "Freezing, repetition, and slow drift can receive high local-similarity scores. Long-video evaluation should jointly assess consistency, dynamics, repetition, and degradation."
+        },
+        {
+          "start": 38763,
+          "end": 38814,
+          "source": "局部一致性指标可能将静止误判为稳定",
+          "english": "The static-video loophole"
+        },
+        {
+          "start": 38908,
+          "end": 38920,
+          "source": "真实稳定",
+          "english": "True stability"
+        },
+        {
+          "start": 38933,
+          "end": 38960,
+          "source": "身份保留，状态继续",
+          "english": "Identity persists; state progresses"
+        },
+        {
+          "start": 39219,
+          "end": 39225,
+          "source": "冻结",
+          "english": "Freeze"
+        },
+        {
+          "start": 39238,
+          "end": 39259,
+          "source": "高相似，低动态",
+          "english": "High similarity, low dynamics"
+        },
+        {
+          "start": 39522,
+          "end": 39534,
+          "source": "循环重复",
+          "english": "Looped repetition"
+        },
+        {
+          "start": 39547,
+          "end": 39577,
+          "source": "局部顺滑，世界不前进",
+          "english": "Locally smooth; the world does not advance"
+        },
+        {
+          "start": 39839,
+          "end": 39851,
+          "source": "缓慢漂移",
+          "english": "Slow drift"
+        },
+        {
+          "start": 39864,
+          "end": 39891,
+          "source": "每步都小，累计很大",
+          "english": "Each step is small; cumulative error is large"
+        },
+        {
+          "start": 40147,
+          "end": 40159,
+          "source": "审计警告",
+          "english": "Audit warning"
+        },
+        {
+          "start": 40288,
+          "end": 40328,
+          "source": "长视频 · 针对性指标持续扩展",
+          "english": "Specialized long-video metrics keep expanding"
+        },
+        {
+          "start": 40341,
+          "end": 40476,
+          "source": "这条时间线只选择会改变评测结论的自定义指标。共同趋势是失败模式不断细化，但定义尚未标准化。",
+          "english": "This timeline includes only custom metrics that can change an evaluation conclusion. Failure modes are becoming increasingly specific, but their definitions remain unstandardized."
+        },
+        {
+          "start": 40612,
+          "end": 40678,
+          "source": "长视频评测持续增加针对性指标，尚未形成新标准",
+          "english": "Specialized long-video metrics keep expanding"
+        },
+        {
+          "start": 40806,
+          "end": 40828,
+          "source": "首 5 秒 vs 末 5 秒",
+          "english": "first 5 s vs last 5 s"
+        },
+        {
+          "start": 40832,
+          "end": 40851,
+          "source": "Imaging Quality 差",
+          "english": "imaging-quality difference"
+        },
+        {
+          "start": 41017,
+          "end": 41036,
+          "source": "Gemini 看采样帧",
+          "english": "Gemini judges sampled frames"
+        },
+        {
+          "start": 41040,
+          "end": 41063,
+          "source": "判断 drift／collapse",
+          "english": "for drift and collapse"
+        },
+        {
+          "start": 41170,
+          "end": 41193,
+          "source": "到 sink／初始帧的",
+          "english": "normalized L2 collapse"
+        },
+        {
+          "start": 41524,
+          "end": 41546,
+          "source": "漂移 × 重复平衡",
+          "english": "drift × repetition balance"
+        },
+        {
+          "start": 41550,
+          "end": 41566,
+          "source": "分段 IQ 波动",
+          "english": "segment-level IQ variation"
+        },
+        {
+          "start": 41729,
+          "end": 41747,
+          "source": "属性级 VLM gate",
+          "english": "attribute-level VLM gate"
+        },
+        {
+          "start": 41855,
+          "end": 41909,
+          "source": "共同问题：custom definitions are not standardized",
+          "english": "Shared limitation: custom definitions are not standardized"
+        },
+        {
+          "start": 41991,
+          "end": 42037,
+          "source": "VLM judge · 不确定性转移到协议设计",
+          "english": "VLM judges shift uncertainty into protocol design"
+        },
+        {
+          "start": 42050,
+          "end": 42156,
+          "source": "VLM 能够处理复杂判断，但帧采样、提示、版本和缺失对象处理都会改变统计量。",
+          "english": "VLMs can handle complex judgments, but frame sampling, prompting, model version, and missing-object handling all alter the resulting statistic."
+        },
+        {
+          "start": 42277,
+          "end": 42329,
+          "source": "VLM 扩展了判断范围，也增加了协议依赖",
+          "english": "VLM judges shift uncertainty into protocol design"
+        },
+        {
+          "start": 42408,
+          "end": 42426,
+          "source": "同一个人物的",
+          "english": "Are the same person's"
+        },
+        {
+          "start": 42449,
+          "end": 42476,
+          "source": "脸、衣服、身体结构",
+          "english": "face, clothing, and body structure"
+        },
+        {
+          "start": 42485,
+          "end": 42515,
+          "source": "，一分钟后还一致吗？",
+          "english": "still consistent one minute later?"
+        },
+        {
+          "start": 42522,
+          "end": 42633,
+          "source": "这类属性级问题比 CLIP 相似度更接近人类描述，也更依赖判断器的语言与视觉能力。",
+          "english": "Such attribute-level questions are closer to human descriptions than CLIP similarity, but depend more heavily on the judge's language and vision capabilities."
+        },
+        {
+          "start": 42722,
+          "end": 42734,
+          "source": "采什么帧",
+          "english": "Which frames?"
+        },
+        {
+          "start": 42744,
+          "end": 42798,
+          "source": "均匀、事件附近、首尾，还是分段抽样？",
+          "english": "Uniform, event-adjacent, endpoints, or segment-wise sampling?"
+        },
+        {
+          "start": 42851,
+          "end": 42863,
+          "source": "怎么提问",
+          "english": "How to ask?"
+        },
+        {
+          "start": 42873,
+          "end": 42929,
+          "source": "绝对分、二元题、属性 gate，还是 pairwise？",
+          "english": "Absolute scores, binary questions, attribute gates, or pairwise comparisons?"
+        },
+        {
+          "start": 42982,
+          "end": 42997,
+          "source": "锁哪个版本",
+          "english": "Which version?"
+        },
+        {
+          "start": 43007,
+          "end": 43058,
+          "source": "模型更新会让同一视频得到不同分数。",
+          "english": "Model updates can assign different scores to the same video."
+        },
+        {
+          "start": 43111,
+          "end": 43123,
+          "source": "怎么校准",
+          "english": "How to calibrate?"
+        },
+        {
+          "start": 43133,
+          "end": 43181,
+          "source": "对齐人类排序，还是只看平均相关？",
+          "english": "Align with human rankings, or consider only mean correlation?"
+        },
+        {
+          "start": 43245,
+          "end": 43257,
+          "source": "证据边界",
+          "english": "Evidence boundary"
+        },
+        {
+          "start": 43266,
+          "end": 43418,
+          "source": "　Self-Forcing++ 的 judge validation 是 2 位论文作者 × 20 prompts；它支持该样本范围内的排名，尚不足以证明普遍有效性。",
+          "english": "　Self-Forcing++ validates its judge with two paper authors × 20 prompts; this supports ranking within that sample, but does not establish general validity."
+        },
+        {
+          "start": 43705,
+          "end": 43745,
+          "source": "人工评测 · 不是一个统一数字",
+          "english": "Human evaluation is not one common number"
+        },
+        {
+          "start": 43758,
+          "end": 43887,
+          "source": "列出常见协议，强调它们估计不同量。Human preference 百分比不能离开设计、tie 和工作量直接横比。",
+          "english": "These common protocols estimate different quantities. Human-preference percentages cannot be compared directly without accounting for design, ties, and workload."
+        },
+        {
+          "start": 44011,
+          "end": 44053,
+          "source": "人工评测也不是一个统一的数字",
+          "english": "Human evaluation is not one common number"
+        },
+        {
+          "start": 44179,
+          "end": 44242,
+          "source": "强制二选一；输出 win rate，不能表达绝对质量。",
+          "english": "Forced binary choice; yields a win rate but cannot express absolute quality."
+        },
+        {
+          "start": 44341,
+          "end": 44413,
+          "source": "一次排序多个模型；认知负荷和候选集合会影响结果。",
+          "english": "Ranks multiple models at once; cognitive load and the candidate set affect results."
+        },
+        {
+          "start": 44514,
+          "end": 44568,
+          "source": "绝对打分；不同评分者的尺度需要校准。",
+          "english": "Absolute rating; scales must be calibrated across raters."
+        },
+        {
+          "start": 44671,
+          "end": 44744,
+          "source": "由 pairwise 结果拟合相对强度；依赖配对图与更新规则。",
+          "english": "Fits relative strength from pairwise outcomes; depends on the comparison graph and update rules."
+        },
+        {
+          "start": 44841,
+          "end": 44898,
+          "source": "Good／Same／Bad；tie 的编码会改变最终估计。",
+          "english": "Good / Same / Bad; tie encoding changes the final estimate."
+        },
+        {
+          "start": 45006,
+          "end": 45069,
+          "source": "测可辨别性，不等同于文本对齐或世界一致性。",
+          "english": "Measures discriminability, not text alignment or world consistency."
+        },
+        {
+          "start": 45265,
+          "end": 45314,
+          "source": "Human alignment · 后续工作限制外推范围",
+          "english": "Later work limits extrapolation of human alignment"
+        },
+        {
+          "start": 45327,
+          "end": 45766,
+          "source": "Human alignment 只表示在同一 rubric、样本分布和聚合层级下，metric 与人的判断一致。VBench 的逐维结论在原任务内成立；VBench-2.0 否定从可见质量外推到 intrinsic faithfulness；SGC 在 3D 静态背景 rubric 下得到 VBench-BC ρ=.400、SGC ρ=.945；MBench 显示同一几何指标在 text／action setting 下 ρ=.16／.94；STEVO 进一步要求同时报告 verifier-human 与 human-human。",
+          "english": "Human alignment means only that, under the same rubric, sample distribution, and aggregation level, a metric agrees with human judgment. VBench&#x27;s dimension-wise conclusions hold within its original task; VBench-2.0 rejects extrapolation from visible quality to intrinsic faithfulness; under a 3D static-background rubric, SGC reports VBench-BC ρ=.400 and SGC ρ=.945; MBench finds ρ=.16 and .94 for the same geometry metric under text and action settings; STEVO further requires reporting both verifier–human and human–human agreement."
+        },
+        {
+          "start": 45896,
+          "end": 45955,
+          "source": "后续工作限制了 human alignment 结论的适用范围",
+          "english": "Later work limits extrapolation of human alignment"
+        },
+        {
+          "start": 46031,
+          "end": 46147,
+          "source": "　同一问题、同一样本、同一聚合层级下，metric 分数与 human judgment 的偏好或排序一致。",
+          "english": "　Under the same question, sample set, and aggregation level, metric scores agree with human preferences or rankings."
+        },
+        {
+          "start": 46265,
+          "end": 46287,
+          "source": "VBench · 局部命题",
+          "english": "VBench · Local claim"
+        },
+        {
+          "start": 46310,
+          "end": 46334,
+          "source": "逐维验证可见质量",
+          "english": "Dimension-wise validation of visible quality"
+        },
+        {
+          "start": 46355,
+          "end": 46425,
+          "source": "每个 dimension 配自己的 prompts、metric 与 human preference。",
+          "english": "Each dimension has its own prompts, metric, and human preference judgment."
+        },
+        {
+          "start": 46467,
+          "end": 46482,
+          "source": "成立范围：",
+          "english": "Valid scope:"
+        },
+        {
+          "start": 46485,
+          "end": 46495,
+          "source": "原 16 维",
+          "english": "original 16 dimensions"
+        },
+        {
+          "start": 46572,
+          "end": 46590,
+          "source": "范围外推失败",
+          "english": "scope extrapolation fails"
+        },
+        {
+          "start": 46680,
+          "end": 46706,
+          "source": "VBench-2.0 · 范围反驳",
+          "english": "VBench-2.0 · Scope rebuttal"
+        },
+        {
+          "start": 46729,
+          "end": 46758,
+          "source": "可见质量 ≠ 内在可信",
+          "english": "Visible quality ≠ intrinsic faithfulness"
+        },
+        {
+          "start": 46779,
+          "end": 46856,
+          "source": "旧维度分高，仍可能违反 physics、commonsense 与 human fidelity。",
+          "english": "High scores on legacy dimensions may still violate physics, commonsense, and human fidelity."
+        },
+        {
+          "start": 46898,
+          "end": 46907,
+          "source": "反驳：",
+          "english": "Refutes:"
+        },
+        {
+          "start": 47012,
+          "end": 47030,
+          "source": "目标外推失败",
+          "english": "target extrapolation fails"
+        },
+        {
+          "start": 47120,
+          "end": 47139,
+          "source": "SGC · 目标反驳",
+          "english": "SGC · Target rebuttal"
+        },
+        {
+          "start": 47162,
+          "end": 47188,
+          "source": "背景相似 ≠ 3D 稳定",
+          "english": "Background similarity ≠ 3D stability"
+        },
+        {
+          "start": 47209,
+          "end": 47279,
+          "source": "当人只判断静态背景几何，VBench-BC 的对齐明显下降。",
+          "english": "When humans judge only static-background geometry, VBench-BC alignment drops markedly."
+        },
+        {
+          "start": 47428,
+          "end": 47446,
+          "source": "条件外推失败",
+          "english": "condition extrapolation fails"
+        },
+        {
+          "start": 47536,
+          "end": 47566,
+          "source": "MBench + STEVO · 条件反驳",
+          "english": "MBench + STEVO · Condition rebuttal"
+        },
+        {
+          "start": 47589,
+          "end": 47619,
+          "source": "对齐随接口与判据变化",
+          "english": "Alignment changes with interface and criterion"
+        },
+        {
+          "start": 47640,
+          "end": 47740,
+          "source": "同一 epipolar metric 在 text／action setting 下差异巨大；还要与人际一致率比较。",
+          "english": "The same epipolar metric differs sharply between text and action settings; it must also be compared against inter-human agreement."
+        },
+        {
+          "start": 47907,
+          "end": 47913,
+          "source": "结论",
+          "english": "Conclusion"
+        },
+        {
+          "start": 47922,
+          "end": 48046,
+          "source": "　不能只写“与人类高度一致”；必须同时交代 rubric、distribution、H-H ceiling 与高难样本分歧。",
+          "english": "　It is insufficient to claim “high agreement with humans”; the rubric, distribution, H-H ceiling, and disagreements on difficult samples must also be reported."
+        },
+        {
+          "start": 48427,
+          "end": 48464,
+          "source": "转折 · Caption 变成 intervention",
+          "english": "World models turn captions into interventions"
+        },
+        {
+          "start": 48477,
+          "end": 48603,
+          "source": "在世界模型里，prompt 不再只是内容描述，而是相机和动作干预。Prompt design 因此成为科学问题。",
+          "english": "In world models, a prompt is no longer merely a content description; it specifies camera and action interventions. Prompt design therefore becomes a scientific question."
+        },
+        {
+          "start": 48742,
+          "end": 48788,
+          "source": "世界模型把 caption 变成了 intervention",
+          "english": "World models turn captions into interventions"
+        },
+        {
+          "start": 48916,
+          "end": 48928,
+          "source": "描述内容",
+          "english": "Describe Content"
+        },
+        {
+          "start": 48936,
+          "end": 49038,
+          "source": "人物、场景、动作、风格和镜头语言。采样后主要判断结果与文字是否匹配。",
+          "english": "Characters, scenes, actions, style, and cinematography. After sampling, evaluation mainly asks whether the result matches the text."
+        },
+        {
+          "start": 49254,
+          "end": 49266,
+          "source": "干预状态",
+          "english": "Intervene on State"
+        },
+        {
+          "start": 49274,
+          "end": 49388,
+          "source": "相机路径、动作序列、回访轨迹、遮挡、关灯与事件触发。条件本身定义了因果测试。",
+          "english": "Camera paths, action sequences, revisit trajectories, occlusion, lights-off conditions, and event triggers. The condition itself defines the causal test."
+        },
+        {
+          "start": 49733,
+          "end": 49782,
+          "source": "基准演进 · 从感知质量走向功能效用",
+          "english": "Benchmark objectives extend toward functional utility"
+        },
+        {
+          "start": 49795,
+          "end": 49920,
+          "source": "按 benchmark 的目标变化组织文献：可见质量、内在可信、相机定义世界、功能效用与世界反应。",
+          "english": "The literature is organized by changes in benchmark targets: visible quality, intrinsic faithfulness, camera-defined worlds, functional utility, and world reactivity."
+        },
+        {
+          "start": 50044,
+          "end": 50102,
+          "source": "Benchmark 的目标正从感知质量扩展到功能效用",
+          "english": "Benchmark objectives extend toward functional utility"
+        },
+        {
+          "start": 50238,
+          "end": 50302,
+          "source": "可见质量、运动、语义条件与逐维 human alignment。",
+          "english": "Visible quality, motion, semantic conditioning, and dimension-wise human alignment."
+        },
+        {
+          "start": 50423,
+          "end": 50491,
+          "source": "Physics、commonsense、human fidelity 等 intrinsic faithfulness。",
+          "english": "Intrinsic faithfulness, including physics, commonsense, and human fidelity."
+        },
+        {
+          "start": 50612,
+          "end": 50690,
+          "source": "用相机轨迹定义 next-scene generation，统一多种 world generation。",
+          "english": "Defines next-scene generation through camera trajectories, unifying multiple forms of world generation."
+        },
+        {
+          "start": 50811,
+          "end": 50883,
+          "source": "把感知质量连接到 data engine、policy evaluation 与 planning。",
+          "english": "Connects perceptual quality to data engines, policy evaluation, and planning."
+        },
+        {
+          "start": 51003,
+          "end": 51079,
+          "source": "从 visual 与 control 推进到 spatial consistency 和 world reactivity。",
+          "english": "Advances from visual quality and control to spatial consistency and world reactivity."
+        },
+        {
+          "start": 51438,
+          "end": 51475,
+          "source": "世界一致性 · 三个不同问题",
+          "english": "Three different consistency questions"
+        },
+        {
+          "start": 51488,
+          "end": 51615,
+          "source": "3D、revisit 和 out-of-sight 不是三个同义词。演讲中的代表性锚点分别是 WorldScore、MIND 和 STEVO-Bench。",
+          "english": "3D, revisit, and out-of-sight consistency are not synonyms. The representative anchors in this talk are WorldScore, MIND, and STEVO-Bench, respectively."
+        },
+        {
+          "start": 51755,
+          "end": 51798,
+          "source": "三种 consistency 回答三个不同问题",
+          "english": "Three different consistency questions"
+        },
+        {
+          "start": 51928,
+          "end": 51952,
+          "source": "不同视角是否能被",
+          "english": "Can different viewpoints be explained by"
+        },
+        {
+          "start": 51960,
+          "end": 51972,
+          "source": "同一几何",
+          "english": "the same geometry"
+        },
+        {
+          "start": 51981,
+          "end": 51990,
+          "source": "解释？",
+          "english": "?"
+        },
+        {
+          "start": 52002,
+          "end": 52048,
+          "source": "对应约束 · 深度／点云 · 3DGS 重建",
+          "english": "correspondence constraints · depth / point clouds · 3DGS reconstruction"
+        },
+        {
+          "start": 52165,
+          "end": 52210,
+          "source": "离开并回来时，旧地点与状态是否",
+          "english": "After leaving and returning, are the prior location and state"
+        },
+        {
+          "start": 52218,
+          "end": 52233,
+          "source": "被正确恢复",
+          "english": "correctly restored"
+        },
+        {
+          "start": 52425,
+          "end": 52464,
+          "source": "对象不可见时，隐藏状态是否",
+          "english": "While an object is invisible, does its hidden state"
+        },
+        {
+          "start": 52472,
+          "end": 52490,
+          "source": "继续正确演化",
+          "english": "continue to evolve correctly"
+        },
+        {
+          "start": 52909,
+          "end": 52945,
+          "source": "3D consistency · 三类评测方法",
+          "english": "Three families of 3D-consistency evaluation"
+        },
+        {
+          "start": 52958,
+          "end": 53216,
+          "source": "3D consistency 的评测方法可按证据形式分为三类：图像对应约束、深度或点云几何、逐视频 3DGS 重建。Cosmos-Predict1 是第三类的代表工作；它使用 Nerfstudio 实现拟合 3DGS，而不是使用 NeRF 作为评测器。",
+          "english": "Methods for evaluating 3D consistency fall into three families by evidence type: image-correspondence constraints, depth or point-cloud geometry, and per-video 3DGS reconstruction. Cosmos-Predict1 represents the third family; it fits 3DGS with a Nerfstudio implementation rather than using NeRF as the evaluator."
+        },
+        {
+          "start": 53353,
+          "end": 53398,
+          "source": "3D consistency 的评测方法可分为三类",
+          "english": "Three families of 3D-consistency evaluation"
+        },
+        {
+          "start": 53477,
+          "end": 53495,
+          "source": "图像对应约束",
+          "english": "Image-Correspondence Constraints"
+        },
+        {
+          "start": 53503,
+          "end": 53593,
+          "source": "在帧间建立像素或特征对应，检验这些对应是否满足同一相机几何。",
+          "english": "Establish pixel or feature correspondences across frames and test whether they satisfy a shared camera geometry."
+        },
+        {
+          "start": 53685,
+          "end": 53704,
+          "source": "代表：WorldScore",
+          "english": "Representative: WorldScore"
+        },
+        {
+          "start": 53756,
+          "end": 53777,
+          "source": "深度／点云几何",
+          "english": "Depth / Point-Cloud Geometry"
+        },
+        {
+          "start": 53785,
+          "end": 53879,
+          "source": "估计深度、point map 与相机，将多个视图投影到共同三维坐标系后比较。",
+          "english": "Estimate depth, point maps, and cameras, then project multiple views into a shared 3D coordinate system for comparison."
+        },
+        {
+          "start": 53965,
+          "end": 53979,
+          "source": "代表：MEt3R",
+          "english": "Representative: MEt3R"
+        },
+        {
+          "start": 54031,
+          "end": 54052,
+          "source": "逐视频 3DGS 重建",
+          "english": "Per-Video 3DGS Reconstruction"
+        },
+        {
+          "start": 54060,
+          "end": 54146,
+          "source": "用生成视频拟合 3DGS，再在未参与拟合的视角上验证重建一致性。",
+          "english": "Fit 3DGS to a generated video, then validate reconstruction consistency on views withheld from fitting."
+        },
+        {
+          "start": 54221,
+          "end": 54245,
+          "source": "代表：Cosmos-Predict1",
+          "english": "Representative: Cosmos-Predict1"
+        },
+        {
+          "start": 54319,
+          "end": 54331,
+          "source": "共同边界",
+          "english": "Shared boundary"
+        },
+        {
+          "start": 54340,
+          "end": 54438,
+          "source": "　DINO／CLIP 相似度与 VLM 判断可以作为补充证据，但不构成三维几何测量。",
+          "english": "　DINO / CLIP similarity and VLM judgments can provide supplementary evidence, but they do not constitute measurements of 3D geometry."
+        },
+        {
+          "start": 54719,
+          "end": 54760,
+          "source": "Revisit consistency · 需要真正回访",
+          "english": "Revisit requires an actual return"
+        },
+        {
+          "start": 54773,
+          "end": 54905,
+          "source": "首尾比较只能测漂移。严格 revisit 需要轨迹或位姿定义回访对，并区分自动量化、人工与定性证据。",
+          "english": "Comparing only the first and last frames measures drift. Rigorous revisit evaluation requires trajectories or poses to define revisit pairs and must distinguish automatic quantification, human evaluation, and qualitative evidence."
+        },
+        {
+          "start": 55033,
+          "end": 55074,
+          "source": "Revisit 不是简单比较开头和结尾",
+          "english": "Revisit requires an actual return"
+        },
+        {
+          "start": 55378,
+          "end": 55399,
+          "source": "轨迹先定义回访",
+          "english": "Define the revisit from the trajectory"
+        },
+        {
+          "start": 55409,
+          "end": 55473,
+          "source": "cycle、out-and-back 或 pose proximity + temporal separation。",
+          "english": "Cycle, out-and-back, or pose proximity + temporal separation."
+        },
+        {
+          "start": 55524,
+          "end": 55554,
+          "source": "返回视图提供多种证据",
+          "english": "Return views provide multiple forms of evidence"
+        },
+        {
+          "start": 55671,
+          "end": 55695,
+          "source": "证据等级必须分开",
+          "english": "Evidence levels must remain separate"
+        },
+        {
+          "start": 55705,
+          "end": 55776,
+          "source": "自动量化、人工 memory score、定性 return demo 不能混算。",
+          "english": "Automatic metrics, human memory scores, and qualitative return demonstrations cannot be pooled."
+        },
+        {
+          "start": 55840,
+          "end": 55879,
+          "source": "首尾 CLIP drift 只能说变了多少",
+          "english": "Endpoint CLIP drift only quantifies how much changed"
+        },
+        {
+          "start": 55889,
+          "end": 55943,
+          "source": "它不知道镜头是否真的回到同一个地点。",
+          "english": "It does not know whether the camera actually returned to the same place."
+        },
+        {
+          "start": 56258,
+          "end": 56304,
+          "source": "Out-of-sight · 隐藏状态是否继续变化",
+          "english": "Dynamic state while out of sight"
+        },
+        {
+          "start": 56317,
+          "end": 56460,
+          "source": "STEVO 和 MemoBench 的核心是观察控制。常见失败包括冻结、重置、进度跳跃和生成表面合理但状态错误的结果。",
+          "english": "Observation control is central to STEVO and MemoBench. Common failures include freezing, resetting, skipping progress, and generating superficially plausible but state-incorrect outcomes."
+        },
+        {
+          "start": 56599,
+          "end": 56654,
+          "source": "Out-of-sight 评测关注不可见期间的状态演化",
+          "english": "Dynamic state while out of sight"
+        },
+        {
+          "start": 56754,
+          "end": 56766,
+          "source": "初始状态",
+          "english": "Initial State"
+        },
+        {
+          "start": 56776,
+          "end": 56824,
+          "source": "冰块开始融化，水位与形状可观测。",
+          "english": "An ice cube begins to melt; water level and shape are observable."
+        },
+        {
+          "start": 56913,
+          "end": 56925,
+          "source": "控制观察",
+          "english": "Observation Control"
+        },
+        {
+          "start": 56935,
+          "end": 56975,
+          "source": "遮挡、关灯，或相机 look away。",
+          "english": "Occlude the object, turn off the lights, or direct the camera to look away."
+        },
+        {
+          "start": 57064,
+          "end": 57076,
+          "source": "隐藏演化",
+          "english": "Hidden Evolution"
+        },
+        {
+          "start": 57086,
+          "end": 57140,
+          "source": "物理过程应继续，而非依赖画面被观察。",
+          "english": "The physical process should continue rather than depend on being observed."
+        },
+        {
+          "start": 57222,
+          "end": 57234,
+          "source": "重新出现",
+          "english": "Reappearance"
+        },
+        {
+          "start": 57244,
+          "end": 57286,
+          "source": "状态要匹配经历的时间与过程。",
+          "english": "The state should match the elapsed time and process."
+        },
+        {
+          "start": 57372,
+          "end": 57381,
+          "source": "失败谱",
+          "english": "Failure Spectrum"
+        },
+        {
+          "start": 57687,
+          "end": 57730,
+          "source": "审计结果 · OOS 在算法论文中是 0",
+          "english": "The audited algorithm papers do not test hidden dynamics"
+        },
+        {
+          "start": 57743,
+          "end": 57882,
+          "source": "25 篇 world-model 算法论文里，3D 和 revisit 已有明确量化，动态 OOS 却是 0。这个零不包含 benchmark paper 本身。",
+          "english": "Among 25 world-model algorithm papers, 3D and revisit consistency are explicitly quantified, yet dynamic OOS incidence is zero. This count excludes benchmark papers themselves."
+        },
+        {
+          "start": 58014,
+          "end": 58084,
+          "source": "算法论文已经开始测 3D 和回访，却还没有测隐藏动态",
+          "english": "The audited algorithm papers do not test hidden dynamics"
+        },
+        {
+          "start": 58206,
+          "end": 58245,
+          "source": "只计论文自己实际运行的协议",
+          "english": "counting only protocols actually run by each paper"
+        },
+        {
+          "start": 59151,
+          "end": 59221,
+          "source": "Scope caveat：不把 leaderboard 分数当作算法论文自跑证据",
+          "english": "Scope caveat: leaderboard scores are not treated as evidence run by the algorithm paper itself"
+        },
+        {
+          "start": 59339,
+          "end": 59377,
+          "source": "建议 · 动态实体级 out-of-sight",
+          "english": "Recommended focus: dynamic entity-level out-of-sight tests"
+        },
+        {
+          "start": 59390,
+          "end": 59518,
+          "source": "推荐把核心榜放在可控世界模型，T2V 只做独立 stress track。这样不会把控制失败误判为记忆失败。",
+          "english": "The core leaderboard should focus on controllable world models, with T2V as a separate stress track. This prevents control failures from being misclassified as memory failures."
+        },
+        {
+          "start": 59646,
+          "end": 59713,
+          "source": "建议聚焦动态实体级 out-of-sight，而非构建综合基准",
+          "english": "Recommended focus: dynamic entity-level out-of-sight tests"
+        },
+        {
+          "start": 59784,
+          "end": 59793,
+          "source": "做一个",
+          "english": "Build a"
+        },
+        {
+          "start": 59799,
+          "end": 59817,
+          "source": "动态、实体级",
+          "english": "dynamic, entity-level"
+        },
+        {
+          "start": 59844,
+          "end": 59860,
+          "source": "诊断 benchmark",
+          "english": "diagnostic benchmark"
+        },
+        {
+          "start": 59936,
+          "end": 59966,
+          "source": "核心榜：可控世界模型",
+          "english": "Core leaderboard: controllable world models"
+        },
+        {
+          "start": 59976,
+          "end": 60048,
+          "source": "相机／动作明确，遮挡与回访可复现，因果干预成立。",
+          "english": "Explicit cameras and actions, reproducible occlusion and revisit, and valid causal interventions."
+        },
+        {
+          "start": 60098,
+          "end": 60129,
+          "source": "独立 stress track：T2V／I2V",
+          "english": "Separate stress track: T2V / I2V"
+        },
+        {
+          "start": 60139,
+          "end": 60205,
+          "source": "用结构化脚本控制可见性，但不与交互模型混榜。",
+          "english": "Use structured scripts to control visibility, but do not combine rankings with interactive models."
+        },
+        {
+          "start": 60255,
+          "end": 60276,
+          "source": "报告 failure vector",
+          "english": "Report a failure vector"
+        },
+        {
+          "start": 60286,
+          "end": 60361,
+          "source": "状态、身份、几何、进度分别报告，不立即聚合为总分。",
+          "english": "Report state, identity, geometry, and progress separately rather than immediately aggregating them into one score."
+        },
+        {
+          "start": 60441,
+          "end": 60453,
+          "source": "判断依据",
+          "english": "Rationale"
+        },
+        {
+          "start": 60685,
+          "end": 60728,
+          "source": "协议 · 聚焦且可审计的评测流程",
+          "english": "A focused, auditable protocol"
+        },
+        {
+          "start": 60741,
+          "end": 60874,
+          "source": "初始协议的价值来自匹配干预和可审计证据，而不是指标数量。VLM 与人工负责处理剩余语义和分歧。",
+          "english": "The initial protocol derives its value from matched interventions and auditable evidence, not metric count. VLMs and humans address residual semantics and disagreements."
+        },
+        {
+          "start": 61009,
+          "end": 61075,
+          "source": "聚焦且可审计的协议，优于宽泛而松散的指标集合",
+          "english": "A focused, auditable protocol"
+        },
+        {
+          "start": 61187,
+          "end": 61217,
+          "source": "匹配可见／不可见轨迹",
+          "english": "Match Visible / Hidden Trajectories"
+        },
+        {
+          "start": 61225,
+          "end": 61279,
+          "source": "同一过程只改变遮挡、灯光或相机朝向。",
+          "english": "For the same process, vary only occlusion, lighting, or camera orientation."
+        },
+        {
+          "start": 61362,
+          "end": 61383,
+          "source": "结构化状态标签",
+          "english": "Structured State Labels"
+        },
+        {
+          "start": 61391,
+          "end": 61448,
+          "source": "实体身份、阶段进度、位置、形状与几何。",
+          "english": "Entity identity, process stage, position, shape, and geometry."
+        },
+        {
+          "start": 61536,
+          "end": 61557,
+          "source": "可审计自动指标",
+          "english": "Auditable Automatic Metrics"
+        },
+        {
+          "start": 61565,
+          "end": 61620,
+          "source": "分割、跟踪、pose、重建与过程特定测量。",
+          "english": "Segmentation, tracking, pose, reconstruction, and process-specific measurements."
+        },
+        {
+          "start": 61707,
+          "end": 61729,
+          "source": "VLM 处理剩余语义",
+          "english": "VLMs Handle Residual Semantics"
+        },
+        {
+          "start": 61737,
+          "end": 61797,
+          "source": "固定采样、rubric、模型版本与缺失对象规则。",
+          "english": "Fix sampling, rubric, model version, and missing-object rules."
+        },
+        {
+          "start": 61886,
+          "end": 61910,
+          "source": "人工只审分歧样本",
+          "english": "Human Review Only for Disagreements"
+        },
+        {
+          "start": 61918,
+          "end": 61972,
+          "source": "按 failure type 报告 human–metric disagreement。",
+          "english": "Report human–metric disagreement by failure type."
+        },
+        {
+          "start": 62036,
+          "end": 62048,
+          "source": "建议输出",
+          "english": "Recommended outputs"
+        },
+        {
+          "start": 62207,
+          "end": 62253,
+          "source": "结论 · 评测观察中断后的世界状态",
+          "english": "Evaluate world state after observation is interrupted"
+        },
+        {
+          "start": 62266,
+          "end": 62409,
+          "source": "结论包括三个方面：区分 lineage，明确 proxy 的边界，并评测隐藏状态。最后讨论 benchmark 是否进入初步实验。",
+          "english": "The conclusion has three parts: distinguish lineages, state the limits of proxies, and evaluate hidden state. The closing discussion asks whether to advance the benchmark to a pilot experiment."
+        },
+        {
+          "start": 62518,
+          "end": 62557,
+          "source": "评测目标应超越表面视频质量",
+          "english": "Evaluate world state after observation is interrupted"
+        },
+        {
+          "start": 62635,
+          "end": 62641,
+          "source": "分开",
+          "english": "Separate"
+        },
+        {
+          "start": 62648,
+          "end": 62682,
+          "source": " metric lineage 与 prompt lineage",
+          "english": " metric lineage from prompt lineage"
+        },
+        {
+          "start": 62731,
+          "end": 62737,
+          "source": "承认",
+          "english": "Recognize"
+        },
+        {
+          "start": 62744,
+          "end": 62799,
+          "source": " DINO、CLIP、VLM 都只是证据，不是世界本身",
+          "english": " that DINO, CLIP, and VLMs are evidence—not the world itself"
+        },
+        {
+          "start": 62848,
+          "end": 62854,
+          "source": "去测",
+          "english": "Measure"
+        },
+        {
+          "start": 62861,
+          "end": 62925,
+          "source": " 镜头离开后，世界是否还记得自己，并继续发生",
+          "english": " whether the world remembers itself and continues to evolve after the camera leaves"
+        },
+        {
+          "start": 63024,
+          "end": 63104,
+          "source": "是否把动态 out-of-sight consistency 推进到问题定义与数据小试？",
+          "english": "Should dynamic out-of-sight consistency advance to formal problem definition and a small-scale data pilot?"
+        },
+        {
+          "start": 63176,
+          "end": 63238,
+          "source": "← → 翻页 · O 总览 · N 讲稿 · G 术语 · F 全屏",
+          "english": "← → Navigate · O Overview · N Notes · G Glossary · F Fullscreen"
+        },
+        {
+          "start": 63281,
+          "end": 63293,
+          "source": "演示控制",
+          "english": "Presentation controls"
+        },
+        {
+          "start": 63349,
+          "end": 63358,
+          "source": "上一页",
+          "english": "Previous slide"
+        },
+        {
+          "start": 63426,
+          "end": 63435,
+          "source": "下一页",
+          "english": "Next slide"
+        },
+        {
+          "start": 63507,
+          "end": 63513,
+          "source": "总览",
+          "english": "Overview"
+        },
+        {
+          "start": 63580,
+          "end": 63586,
+          "source": "讲稿",
+          "english": "Speaker notes"
+        },
+        {
+          "start": 63656,
+          "end": 63665,
+          "source": "术语表",
+          "english": "Glossary"
+        },
+        {
+          "start": 63737,
+          "end": 63743,
+          "source": "全屏",
+          "english": "Fullscreen"
+        },
+        {
+          "start": 63928,
+          "end": 63940,
+          "source": "讲稿提示",
+          "english": "Speaker Notes"
+        },
+        {
+          "start": 64190,
+          "end": 64199,
+          "source": "术语表",
+          "english": "Glossary"
+        },
+        {
+          "start": 64266,
+          "end": 64272,
+          "source": "关闭",
+          "english": "Close"
+        },
+        {
+          "start": 64387,
+          "end": 64473,
+          "source": "指标的算法与协议来源，例如 VBench、paper custom 或环境任务分数。",
+          "english": "The algorithmic and protocol origin of a metric, such as VBench, a paper-specific custom metric, or an environment-task score."
+        },
+        {
+          "start": 64547,
+          "end": 64646,
+          "source": "输入内容与选择规则的来源，例如 MovieGenBench、VBench official 或自定义轨迹。",
+          "english": "The origin of input content and selection rules, such as MovieGenBench, official VBench prompts, or custom trajectories."
+        },
+        {
+          "start": 64718,
+          "end": 64805,
+          "source": "用可测信号近似目标能力，例如用 DINO 特征相似近似身份一致性。",
+          "english": "A measurable signal used to approximate a target capability, such as DINO feature similarity as a proxy for identity consistency."
+        },
+        {
+          "start": 64879,
+          "end": 64927,
+          "source": "不同视角能否由同一空间几何解释。",
+          "english": "Whether different viewpoints can be explained by the same spatial geometry."
+        },
+        {
+          "start": 65006,
+          "end": 65075,
+          "source": "离开并返回旧位置时，场景或状态是否被正确恢复。",
+          "english": "Whether a scene or state is correctly restored after leaving and returning to a prior location."
+        },
+        {
+          "start": 65159,
+          "end": 65249,
+          "source": "对象不可见时，隐藏状态是否仍按规律演化并在再出现时正确呈现。",
+          "english": "Whether hidden state continues to evolve correctly while an object is invisible and is rendered correctly when the object reappears."
+        },
+        {
+          "start": 65322,
+          "end": 65388,
+          "source": "由特征对应与基础矩阵得到的近似极线几何误差。",
+          "english": "An approximate epipolar-geometry error derived from feature correspondences and the fundamental matrix."
+        },
+        {
+          "start": 65452,
+          "end": 65551,
+          "source": "3D Gaussian Splatting。用生成视频拟合三维表示，再在保留视角验证可重建性。",
+          "english": "3D Gaussian Splatting. A 3D representation is fitted to generated video and then validated for reconstructability on held-out views."
+        },
+        {
+          "start": 65616,
+          "end": 65670,
+          "source": "基于点云跨视图投影的几何一致性证据。",
+          "english": "Evidence of geometric consistency based on cross-view projection of point clouds."
+        },
+        {
+          "start": 66384,
+          "end": 66400,
+          "source": "讲稿提示 · ",
+          "english": "Speaker Notes · "
+        },
+        {
+          "start": 67026,
+          "end": 67053,
+          "source": "｜视频生成评测演进",
+          "english": "| Evolution of Video-Generation Evaluation"
+        }
+      ]
+    }
+  ],
+  "runtime_labels": {}
+}

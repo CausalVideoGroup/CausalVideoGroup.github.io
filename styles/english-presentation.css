@@ -1,0 +1,4 @@
+/* Keep each author's slide design; allow English words to wrap naturally. */
+html[lang="en"] .slide { hyphens: auto; }
+html[lang="en"] .slide :is(h1, h2, h3) { text-wrap: balance; }
+html[lang="en"] .slide :is(p, li, td, th) { overflow-wrap: break-word; }

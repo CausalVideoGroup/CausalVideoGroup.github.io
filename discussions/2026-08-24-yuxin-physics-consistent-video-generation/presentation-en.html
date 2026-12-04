@@ -1,78 +1,1820 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Physics-Consistent Video Generation: Who Teaches the Generator Physics? · English reading edition</title><meta name="description" content="English reading edition of all 29 slides from Yuxin Wang's 2026-08-24 presentation."><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/reading-edition.css"></head>
-<body><header class="site-header"><div class="nav-wrap"><a class="brand" href="../../">CausalVideoGroup</a><nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="presentation.html" hreflang="zh-CN">Oral</a><a href="summary.html">Summary</a><a href="references.html">References</a></nav></div></header>
-<main><header class="page-header"><p class="eyebrow">2026-08-24 · Yuxin Wang</p><h1>Physics-Consistent Video Generation: Who Teaches the Generator Physics?</h1><p class="lede">English reading edition · 29 slides</p><p>This companion provides an English reading of every slide, consolidating repeated explanatory notes. Original figures, equations, media, and source links are retained; figure labels keep their source language. Interactive glossaries, detailed speaker-note and evidence overlays, and appendix hover tables remain in the original Chinese presentation. This is a translated companion, not an author-supplied original.</p><p><a href="presentation.html">Open the unchanged original presentation</a> · <a href="../../docs/archive-audit.html">Source verification record</a></p></header><details class="reading-contents"><summary>Contents · all 29 slides</summary><ol><li><a href="#slide-1">Physics-consistent video generation</a></li><li><a href="#slide-2">A realistic image does not establish a correct world</a></li><li><a href="#slide-3">What physical consistency means</a></li><li><a href="#slide-4">Multiple sources and locations of physical knowledge</a></li><li><a href="#slide-5">Knowledge source by entry stage</a></li><li><a href="#slide-6">Audit each component and each claim</a></li><li><a href="#slide-7">Let simulation compute motion and generation render it</a></li><li><a href="#slide-8">Classical simulation pipelines</a></li><li><a href="#slide-9">Initial state can be harder than the solver</a></li><li><a href="#slide-10">Motion outcomes versus physical causes</a></li><li><a href="#slide-11">InterDyn: infer responses to one controlled entity</a></li><li><a href="#slide-12">VLMs as physical planners</a></li><li><a href="#slide-13">Learned dynamics modules</a></li><li><a href="#slide-14">PhyCo: simulation leaves inference, conditions remain explicit</a></li><li><a href="#slide-15">Changing how the model generates</a></li><li><a href="#slide-16">PISA: what can a little physics data teach?</a></li><li><a href="#slide-17">A physics curriculum in training data</a></li><li><a href="#slide-18">Borrowing representations from video models</a></li><li><a href="#slide-19">Correcting generation through feedback</a></li><li><a href="#slide-20">Verifiable physical rewards</a></li><li><a href="#slide-21">Latent physical dynamics as prediction targets</a></li><li><a href="#slide-22">Inference may reveal existing useful signals</a></li><li><a href="#slide-23">Sampling can damage existing motion priors</a></li><li><a href="#slide-24">Stronger model or stronger system?</a></li><li><a href="#slide-25">Benchmarks evaluate different objects</a></li><li><a href="#slide-26">Open-world benchmarks: broad but judge-dependent</a></li><li><a href="#slide-27">Real futures, law residuals, and internal preferences</a></li><li><a href="#slide-28">Audit the benchmark itself</a></li><li><a href="#slide-29">Discussion: transferable physical mechanisms</a></li></ol></details><article class="prose reading-edition"><section class="reading-slide" id="slide-1"><p class="eyebrow">Slide 1 / 29</p><h2>Physics-consistent video generation</h2><p>Yuxin Wang · August 24, 2026 · CausalVideoGroup.</p>
-<p>Who teaches the generator physics? The report examines external simulation, explicit control, learning through training, and inference-time correction. It is not a simple chronological replacement of external by internal physics.</p>
-<p>Two recurring questions are where physical knowledge resides—generator, conditions, auxiliary modules, or inference system—and whether a method follows supplied motion outcomes or infers a future from force, mass, and material conditions. Framing source: Lin et al.&#x27;s 2025 physics-cognition survey.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2503.21765">Lin et al., 2025 · Physics Cognition Survey</a></p></section><section class="reading-slide" id="slide-2"><p class="eyebrow">Slide 2 / 29</p><h2>A realistic image does not establish a correct world</h2><p>Smooth-looking evolution can still violate physics: falling objects hover or accelerate incorrectly; collisions lack appropriate changes in direction, speed, or deformation; matter appears/disappears; objects interpenetrate without contact response; unsupported bodies continue their motion.</p>
-<p>Temporal smoothness and appearance continuity are useful prerequisites, not sufficient evidence of correct gravity, contact, conservation, or material response. These conceptual failure examples establish categories rather than quantitative findings. Sources: VideoPhy, PhyGenBench, Physics-IQ.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a> · <a href="https://arxiv.org/abs/2410.05363">PhyGenBench</a> · <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a></p></section><section class="reading-slide" id="slide-3"><p class="eyebrow">Slide 3 / 29</p><h2>What physical consistency means</h2><p>Object motion, interactions, and state changes in generated video should agree with real-world physical laws. Given a state and conditions, can a plausible mechanism explain subsequent evolution?</p>
-<p>Examples include kinematics (position, velocity, acceleration), dynamics (force, mass, contact; F=ma), conservation/boundary constraints, and material/field behavior (rigid bodies, fluids, elasticity/plasticity, light, heat).</p>
-<p>These are examples, not a capability hierarchy. Quantitative work concentrates on kinematics and Newtonian rigid bodies; broader material/fluid/thermal judgments often rely on people or VLMs. Sources: Morpheus, PhyGenBench.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2504.02918">Morpheus · law-based evaluation</a> · <a href="https://arxiv.org/abs/2410.05363">PhyGenBench · broader phenomena</a></p></section><section class="reading-slide" id="slide-4"><p class="eyebrow">Slide 4 / 29</p><h2>Multiple sources and locations of physical knowledge</h2><p>Simulators compute explicit states/trajectories before rendering. VLMs and learned dynamics plan or predict motion and supply supervision. Data, representations, and rewards modify weights during training/post-training. Search, guidance, and refinement seek better samples at inference.</p>
-<p>One system can combine several routes: PhyCo, for example, uses simulated data, property maps, and VLM reward. For each method, distinguish which component changes and whether the evidence demonstrates following an outcome or inferring it from physical conditions. Sources: the Generative Physical AI and Physics Cognition surveys.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2501.10928">Generative Physical AI in Vision Survey</a> · <a href="https://arxiv.org/abs/2503.21765">Physics Cognition Survey</a></p></section><section class="reading-slide" id="slide-5"><p class="eyebrow">Slide 5 / 29</p><h2>Knowledge source by entry stage</h2><ul>
-<li><strong>Simulator/explicit state:</strong> initial-state planning; simulated training data/properties; flow/track/map control; reconstruction followed by simulation.</li>
-<li><strong>VLM/video understanding:</strong> event/coarse-trajectory plans; representation/reward supervision; prompts/guidance; judges/verifiers.</li>
-<li><strong>Real or simulated video:</strong> supervised/preference training and reference futures.</li>
-<li><strong>Human/model feedback:</strong> rule descriptions, DPO/RL, online selection, ranking/retries.</li>
-<li><strong>Measurable laws:</strong> equation priors, loss/reward, constraint guidance, and law residuals.</li>
-</ul>
-<p>The matrix is a coordinate system, not a maturity ranking. Internalizing supervision is not automatically better; external simulation can be easier to verify, while learned internal knowledge may generalize more openly with weaker guarantees.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2501.10928">Survey taxonomy</a> · <a href="https://arxiv.org/abs/2503.21765">Survey taxonomy</a></p></section><section class="reading-slide" id="slide-6"><p class="eyebrow">Slide 6 / 29</p><h2>Audit each component and each claim</h2><p>Ask whether generator weights or prediction targets change; whether an auxiliary dynamics/VLM/reward module is trained; whether inputs require trajectories, force, materials, or ground truth; and whether inference adds sampling/search/correction.</p>
-<p>An evidence ladder runs from examples/VLM scores through measurable laws, parameter extrapolation, single-variable interventions, and mechanism stability across appearances.</p>
-<p>A better full system does not locate its knowledge source. Best-of-N does not add knowledge to frozen weights; trained weights alone do not prove compositional laws. Mechanism claims require controlled, stable responses to unseen conditions. Examples: LikePhys, WMReward.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2510.11512">LikePhys · model-internal preference</a> · <a href="https://arxiv.org/abs/2601.10553">WMReward · inference-time alignment</a></p></section><section class="reading-slide" id="slide-7"><p class="eyebrow">Slide 7 / 29</p><h2>Let simulation compute motion and generation render it</h2><p>A typical pipeline estimates geometry, materials, contacts, and velocities from text/image/interventions; computes evolution with simulation or learned dynamics; converts it to trajectories, flow, or property maps; then renders/refines video.</p>
-<p>This separates motion computation from visual synthesis. Correctness depends on initial-state estimation, parameters, boundary conditions, and simulator coverage. Typical changes are auxiliary modules, input controls, and inference rather than necessarily the generator backbone. Examples: GPT4Motion, PhysGen, PSIVG.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2311.12631">GPT4Motion</a> · <a href="https://arxiv.org/abs/2409.18964">PhysGen</a> · <a href="https://arxiv.org/abs/2603.06408">PSIVG</a></p></section><section class="reading-slide" id="slide-8"><p class="eyebrow">Slide 8 / 29</p><h2>Classical simulation pipelines</h2><p><strong>GPT4Motion, 2023:</strong> GPT-4 writes Blender scripts; the physics engine supplies basic motion and diffusion supplies appearance.</p>
-<p><strong>PhysGen, 2024:</strong> understand one image, simulate image-space rigid-body motion, then refine with video diffusion.</p>
-<p><strong>PSIVG, 2026:</strong> recover 4D structure from a template video, simulate trajectories, and correct generation in a simulator-in-the-loop system.</p>
-<p>Tighter coupling does not eliminate simulation. More precise trajectories do not establish correct state: wrong geometry, materials, or contacts can be simulated very accurately.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2311.12631">GPT4Motion</a> · <a href="https://arxiv.org/abs/2409.18964">PhysGen</a> · <a href="https://arxiv.org/abs/2603.06408">PSIVG</a> · <a href="https://vcai.mpi-inf.mpg.de/projects/PSIVG/">PSIVG project</a></p></section><section class="reading-slide" id="slide-9"><p class="eyebrow">Slide 9 / 29</p><h2>Initial state can be harder than the solver</h2><p>A single image leaves 3D shape/thickness/occlusion, mass/material/friction/restitution, contacts/support/connections, initial velocity/angular velocity, and external forces underdetermined. Several hidden states can explain the same projection and lead to different futures.</p>
-<p>PhysMotion builds a 3D Gaussian representation from one image, simulates intermediate motion with continuum/MPM dynamics, and refines appearance with diffusion. Its system exposes the identifiability problem: an accurate simulator can only give conditionally correct predictions when initial state is ambiguous. Benchmarks should record observability of that state.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2411.17189">PhysMotion</a></p></section><section class="reading-slide" id="slide-10"><p class="eyebrow">Slide 10 / 29</p><h2>Motion outcomes versus physical causes</h2><p><strong>Outcome-like controls:</strong> mask sequences, depth/edges, optical flow, and 2D/3D trajectories often specify much of the future already. Evaluation primarily tests control following and rendering: “follow this path.”</p>
-<p><strong>Cause-like conditions:</strong> position/velocity, force, mass, friction, restitution, and material still require the future to be inferred: “what happens under this force?”</p>
-<p>Both are useful but support different physical-understanding claims. Stronger evidence fixes scene/appearance, changes one physical variable, and checks lawful responses and cross-appearance generalization. Examples: InterDyn, PhysCtrl, PhyCo.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2412.11785">InterDyn</a> · <a href="https://arxiv.org/abs/2509.20358">PhysCtrl</a> · <a href="https://arxiv.org/abs/2604.28169">PhyCo</a></p></section><section class="reading-slide" id="slide-11"><p class="eyebrow">Slide 11 / 29</p><h2>InterDyn: infer responses to one controlled entity</h2><p>Given an initial scene and a driving entity&#x27;s mask sequence, the model generates responses of other objects, potentially including rotation after impact, sliding to rest, or chain interactions. Multiple futures can be sampled.</p>
-<p>This goes beyond rendering every object&#x27;s supplied path, but the complete mask sequence already specifies driving-object positions and collision timing. InterDyn freezes the SVD backbone and trains a control branch. It lies between outcome following and physical inference, rather than demonstrating inference from force alone.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2412.11785">InterDyn: Controllable Interactive Dynamics with Video Diffusion Models</a></p></section><section class="reading-slide" id="slide-12"><p class="eyebrow">Slide 12 / 29</p><h2>VLMs as physical planners</h2><p>VLIPP uses a VLM to turn open-world common sense into event order and coarse trajectories, synthesizes temporary motion, extracts optical flow, and conditions video generation with it.</p>
-<p>The chain can propagate planning hallucinations, temporary-motion errors, and flow errors. Coverage may exceed handcrafted simulator assets, but semantically plausible motion does not guarantee quantitative laws.</p>
-<p>DiffPhy also uses language/multimodal models, but belongs in training supervision because their physical context and feedback fine-tune the generator. Classify by intervention, not the presence of a VLM.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2503.23368">VLIPP</a> · <a href="https://arxiv.org/abs/2505.21653">DiffPhy</a></p></section><section class="reading-slide" id="slide-13"><p class="eyebrow">Slide 13 / 29</p><h2>Learned dynamics modules</h2><p><strong>NewtonGen:</strong> Neural Newtonian Dynamics maps state/parameters into latent dynamics guidance, learning positions, velocities, and general evolution with initial-condition and parameter control.</p>
-<p><strong>PhysCtrl:</strong> trajectory diffusion maps 3D points, force, and material into trajectories for elastic, sand, plasticine, and rigid objects, then drives video generation. Its project reports <strong>550,000 simulated animations</strong> for trajectory-network training; this indicates supervision scale, not a controlled efficiency comparison.</p>
-<p>Physical knowledge mainly resides in these separate dynamics modules. Receiving their outputs does not establish that the video backbone internalized complete dynamics.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2509.21309">NewtonGen</a> · <a href="https://arxiv.org/abs/2509.20358">PhysCtrl</a> · <a href="https://yuyuanspace.com/NewtonGen/">NewtonGen project</a> · <a href="https://cwchenwang.github.io/physctrl/">PhysCtrl project · 550K simulated animations reported</a></p></section><section class="reading-slide" id="slide-14"><p class="eyebrow">Slide 14 / 29</p><h2>PhyCo: simulation leaves inference, conditions remain explicit</h2><p>Simulation varies friction, restitution, deformation, and force to produce <strong>100,000+ videos</strong> with pixel-aligned physical property maps. A ControlNet is supervised, then improved using VLM question-answer rewards for attribute control.</p>
-<p>Inference uses an initial image, text, and property maps, without an online simulator or geometry reconstruction. The official project states that the Cosmos-Predict2 video backbone is frozen: the trained component is ControlNet.</p>
-<p>The precise claim is a learned plug-in physical-control interface, not that the full base generator has learned general physics.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2604.28169">PhyCo</a> · <a href="https://phyco-video.github.io/">PhyCo project · CVPR 2026</a></p></section><section class="reading-slide" id="slide-15"><p class="eyebrow">Slide 15 / 29</p><h2>Changing how the model generates</h2><p>Physics can enter through real/simulated data, temporal/physical training objectives, foundation-feature alignment, preferences, measurable rewards, and latent-state prediction. These change weights, representations, or prediction targets in different components.</p>
-<p>Inference-time search/guidance changes output without necessarily changing generator weights. Separate model-level modifications from system-level selection. Examples: PISA, VideoREPA, WMReward.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2503.09595">PISA</a> · <a href="https://arxiv.org/abs/2505.23656">VideoREPA</a> · <a href="https://arxiv.org/abs/2601.10553">WMReward</a></p></section><section class="reading-slide" id="slide-16"><p class="eyebrow">Slide 16 / 29</p><h2>PISA: what can a little physics data teach?</h2><p>Controlled free-fall simulations provide specialized data for supervised fine-tuning; a physical reward further adjusts behavior. Improvements are strongest near training heights, velocities, and appearances. Extrapolation to unseen parameters is unstable, and one falling behavior does not demonstrate compositional general physics.</p>
-<p>The positive result is that post-training can teach a behavior family. An alternative explanation remains fitting a downward-motion template rather than an intervenable gravity mechanism. PISA is useful because it exposes both gains and generalization/distribution-modeling limits.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2503.09595">PISA Experiments: Exploring Physics Post-Training by Watching Stuff Drop</a></p></section><section class="reading-slide" id="slide-17"><p class="eyebrow">Slide 17 / 29</p><h2>A physics curriculum in training data</h2><p><strong>WISA:</strong> decomposes laws into textual descriptions, qualitative categories, and quantitative attributes; the camera-ready version uses WISA-80K.</p>
-<p><strong>Synthetic video:</strong> systematic initial-state/parameter changes give paired, measurable interventions.</p>
-<p><strong>PhysVid:</strong> describes states, interactions, and constraints for local temporal blocks and uses negative-physics prompts at inference.</p>
-<p><strong>DiffPhy:</strong> an LLM supplies physical context and an MLLM supplies training supervision for video diffusion.</p>
-<p>More explicit supervision can still teach class or motion templates. Temporal correlation is a prerequisite, not a substitute for contact, force, and material modeling.</p><p class="source-links">Original source links: <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/0856bc553d3e3b9827e5140d0ad3bf8d-Abstract-Conference.html">WISA</a> · <a href="https://arxiv.org/abs/2603.26285">PhysVid</a> · <a href="https://arxiv.org/abs/2505.21653">DiffPhy</a> · <a href="https://wisav1.github.io/">WISA camera-ready project · WISA-80K</a></p></section><section class="reading-slide" id="slide-18"><p class="eyebrow">Slide 18 / 29</p><h2>Borrowing representations from video models</h2><p>VideoREPA aligns a generator&#x27;s intermediate features with a frozen foundation model&#x27;s spatiotemporal token relations, transferring structural priors while retaining denoising/generation.</p>
-<p>MoAlign argues that general representations entangle appearance and motion, and learns a more motion-focused subspace through optical-flow supervision.</p>
-<p>Improved spatiotemporal/physics benchmarks show useful transferred representations, but do not alone establish interpretable states that respond to mass, force, or friction interventions. Better motion statistics may still be correlations.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2505.23656">VideoREPA</a> · <a href="https://arxiv.org/abs/2510.19022">MoAlign</a></p></section><section class="reading-slide" id="slide-19"><p class="eyebrow">Slide 19 / 29</p><h2>Correcting generation through feedback</h2><ul>
-<li><strong>2024, AI Feedback:</strong> VLM binary feedback for dynamic interactions, compared with simpler CLIP/flow rewards.</li>
-<li><strong>June 2025, RDPO:</strong> reverse sampling from real videos automatically constructs physical preference pairs.</li>
-<li><strong>August 2025, PhysHPO:</strong> instance/state/motion/semantic preference levels.</li>
-<li><strong>November 2025, PhysCorr:</strong> dual rewards distinguish within-object stability from between-object interaction.</li>
-</ul>
-<p>All update generation according to an evaluator-defined objective. Ask whether feedback comes from humans, VLMs, real video, or verifiable laws, and whether the model exploits shortcuts such as visual cleanliness or smoothness instead of physics.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2412.02617">AI Feedback</a> · <a href="https://arxiv.org/abs/2506.18655">RDPO</a> · <a href="https://arxiv.org/abs/2508.10858">PhysHPO</a> · <a href="https://arxiv.org/abs/2511.03997">PhysCorr</a></p></section><section class="reading-slide" id="slide-20"><p class="eyebrow">Slide 20 / 29</p><h2>Verifiable physical rewards</h2><p>NewtonRewards extracts physical proxies using frozen optical-flow and appearance tools, then rewards lower law residuals. Examples include nearly constant acceleration, mass-like conservation to prevent shrinking/disappearance, and local collision/motion constraints.</p>
-<p>This moves from overall plausibility judgments toward repeatable sample-level calculations. Optical flow approximates velocity; higher-level appearance features approximate mass-like signals. Both measurement error and narrow law coverage remain limitations.</p>
-<p>Public rules are easier to audit than a single VLM score, but narrower measurable laws generally cover fewer open-world phenomena. The report avoids adding unverified numerical claims for related PhysRVG work.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2512.00425">NewtonRewards</a></p></section><section class="reading-slide" id="slide-21"><p class="eyebrow">Slide 21 / 29</p><h2>Latent physical dynamics as prediction targets</h2><p>DreamWorld combines pixels with multiple foundation-model features to integrate geometric, semantic, and spatiotemporal information into a world representation.</p>
-<p>Phantom jointly predicts future video and latent physical dynamics, bringing the states governing evolution into the prediction target.</p>
-<p>Three tests remain: can the latent be interpreted as physical state; can changing force/mass/material produce directed changes; and does the same mechanism transfer across appearances? Better latent/video performance alone does not establish a stable intervenable mechanism.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2603.00466">DreamWorld</a> · <a href="https://arxiv.org/abs/2604.08503">Phantom</a></p></section><section class="reading-slide" id="slide-22"><p class="eyebrow">Slide 22 / 29</p><h2>Inference may reveal existing useful signals</h2><p>WMReward uses V-JEPA-2 world-model prediction surprise to score candidates, supporting Best-of-N, gradient guidance, or both. Seeking Physics in Diffusion Noise trains a lightweight verifier on intermediate video-DiT features and prunes low-scoring trajectories early.</p>
-<p>Neither updates video-generator weights. The results support a better combination of existing model and scorer, and predictive physical-plausibility signals in frozen features, rather than newly internalized physics.</p>
-<p>Include candidate count, scorer bias, and additional compute in comparisons.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2601.10553">WMReward</a> · <a href="https://arxiv.org/abs/2603.14294">Seeking Physics in Diffusion Noise</a> · <a href="https://facebookresearch.github.io/WMReward/">WMReward official project</a></p></section><section class="reading-slide" id="slide-23"><p class="eyebrow">Slide 23 / 29</p><h2>Sampling can damage existing motion priors</h2><p>PhaseLock / Physics in 2-Steps observes that early few-step outputs can retain better motion structure while later visual refinement improves texture but erodes motion phase. It extracts an early motion prior and injects it into full denoising through latent-delta guidance.</p>
-<p>Self-Refining Video Sampling reuses the frozen generator as a denoising autoencoder, with predict-and-perturb inner loops and uncertainty-based selective refinement, without an external VLM.</p>
-<p>Physical failure may reflect insufficient knowledge, representations, objectives, or sampling—not just missing physical training.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2606.06361">PhaseLock / Physics in 2-Steps</a> · <a href="https://arxiv.org/abs/2601.18577">Self-Refining Video Sampling</a> · <a href="https://dnwjddl.github.io/phaselock/">PhaseLock official project</a> · <a href="https://agwmon.github.io/self-refine-video/">Self-Refining Video Sampling official project</a></p></section><section class="reading-slide" id="slide-24"><p class="eyebrow">Slide 24 / 29</p><h2>Stronger model or stronger system?</h2><ul>
-<li>Physical data changes weights and improves behaviors/benchmarks, without establishing general cross-law mechanisms.</li>
-<li>Representation alignment changes intermediate features, without proving interpretable physical state.</li>
-<li>Preferences/rewards change weights and evaluator scores, without establishing evaluator-independent generalization.</li>
-<li>Latent dynamics change prediction targets, without proving stable interventions.</li>
-<li>Inference alignment changes search/sampling, without internalizing physics in weights.</li>
-</ul>
-<p>Specify whether the updated component is a backbone, adapter, ControlNet, independent dynamics network, or reward model. System claims also require evaluator, candidate-count, inference-budget, and failure-mode reporting.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2510.11512">LikePhys</a> · <a href="https://arxiv.org/abs/2601.10553">WMReward</a> · <a href="https://arxiv.org/abs/2604.08503">Phantom</a></p></section><section class="reading-slide" id="slide-25"><p class="eyebrow">Slide 25 / 29</p><h2>Benchmarks evaluate different objects</h2><p>Open-text generation asks whether final video follows semantics and physics. Real-observation continuation compares predicted futures with controlled experiments. Trajectory/law tests measure residuals, conservation, or invariants. Internal-preference probes compare model likelihoods of valid/invalid clips. Evaluator tests ask whether a judge detects physical errors.</p>
-<p>One ranking cannot simultaneously establish output quality, internal understanding, and evaluator accuracy. Inputs, freedoms, assumptions, and questions differ. Examples: VideoPhy, Physics-IQ, Morpheus, LikePhys.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a> · <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a> · <a href="https://arxiv.org/abs/2504.02918">Morpheus</a> · <a href="https://arxiv.org/abs/2510.11512">LikePhys</a></p></section><section class="reading-slide" id="slide-26"><p class="eyebrow">Slide 26 / 29</p><h2>Open-world benchmarks: broad but judge-dependent</h2><p><strong>VideoPhy to VideoPhy-2:</strong> separate semantic adherence from physical common sense, then extend action-centered, fine-grained rules and hard examples.</p>
-<p><strong>PhyGenBench/Eval:</strong> mechanics, optics, heat, and materials, judged through key phenomena, temporal behavior, and overall naturalness.</p>
-<p><strong>PhyWorldBench:</strong> basic/composite motion, humans/animals, and anti-physics prompts.</p>
-<p>These offer coverage but often lack measurable complete initial state/ground truth. Visual quality can confound physical judgment; VLMs may rationalize incorrect outcomes. Keep semantic success, appearance quality, and physical validity separate.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c02f6a1d5c55e16db50d339dad905b4d-Abstract-Conference.html">VideoPhy-2</a> · <a href="https://arxiv.org/abs/2410.05363">PhyGenBench / Eval</a> · <a href="https://arxiv.org/abs/2507.13428">PhyWorldBench</a> · <a href="https://videophy2.github.io/">VideoPhy-2 project</a> · <a href="https://phygenbench123.github.io/">PhyGenBench project</a></p></section><section class="reading-slide" id="slide-27"><p class="eyebrow">Slide 27 / 29</p><h2>Real futures, law residuals, and internal preferences</h2><p><strong>Physics-IQ:</strong> initial observations from controlled real experiments; compare generated futures with repeated experiments&#x27; motion regions/evolution. Does prediction match this physical system?</p>
-<p><strong>Morpheus:</strong> extract 2D trajectories and test dynamical equations, energy, acceleration, and momentum invariants. A future need not be unique to satisfy a law.</p>
-<p><strong>LikePhys:</strong> use visually matched valid/invalid video pairs and compare the diffusion model&#x27;s own likelihood preference. This probes internal ranking, not generated appearance quality.</p>
-<p>Stronger quantitative control usually narrows conditions. Different data versions/settings should not be mixed into one scale or size ranking.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a> · <a href="https://arxiv.org/abs/2504.02918">Morpheus</a> · <a href="https://arxiv.org/abs/2510.11512">LikePhys</a> · <a href="https://physics-iq.github.io/">Physics-IQ project</a> · <a href="https://physics-from-video.github.io/morpheus-bench/">Morpheus project</a> · <a href="https://yuanjianhao508.github.io/LikePhys/">LikePhys project</a></p></section><section class="reading-slide" id="slide-28"><p class="eyebrow">Slide 28 / 29</p><h2>Audit the benchmark itself</h2><p>Physics-IQ Verified audits prompts, ground-truth activation, scoring, and aggregation. The report gives <strong>57.6%</strong> of samples with at least one potential measurement issue; <strong>69/198 prompts (34.8%)</strong> judged unclear; and <strong>Kendall tau .46</strong> between original/verified rankings of six models.</p>
-<p>Because multiple protocol components change, absolute scores are not directly comparable across the two versions; rank changes can be discussed cautiously.</p>
-<p>Avoid circular evaluation by separating training rewards and final judges. Sanity-check real videos and known counterexamples, report multiple seeds and Best-of-N cost, separate semantic/visual/physical failures, and combine open-world judgments, measurable laws, and human evidence.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2606.18943">Physics-IQ Verified</a> · <a href="https://github.com/google-deepmind/physics-iq-benchmark">official benchmark repository</a></p></section><section class="reading-slide" id="slide-29"><p class="eyebrow">Slide 29 / 29</p><h2>Discussion: transferable physical mechanisms</h2><p>Simulation, explicit control, learned supervision, and inference optimization will coexist. The unresolved goal is a mechanism that generalizes across scenes, responds correctly to physical-variable changes, and remains stable over time.</p>
-<ol>
-<li>Should physical state be explicit and interpretable, or implicit in generator latents?</li>
-<li>When search finds more plausible videos, is that generator capability or system capability?</li>
-<li>Can a fixed scene with isolated changes to force, mass, or friction establish lawful responses?</li>
-</ol>
-<p>A proposed comparison fixes backbone and budget, varies supervision interfaces, and tests unseen parameters, appearances, combinations of laws, and longer horizons. These are presentation discussion prompts, not recorded decisions.</p><p class="source-links">Original source links: <a href="https://arxiv.org/abs/2503.21765">Physics Cognition Survey</a> · <a href="https://arxiv.org/abs/2501.10928">Generative Physical AI Survey</a></p></section></article></main>
-<footer class="site-footer"><div class="site-footer-inner"><span>© CausalVideoGroup</span><a href="./">Discussion overview</a></div></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Physically consistent video generation: Who teaches generative models physics?">
+  <title>Physics-consistent video generation · English presentation</title>
+  <style>
+    :root {
+      --bg: #050c16;
+      --bg-2: #081321;
+      --stage: rgba(8, 22, 37, .96);
+      --stage-2: rgba(5, 15, 27, .98);
+      --panel: rgba(17, 38, 57, .72);
+      --line: rgba(180, 215, 232, .16);
+      --line-strong: rgba(180, 215, 232, .30);
+      --text: #f2f8fb;
+      --muted: #9bb0bd;
+      --faint: #7891a0;
+      --blue: #5cc8ff;
+      --orange: #ffad5c;
+      --mint: #58e1bd;
+      --violet: #ae93ff;
+      --rose: #ff8196;
+      --shadow: 0 32px 110px rgba(0,0,0,.46);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    body {
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(92,200,255,.13), transparent 31rem),
+        radial-gradient(circle at 90% 15%, rgba(255,173,92,.10), transparent 33rem),
+        var(--bg);
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .30;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000 6%, transparent 96%);
+    }
+    a { color: inherit; text-decoration: none; }
+    a.paper-link { color: #d6f3ff; border-bottom: 1px solid rgba(92,200,255,.42); }
+    a.paper-link:hover { color: var(--blue); border-color: var(--blue); }
+    button { font: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, .term:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    .blue { color: var(--blue); } .orange { color: var(--orange); }
+    .mint { color: var(--mint); } .violet { color: var(--violet); }
+    .rose { color: var(--rose); } .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .deck { position: relative; width: 100%; height: 100%; z-index: 1; }
+    .slide {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      opacity: 0; visibility: hidden; transform: translateX(4%) scale(.985);
+      transition: opacity .38s ease, transform .38s ease, visibility .38s;
+      overflow: hidden;
+    }
+    .slide.active { opacity: 1; visibility: visible; transform: none; z-index: 2; }
+    .slide.previous { transform: translateX(-4%) scale(.985); }
+    .stage {
+      width: min(94vw, 1600px); height: min(90vh, 900px); aspect-ratio: 16 / 9;
+      position: relative; display: flex; flex-direction: column;
+      padding: clamp(34px, 4vw, 68px) clamp(40px, 4.8vw, 82px);
+      border: 1px solid var(--line); border-radius: clamp(18px, 2vw, 30px);
+      background: linear-gradient(145deg, var(--stage), var(--stage-2));
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 13% 15%, rgba(92,200,255,.07), transparent 29%),
+        radial-gradient(circle at 88% 16%, rgba(255,173,92,.06), transparent 31%);
+    }
+    .stage::after {
+      content: ""; position: absolute; width: 42%; aspect-ratio: 1; right: -14%; bottom: -34%;
+      border: 1px solid rgba(92,200,255,.055); border-radius: 50%;
+      box-shadow: 0 0 0 62px rgba(92,200,255,.018), 0 0 0 124px rgba(255,173,92,.012);
+    }
+    .stage > * { position: relative; z-index: 1; }
+    .kicker {
+      color: var(--blue); font-size: clamp(9px,.75vw,13px); font-weight: 820;
+      text-transform: uppercase; letter-spacing: .16em;
+    }
+    .kicker.orange { color: var(--orange); }
+    .kicker.mint { color: var(--mint); }
+    .kicker.violet { color: var(--violet); }
+    .title {
+      margin: .28em 0 .18em; max-width: 1340px;
+      font-size: clamp(34px, 3.75vw, 64px); line-height: 1.06; letter-spacing: -.052em;
+    }
+    .title.small { font-size: clamp(30px, 3.25vw, 55px); }
+    .subtitle {
+      margin: 0; max-width: 1160px; color: var(--muted);
+      font-size: clamp(13px, 1.04vw, 18px); line-height: 1.62;
+    }
+    .subtitle strong { color: var(--text); }
+    .content { flex: 1; min-height: 0; margin-top: clamp(22px, 2.8vh, 40px); }
+    .source {
+      margin-top: auto; min-height: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px;
+      color: var(--faint); font-size: clamp(9.5px,.66vw,11px);
+    }
+    .source a { border-bottom: 1px solid rgba(97,121,136,.52); }
+    .source a:hover { color: var(--blue); border-color: var(--blue); }
+    .section-no {
+      position: absolute; right: clamp(32px, 4vw, 70px); top: clamp(28px, 3.6vw, 60px);
+      color: rgba(92,200,255,.08); font: 860 clamp(74px, 9vw, 150px)/1 ui-monospace, Consolas, monospace;
+    }
+    .grid { display: grid; gap: clamp(18px, 2.3vw, 38px); }
+    .grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .grid.asym { grid-template-columns: .82fr 1.18fr; }
+    .grid.asym-r { grid-template-columns: 1.18fr .82fr; }
+    .center { align-items: center; }
+    .panel {
+      min-height: 0; padding: clamp(18px,1.75vw,29px);
+      border: 1px solid var(--line); border-radius: clamp(14px,1.3vw,21px);
+      background: linear-gradient(150deg, rgba(17,38,57,.72), rgba(8,24,39,.72));
+    }
+    .panel.flat { border-radius: 0; border-width: 1px 0 0; background: linear-gradient(180deg,rgba(255,255,255,.025),transparent); }
+    .panel.blue-line { border-top: 3px solid var(--blue); }
+    .panel.orange-line { border-top: 3px solid var(--orange); }
+    .panel.mint-line { border-top: 3px solid var(--mint); }
+    .panel.violet-line { border-top: 3px solid var(--violet); }
+    .panel.rose-line { border-top: 3px solid var(--rose); }
+    .panel h3 { margin: 0 0 .45em; font-size: clamp(17px,1.46vw,25px); line-height: 1.22; }
+    .panel p, .panel li { color: var(--muted); font-size: clamp(12px,.9vw,16px); line-height: 1.5; }
+    .panel ul { margin: 10px 0 0; padding-left: 1.1em; }
+    .panel li + li { margin-top: 6px; }
+    .big-quote {
+      font-size: clamp(25px,2.5vw,43px); line-height: 1.28; letter-spacing: -.035em;
+    }
+    .big-quote strong { color: var(--blue); }
+    .equation {
+      font: 760 clamp(25px,2.7vw,46px)/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: -.045em; color: #d9f5ff;
+    }
+    .equation small { display: block; margin-top: 12px; color: var(--muted); font: 500 clamp(10px,.78vw,13px)/1.55 Inter, sans-serif; letter-spacing: 0; }
+    .flow { display: flex; align-items: stretch; justify-content: center; gap: clamp(8px,1.05vw,17px); }
+    .flow.vertical { flex-direction: column; }
+    .flow-node {
+      flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(14px,1.35vw,22px); border-top: 3px solid var(--blue);
+      background: linear-gradient(180deg,rgba(92,200,255,.07),rgba(92,200,255,.01));
+    }
+    .flow-node.orange-node { border-color: var(--orange); background: linear-gradient(180deg,rgba(255,173,92,.07),rgba(255,173,92,.01)); }
+    .flow-node.mint-node { border-color: var(--mint); background: linear-gradient(180deg,rgba(88,225,189,.07),rgba(88,225,189,.01)); }
+    .flow-node.violet-node { border-color: var(--violet); background: linear-gradient(180deg,rgba(174,147,255,.07),rgba(174,147,255,.01)); }
+    .flow-node.rose-node { border-color: var(--rose); background: linear-gradient(180deg,rgba(255,129,150,.07),rgba(255,129,150,.01)); }
+    .flow-node b { font-size: clamp(13px,1.05vw,18px); line-height: 1.25; }
+    .flow-node span { margin-top: 7px; color: var(--muted); font-size: clamp(11px,.76vw,13px); line-height: 1.38; }
+    .flow-arrow { align-self: center; flex: none; color: var(--faint); font-size: clamp(20px,2vw,34px); }
+    .callout {
+      padding: clamp(15px,1.35vw,22px) clamp(18px,1.6vw,27px);
+      border-left: 3px solid var(--orange); background: rgba(255,173,92,.045);
+      color: var(--muted); font-size: clamp(12px,.95vw,16px); line-height: 1.48;
+    }
+    .callout strong { color: var(--text); }
+    .callout.blue-call { border-color: var(--blue); background: rgba(92,200,255,.045); }
+    .callout.mint-call { border-color: var(--mint); background: rgba(88,225,189,.045); }
+    .callout.rose-call { border-color: var(--rose); background: rgba(255,129,150,.045); }
+    .stack { display: grid; gap: clamp(12px,1.35vw,21px); }
+    .chip {
+      display: inline-flex; align-items: center; width: max-content; gap: 7px;
+      padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: 999px;
+      color: var(--muted); background: rgba(255,255,255,.025);
+      font: 720 clamp(9.5px,.67vw,11px)/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .045em;
+    }
+    .chip.model { color: var(--orange); border-color: rgba(255,173,92,.35); background: rgba(255,173,92,.055); }
+    .chip.system { color: var(--blue); border-color: rgba(92,200,255,.35); background: rgba(92,200,255,.055); }
+    .chip.hybrid { color: var(--violet); border-color: rgba(174,147,255,.35); background: rgba(174,147,255,.055); }
+    .change-strip {
+      margin: 13px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      color: var(--faint); font-size: clamp(9.5px,.67vw,11px);
+    }
+    .change-strip > b { margin-right: 3px; color: var(--muted); }
+    .change {
+      padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px;
+      opacity: .42; font: 720 clamp(9.5px,.67vw,11px)/1.2 ui-monospace, Consolas, monospace;
+    }
+    .change.on { opacity: 1; }
+    .change.gen.on { color: var(--orange); border-color: rgba(255,173,92,.4); }
+    .change.aux.on { color: var(--blue); border-color: rgba(92,200,255,.4); }
+    .change.input.on { color: var(--mint); border-color: rgba(88,225,189,.4); }
+    .change.infer.on { color: var(--violet); border-color: rgba(174,147,255,.4); }
+    .footer-rail {
+      margin-top: 12px; min-height: 46px; padding: 9px 13px 9px 15px;
+      display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 14px 24px;
+      border-top: 1px solid var(--line); border-left: 2px solid rgba(92,200,255,.56);
+      background: linear-gradient(90deg,rgba(92,200,255,.055),rgba(92,200,255,.012) 58%,transparent);
+    }
+    #slide-23 .footer-rail {
+      border-left-color: rgba(255,173,92,.62);
+      background: linear-gradient(90deg,rgba(255,173,92,.05),rgba(255,173,92,.01) 58%,transparent);
+    }
+    .footer-rail .change-strip { margin: 0; flex-wrap: nowrap; }
+    .footer-rail .source {
+      margin: 0; min-height: 0; justify-content: flex-end; align-content: center;
+      text-align: right; white-space: nowrap;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: clamp(8px,.78vw,13px) clamp(8px,.85vw,14px);
+      border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;
+      font-size: clamp(11px,.78vw,13px); line-height: 1.38;
+    }
+    th { color: var(--text); font-weight: 760; border-bottom-color: var(--line-strong); }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 650; }
+    .matrix th:not(:first-child), .matrix td:not(:first-child) { text-align: center; }
+    .matrix .yes { color: var(--mint); font-weight: 800; }
+    .matrix .maybe { color: var(--orange); font-weight: 760; }
+    .matrix .no { color: var(--faint); }
+    .axis {
+      position: relative; min-height: 280px; padding: 20px 0 0 22px; border-left: 2px solid var(--line-strong);
+    }
+    .axis::before, .axis::after {
+      content: ""; position: absolute; left: -6px; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--blue); box-shadow: 0 0 18px rgba(92,200,255,.45);
+    }
+    .axis::before { top: 0; } .axis::after { bottom: 0; background: var(--orange); box-shadow: 0 0 18px rgba(255,173,92,.45); }
+    .axis-label { color: var(--faint); font: 720 clamp(8px,.63vw,10px)/1 ui-monospace,Consolas,monospace; text-transform: uppercase; letter-spacing:.09em; }
+    .axis h3 { margin: 12px 0 10px; font-size: clamp(24px,2.25vw,38px); }
+    .axis p { color: var(--muted); font-size: clamp(11px,.86vw,14px); line-height: 1.55; }
+    .axis .axis-bottom { position: absolute; bottom: 0; left: 22px; right: 0; color: var(--orange); font-size: clamp(11px,.85vw,14px); }
+    .timeline {
+      position: relative; display: grid; grid-template-columns: repeat(var(--cols,6),1fr);
+      gap: 0; align-items: stretch; min-height: 300px; padding-top: 24px;
+    }
+    .timeline::before {
+      content: ""; position: absolute; left: 4%; right: 4%; top: 70%; height: 2px;
+      background: linear-gradient(90deg,var(--blue),var(--violet),var(--orange),var(--mint)); opacity: .55;
+    }
+    .time-node { position: relative; z-index: 1; min-height: 276px; padding: 0 18px; }
+    .time-dot {
+      position:absolute; left:50%; top:calc(70% - 8.5px); transform:translateX(-50%);
+      width:17px; height:17px; border-radius:50%; border:4px solid var(--blue); background:var(--bg-2);
+    }
+    .time-node:nth-child(even) .time-dot { border-color:var(--orange); }
+    .time-node b { font-size: clamp(12px,.86vw,15px); line-height: 1.28; }
+    .time-node span { display:block; margin-top:6px; color:var(--muted); font-size:clamp(11.5px,.78vw,13px); line-height:1.42; }
+    .time-node .term { display:inline; margin-top:0; }
+    .time-year { margin-bottom: 8px; color: var(--faint); font:700 clamp(11px,.72vw,12px)/1 ui-monospace,Consolas,monospace; }
+    .spectrum { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; align-items: end; min-height: 240px; }
+    .bar { position: relative; height: var(--h); min-height: 30px; border-top: 3px solid var(--blue); background: linear-gradient(180deg,rgba(92,200,255,.12),rgba(92,200,255,.015)); }
+    .bar:nth-child(n+5) { border-color: var(--orange); background: linear-gradient(180deg,rgba(255,173,92,.11),rgba(255,173,92,.015)); }
+    .bar span { position: absolute; left: 7px; right: 7px; bottom: 8px; color: var(--muted); font-size: clamp(11px,.74vw,12.5px); line-height:1.28; }
+    .cover-stage { justify-content: center; }
+    .cover-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(36px,5vw,88px); }
+    .cover-title { margin: .16em 0 .2em; font-size: clamp(52px,6.7vw,110px); line-height: .94; letter-spacing: -.074em; }
+    .cover-title span {
+      display: block; color: transparent;
+      background: linear-gradient(90deg,var(--blue),#e3f8ff 52%,var(--orange));
+      background-clip: text; -webkit-background-clip: text;
+    }
+    .cover-copy { max-width: 770px; color: var(--muted); font-size: clamp(14px,1.23vw,21px); line-height:1.7; }
+    .cover-meta { margin-top: 28px; color: var(--faint); font-size: clamp(10px,.74vw,13px); letter-spacing:.07em; }
+    .physics-orbit { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+    .orbit-ring { position:absolute; inset:10%; border:1px solid rgba(92,200,255,.22); border-radius:50%; transform:rotate(-18deg); }
+    .orbit-ring.two { inset:24%; border-color:rgba(255,173,92,.27); transform:rotate(31deg); }
+    .orbit-ball { position:absolute; width:16px; aspect-ratio:1; border-radius:50%; background:var(--blue); box-shadow:0 0 24px rgba(92,200,255,.65); top:17%; right:20%; }
+    .orbit-ring.two .orbit-ball { top:auto; right:auto; bottom:9%; left:21%; background:var(--orange); box-shadow:0 0 24px rgba(255,173,92,.6); }
+    .physics-core {
+      width: 42%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; text-align:center;
+      border:1px solid rgba(88,225,189,.38); background:radial-gradient(circle,rgba(88,225,189,.12),rgba(88,225,189,.02));
+      color:var(--mint); font-weight:820; font-size:clamp(13px,1.04vw,18px); box-shadow:0 0 70px rgba(88,225,189,.1);
+    }
+    .failure-stage { display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(11px,1.25vw,20px); align-items:center; }
+    .failure {
+      min-height: 310px; position:relative; overflow:hidden; padding:17px 15px; border-top:3px solid var(--rose);
+      background:linear-gradient(180deg,rgba(255,129,150,.07),transparent);
+    }
+    .failure:nth-child(even) { border-color:var(--orange); background:linear-gradient(180deg,rgba(255,173,92,.06),transparent); }
+    .failure-scene { position:relative; height:150px; margin-bottom:18px; border-bottom:1px solid var(--line-strong); }
+    .ball { position:absolute; width:24px; height:24px; border-radius:50%; background:var(--blue); box-shadow:0 0 18px rgba(92,200,255,.45); }
+    .ball.b1 { left:18%; top:16%; } .ball.b2 { left:58%; top:52%; }
+    .ball.b3 { left:42%; top:23%; } .ball.b4 { left:68%; top:18%; }
+    .trail { position:absolute; height:2px; transform-origin:left; background:linear-gradient(90deg,var(--orange),transparent); }
+    .failure b { display:block; font-size:clamp(12px,.94vw,16px); }
+    .failure p { margin:8px 0 0; color:var(--muted); font-size:clamp(11px,.76vw,13px); line-height:1.42; }
+    .state-stack { display:grid; gap:9px; }
+    .state-layer { display:grid; grid-template-columns:130px 1fr; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+    .state-layer b { color:var(--blue); font-size:clamp(10px,.8vw,13px); }
+    .state-layer span { color:var(--muted); font-size:clamp(10px,.78vw,13px); line-height:1.4; }
+    .verdict {
+      display:flex; align-items:center; justify-content:center; min-height:120px; padding:20px;
+      border:1px solid var(--line-strong); border-radius:20px; text-align:center;
+      font-size:clamp(20px,1.8vw,31px); line-height:1.35;
+      background:radial-gradient(circle at 50% 0,rgba(92,200,255,.08),transparent 70%);
+    }
+    .law-line { display:grid; grid-template-columns:150px 1fr auto; gap:16px; align-items:center; padding:13px 0; border-bottom:1px solid var(--line); }
+    .law-line b { color:var(--text); font-size:clamp(12px,.9vw,15px); }
+    .law-line span { color:var(--muted); font-size:clamp(11px,.78vw,13px); }
+    .law-line code { color:var(--mint); font:700 clamp(11px,.82vw,14px)/1.3 ui-monospace,Consolas,monospace; }
+    .loop {
+      position:relative; width:min(460px,32vw); aspect-ratio:1; margin:auto; border:1px dashed rgba(174,147,255,.35); border-radius:50%;
+      display:grid; place-items:center;
+    }
+    .loop-center { width:42%; aspect-ratio:1; display:grid; place-items:center; text-align:center; border-radius:50%; background:rgba(174,147,255,.08); color:var(--violet); font-weight:800; }
+    .loop-label { position:absolute; padding:7px 10px; color:var(--muted); font-size:clamp(9px,.68vw,11px); background:var(--bg-2); border:1px solid var(--line); border-radius:10px; }
+    .loop-label.l1 { top:-8px; left:40%; } .loop-label.l2 { right:-24px; top:43%; } .loop-label.l3 { bottom:-8px; left:37%; } .loop-label.l4 { left:-26px; top:43%; }
+    .benchmark-map { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; align-items:stretch; }
+    .benchmark-lane { padding:18px 13px; border-top:3px solid var(--blue); background:linear-gradient(180deg,rgba(92,200,255,.055),transparent); }
+    .benchmark-lane:nth-child(2){border-color:var(--violet)} .benchmark-lane:nth-child(3){border-color:var(--orange)}
+    .benchmark-lane:nth-child(4){border-color:var(--mint)} .benchmark-lane:nth-child(5){border-color:var(--rose)}
+    .benchmark-lane b { display:block; min-height:42px; font-size:clamp(13px,.94vw,16px); line-height:1.28; }
+    .benchmark-lane p { margin:9px 0 0; color:var(--muted); font-size:clamp(11.5px,.78vw,13px); line-height:1.44; }
+    #slide-7 .content .flow { transform:translateY(-28px); }
+    #slide-17 .panel, #slide-25 .benchmark-lane { display:flex; flex-direction:column; justify-content:center; }
+    #slide-25 .benchmark-lane b { min-height:0; }
+    .question-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,2.4vw,38px); }
+    .question { min-height:300px; padding-top:20px; border-top:3px solid var(--blue); display:flex; flex-direction:column; }
+    .question:nth-child(2){border-color:var(--orange)} .question:nth-child(3){border-color:var(--mint)}
+    .question .n { color:var(--faint); font:800 clamp(25px,2.4vw,40px)/1 ui-monospace,Consolas,monospace; }
+    .question h3 { margin:18px 0 10px; font-size:clamp(20px,1.75vw,30px); line-height:1.25; }
+    .question p { color:var(--muted); font-size:clamp(12px,.86vw,14px); line-height:1.5; }
+    .question strong { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); color:var(--text); font-size:clamp(10px,.78vw,13px); }
+    .brand {
+      position:fixed; left:clamp(20px,2vw,38px); top:clamp(17px,1.8vw,31px); z-index:30;
+      display:flex; align-items:center; gap:9px; color:rgba(242,248,251,.72); font-size:10px; font-weight:800; letter-spacing:.08em;
+    }
+    .brand-mark { width:26px; height:26px; display:grid; place-items:center; border:1px solid rgba(92,200,255,.38); border-radius:50%; color:var(--blue); background:rgba(92,200,255,.06); }
+    .counter { position:fixed; right:clamp(21px,2vw,39px); top:clamp(20px,1.9vw,34px); z-index:30; color:var(--faint); font:700 10px/1 ui-monospace,Consolas,monospace; letter-spacing:.1em; }
+    .progress { position:fixed; left:0; right:0; bottom:0; height:3px; z-index:50; background:rgba(255,255,255,.035); }
+    .progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--orange)); box-shadow:0 0 18px rgba(92,200,255,.5); transition:width .28s ease; }
+    .controls { position:fixed; right:clamp(19px,1.9vw,36px); bottom:clamp(18px,1.9vw,34px); z-index:45; display:flex; gap:6px; }
+    .control { width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line-strong); border-radius:10px; background:rgba(7,19,31,.78); backdrop-filter:blur(12px); cursor:pointer; color:var(--muted); transition:.18s ease; }
+    .control:hover { color:var(--text); border-color:rgba(92,200,255,.52); transform:translateY(-2px); }
+    .hint { position:fixed; left:clamp(19px,1.9vw,36px); bottom:clamp(18px,1.9vw,34px); z-index:30; color:var(--faint); font-size:9px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:rgba(7,19,31,.58); }
+    .term {
+      color:inherit; border-bottom:1px dotted rgba(88,225,189,.88); cursor:help;
+      outline:none; white-space:nowrap; text-underline-offset:3px;
+    }
+    .term::after {
+      content:"?"; display:inline-grid; place-items:center; width:12px; height:12px; margin-left:3px;
+      border-radius:50%; color:var(--mint); background:rgba(88,225,189,.10);
+      font:800 8px/1 ui-monospace,Consolas,monospace; vertical-align:.35em;
+    }
+    .term:focus { border-bottom-color:var(--orange); color:#fff2dc; }
+    .term-popover {
+      position:fixed; left:50%; bottom:70px; z-index:82; width:min(840px,calc(100vw - 40px));
+      display:flex; gap:10px; align-items:baseline; padding:15px 18px;
+      border:1px solid rgba(88,225,189,.38); border-radius:15px;
+      background:rgba(5,15,27,.975); box-shadow:0 20px 64px rgba(0,0,0,.52);
+      transform:translate(-50%,10px); opacity:0; visibility:hidden; pointer-events:none; transition:.18s ease;
+    }
+    .term-popover.show { opacity:1; visibility:visible; transform:translate(-50%,0); }
+    .term-popover b { flex:none; color:var(--mint); font-size:12px; }
+    .term-popover span { color:var(--text); font-size:13px; line-height:1.55; }
+    .speaker-notes { display:none; }
+    .notes-panel {
+      position:fixed; z-index:70; left:50%; bottom:64px; width:min(900px,calc(100vw - 40px)); max-height:42vh; overflow:auto;
+      transform:translate(-50%,18px); padding:20px 24px; opacity:0; visibility:hidden; pointer-events:none;
+      border:1px solid rgba(255,173,92,.36); border-radius:16px; background:rgba(5,15,27,.97); box-shadow:0 22px 70px rgba(0,0,0,.48);
+      transition:.2s ease;
+    }
+    .notes-panel.open { opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0); }
+    .notes-panel h3 { margin:0 0 10px; color:var(--orange); font-size:14px; }
+    .notes-panel p { margin:0 0 10px; color:var(--text); font-size:12px; line-height:1.62; }
+    .notes-panel .note-sources { padding-top:10px; border-top:1px solid var(--line); color:var(--faint); font-size:10px; line-height:1.55; }
+    .notes-panel .note-sources a { border-bottom:1px solid var(--line-strong); }
+    body.overview { overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line-strong) var(--bg); }
+    body.overview::-webkit-scrollbar { width:10px; }
+    body.overview::-webkit-scrollbar-track { background:var(--bg); }
+    body.overview::-webkit-scrollbar-thumb { background:var(--line-strong); border-radius:999px; }
+    body.overview .brand, body.overview .counter, body.overview .hint, body.overview .progress { position:fixed; }
+    body.overview .deck { height:auto; min-height:100%; padding:78px 28px 60px; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+    body.overview .deck { counter-reset:overview-slide; }
+    body.overview .slide { position:relative; inset:auto; opacity:1; visibility:visible; transform:none; aspect-ratio:16/9; cursor:pointer; overflow:hidden; counter-increment:overview-slide; }
+    body.overview .slide::before {
+      content:counter(overview-slide, decimal-leading-zero); position:absolute; left:22px; top:19px; z-index:4;
+      color:var(--blue); font:800 11px/1 ui-monospace,Consolas,monospace; letter-spacing:.08em;
+    }
+    body.overview .slide::after { content:attr(data-title); position:absolute; inset:auto 24px 22px; z-index:3; color:var(--text); font-size:clamp(18px,1.65vw,28px); font-weight:820; line-height:1.24; }
+    body.overview .slide:hover { outline:1px solid rgba(92,200,255,.52); }
+    body.overview .slide .stage { width:100%; height:100%; padding:24px 27px; border-radius:16px; box-shadow:0 14px 44px rgba(0,0,0,.32); opacity:.24; }
+    body.overview .slide .stage > * { display:none !important; }
+    body.overview .slide .content, body.overview .slide .source, body.overview .slide .subtitle, body.overview .slide .change-strip { display:none; }
+    body.overview .slide .title { margin-top:auto; margin-bottom:auto; font-size:clamp(18px,1.75vw,30px); max-width:90%; }
+    body.overview .slide .kicker { font-size:8px; }
+    body.overview .slide .section-no { font-size:55px; }
+    body.overview .notes-panel, body.overview .term-popover, body.overview .counter { display:none; }
+    @media (max-width: 900px) {
+      .stage { width:100vw; height:56.25vw; max-height:100vh; border-radius:0; padding:25px 30px; }
+      .hint { display:none; }
+      .grid.three, .grid.four { gap:12px; }
+      .failure-stage { gap:8px; }
+      .failure { min-height:250px; padding:11px; }
+      .failure-scene { height:110px; }
+    }
+    @media screen and (orientation: landscape) and (min-width: 1000px) and (max-width: 1100px) and (min-height: 570px) and (max-height: 650px) {
+      body:not(.overview) .slide { display:block; }
+      body:not(.overview) .stage {
+        position:absolute; left:50%; top:50%; width:1280px; height:720px; max-width:none; max-height:none; flex:none;
+        transform:translate(-50%,-50%) scale(.78); transform-origin:center;
+      }
+      #slide-18 .footer-rail { margin-bottom: 30px; }
+    }
+    @media screen and (orientation: landscape) and (max-width: 999.98px) {
+      body:not(.overview)::after {
+        content:"请使用更大的横屏窗口查看演示（建议至少 1024 × 576）";
+        position:fixed; inset:0; z-index:999; display:grid; place-items:center;
+        padding:32px; color:var(--text); background:var(--bg); font-size:20px; text-align:center;
+      }
+    }
+    @media screen and (orientation: portrait) {
+      .deck, .brand, .counter, .controls, .hint, .progress, .notes-panel, .term-popover { display:none !important; }
+      body::after {
+        content:"请将设备旋转至横屏查看演示";
+        position:fixed; inset:0; z-index:999; display:grid; place-items:center;
+        padding:32px; color:var(--text); background:var(--bg); font-size:20px; text-align:center;
+      }
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin:0; }
+      html, body { width:auto; height:auto; overflow:visible; background:#07111d; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      body::before, .brand, .counter, .controls, .hint, .progress, .notes-panel, .term-popover { display:none !important; }
+      .deck { display:block; width:auto; height:auto; }
+      .slide { position:relative; inset:auto; width:13.333in; height:7.5in; opacity:1; visibility:visible; transform:none; page-break-after:always; break-after:page; overflow:hidden; }
+      .stage { width:100%; height:100%; max-width:none; max-height:none; border:0; border-radius:0; box-shadow:none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .progress-bar, .notes-panel, .control, .term-popover { transition:none; }
+    }
+  </style>
+<link rel="stylesheet" href="../../styles/english-presentation.css">
+</head>
+<body>
+  <div class="brand"><span class="brand-mark">↗</span><span>CAUSAL VIDEO GROUP · DISCUSSION</span></div>
+  <div class="counter" id="counter" aria-live="polite">01 / 29</div>
+  <main class="deck" id="deck">
+    <section class="slide active" id="slide-1" data-title="Physics-consistent video generation">
+      <div class="stage cover-stage">
+        <div class="cover-grid">
+          <div>
+            <p class="kicker">CausalVideoGroup · 2026.08.24</p>
+            <h1 class="cover-title">Physics-consistent video <span>generation</span></h1>
+            <p class="cover-copy">Who is teaching generative models physics? From external simulation and explicit control to internalization through training and correction at inference time.</p>
+            <p class="cover-meta">Yuxin Wang · Group Discussion</p>
+          </div>
+          <div class="physics-orbit" aria-label="Diagram of how state, rules, and generation relate">
+            <div class="orbit-ring"><i class="orbit-ball"></i></div>
+            <div class="orbit-ring two"><i class="orbit-ball"></i></div>
+            <div class="physics-core">State × rules<br>→ Future</div>
+          </div>
+        </div>
+        <div class="source">
+          <span>Framing:</span>
+          <a href="https://arxiv.org/abs/2503.21765">Lin et al., 2025 · Physics Cognition Survey</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>Avoid framing the talk at the outset as a one-way progression from older to newer work. The central question is: when do object motion, interactions, and state changes in generated videos obey real-world physical laws?</p>
+          <p>Return to two questions throughout: where the physical knowledge resides—in the generator, the input conditions, an auxiliary module, or the reasoning system; and whether the method follows a given motion outcome or infers the future from conditions such as force, mass, and material.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2503.21765">Exploring the Evolution of Physics Cognition in Video Generation: A Survey</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-2" data-title="A realistic image does not establish a correct world">
+      <div class="stage">
+        <span class="section-no">02</span>
+        <p class="kicker orange">The opening tension</p>
+        <h2 class="title">A realistic image does not establish a correct world</h2>
+        <p class="subtitle">Individual frames can look realistic while the continuous evolution still violates gravity, contact, conservation, and material response.</p>
+        <div class="content failure-stage">
+          <div class="failure">
+            <div class="failure-scene"><i class="ball b1"></i><i class="trail" style="left:28%;top:34%;width:64%;transform:rotate(-14deg)"></i></div>
+            <b>Gravity fails</b><p>A falling object suddenly hovers, rises, or shows drifting acceleration.</p>
+          </div>
+          <div class="failure">
+            <div class="failure-scene"><i class="ball b2"></i><i class="ball b4" style="background:var(--orange)"></i><i class="trail" style="left:20%;top:58%;width:64%;transform:rotate(8deg)"></i></div>
+            <b>Collision distortion</b><p>Direction, speed, or deformation does not respond causally after contact.</p>
+          </div>
+          <div class="failure">
+            <div class="failure-scene"><i class="ball b3" style="width:56px;height:18px;border-radius:50% 50% 60% 40%"></i><i class="ball b2" style="width:34px;height:16px"></i></div>
+            <b>Violation of mass conservation</b><p>Liquid or objects appear or disappear out of nowhere, or have abnormal volume after splitting.</p>
+          </div>
+          <div class="failure">
+            <div class="failure-scene"><span style="position:absolute;left:48%;top:5%;bottom:0;border-left:4px solid rgba(255,255,255,.18)"></span><i class="ball b1" style="left:42%;top:48%"></i></div>
+            <b>Interpenetration and misaligned contact</b><p>The object crosses the boundary, but there is no occlusion or reaction.</p>
+          </div>
+          <div class="failure">
+            <div class="failure-scene"><span style="position:absolute;left:18%;right:18%;bottom:26%;height:4px;background:rgba(255,255,255,.18)"></span><i class="ball b4" style="top:10%;left:45%"></i></div>
+            <b>The support relation disappears</b><p>A person or object continues its original motion after losing support.</p>
+          </div>
+        </div>
+        <div class="callout rose-call"><strong>First distinction:</strong>Temporal smoothness and appearance continuity are necessary for physical consistency, but they are insufficient as evidence.</div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a>
+          <a href="https://arxiv.org/abs/2410.05363">PhyGenBench</a>
+          <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This slide uses five types of failure to build intuition. Emphasize that “looking continuous” does not establish physical correctness: interpolation can be smooth while motion direction, contact response, or conservation relationships remain wrong.</p>
+          <p>These five abstract illustrations serve only to establish failure types. Later method slides discuss where constraints are applied and how strong the evidence is, without treating individual qualitative examples as quantitative conclusions.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a> · <a href="https://arxiv.org/abs/2410.05363">PhyGenBench</a> · <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-3" data-title="What physical consistency means">
+      <div class="stage">
+        <span class="section-no">03</span>
+        <p class="kicker">Definition</p>
+        <h2 class="title">What physical consistency means</h2>
+        <div class="content grid asym center">
+          <div class="stack">
+            <div class="big-quote">Objects in the generated video<strong>Motion</strong>、<strong>Interaction</strong>and<strong>State changes</strong>, should follow real-world physical laws.</div>
+            <div class="callout blue-call"><strong>We evaluate how things evolve:</strong>Given the state and conditions, can the subsequent changes be explained by a plausible mechanism?</div>
+          </div>
+          <div class="stack">
+            <div class="law-line"><b>Kinematics</b><span>Position, velocity, acceleration</span><code>x(t), v(t), a(t)</code></div>
+            <div class="law-line"><b>Dynamics</b><span>Forces, mass, and contact response</span><code>F = ma</code></div>
+            <div class="law-line"><b>Conservation and constraints</b><span>Mass, momentum, energy, boundaries</span><code>ΔQ ≈ 0</code></div>
+            <div class="law-line"><b>Materials and Fields</b><span>Rigid bodies, fluids, elastoplasticity, light and heat</span><code>state → state'</code></div>
+          </div>
+        </div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2504.02918">Morpheus · law-based evaluation</a>
+          <a href="https://arxiv.org/abs/2410.05363">PhyGenBench · broader phenomena</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>Keep the definition simple: we are neither reinventing physics nor requiring a full set of equations for every open-world video. The criterion is “whether the evolution is consistent with real-world laws.”</p>
+          <p>The four categories on the right only illustrate the range of physical laws involved and imply no capability hierarchy. Most current quantitative studies focus on kinematics and Newtonian rigid-body dynamics; materials, fluids, light, and heat more often rely on qualitative judgments from humans or VLMs.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2504.02918">Morpheus</a> · <a href="https://arxiv.org/abs/2410.05363">PhyGenBench</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-4" data-title="Multiple sources and locations of physical knowledge">
+      <div class="stage">
+        <span class="section-no">04</span>
+        <p class="kicker orange">The landscape</p>
+        <h2 class="title">Multiple sources and locations of physical knowledge</h2>
+        <p class="subtitle">The range of knowledge sources and where they are used has continued to expand, rather than following a history of replacement from “external → internal”.</p>
+        <div class="content flow">
+          <div class="flow-node"><b>Simulator and explicit state</b><span>Compute the state and trajectory first, then pass them to the generator for rendering.</span></div>
+          <div class="flow-arrow">↔</div>
+          <div class="flow-node violet-node"><b>VLM / Learned dynamics</b><span>Plan motion, predict trajectories, and provide training supervision.</span></div>
+          <div class="flow-arrow">↔</div>
+          <div class="flow-node orange-node"><b>Data, Representations, and reward</b><span>Changes the generator weights through training or post-training.</span></div>
+          <div class="flow-arrow">↔</div>
+          <div class="flow-node mint-node"><b>Search, guidance, and correction</b><span>Search the existing distribution at inference time for more plausible results.</span></div>
+        </div>
+        <div class="grid two" style="margin-top:18px">
+          <div class="callout blue-call"><strong>Position question:</strong>Is physical knowledge in the generator, an auxiliary module, the input, or the inference system?</div>
+          <div class="callout"><strong>Question about the evidence:</strong>Is the model following a specified outcome or inferring it from the physical conditions?</div>
+        </div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2501.10928">Generative Physical AI in Vision Survey</a>
+          <a href="https://arxiv.org/abs/2503.21765">Physics Cognition Survey</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This slide maps the whole talk. The four approaches can coexist in a single system. For example, PhyCo uses simulation data, explicit attribute maps, and VLM reward together. A classification based only on year or a binary “explicit/implicit” split is therefore insufficient.</p>
+          <p>The main method in each subsequent paper uses the same “what changed” labels to avoid mistaking improvements in system output for new knowledge acquired by the generator’s weights.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2501.10928">Generative Physical AI in Vision: A Survey</a> · <a href="https://arxiv.org/abs/2503.21765">Physics Cognition Survey</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-5" data-title="Knowledge source by entry stage">
+      <div class="stage">
+        <span class="section-no">05</span>
+        <p class="kicker">Source × stage</p>
+        <h2 class="title small">Knowledge source by entry stage</h2>
+        <div class="content">
+          <table class="matrix">
+            <thead>
+              <tr><th>Knowledge source ↓ / Stage of introduction →</th><th>Planning before generation</th><th>Training / post-training</th><th>Control during generation</th><th>Post-inference evaluation / correction</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Simulator and explicit state</td><td class="yes">Initial state → trajectory</td><td class="yes">Simulation data / attributes</td><td class="yes">flow / track / map</td><td class="maybe">Reconstruct, then simulate</td></tr>
+              <tr><td>VLM / Video understanding model</td><td class="yes">Events and coarse trajectories</td><td class="yes">Representation / reward</td><td class="maybe">Prompts and guidance</td><td class="yes">judge / verifier</td></tr>
+              <tr><td>Real or simulated video</td><td class="no">—</td><td class="yes">SFT / preference</td><td class="no">—</td><td class="maybe">Actual future as reference</td></tr>
+              <tr><td>Human and model feedback</td><td class="maybe">Rule description</td><td class="yes">DPO / RL</td><td class="maybe">Online selection</td><td class="yes">Ranking and retries</td></tr>
+              <tr><td>Measurable physical laws</td><td class="maybe">Equation Prior</td><td class="yes">loss / reward</td><td class="maybe">Constraint guidance</td><td class="yes">Physical-law residual</td></tr>
+            </tbody>
+          </table>
+          <div class="callout blue-call" style="margin-top:18px"><strong>No single best entry point:</strong>What matters is where the constraints reside, what reasoning depends on, and how strong a guarantee it can provide.</div>
+        </div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2501.10928">Survey taxonomy</a>
+          <a href="https://arxiv.org/abs/2503.21765">Survey taxonomy</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This matrix organizes the material that follows. It deliberately allows a paper to occupy multiple cells because real systems often use several supervision interfaces at once.</p>
+          <p>The matrix does not rank maturity. Being “closer to the model’s internals” does not automatically make an approach more advanced. External simulation may be more verifiable, while internalizing knowledge through training may be more open-ended but offer weaker guarantees.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2501.10928">Generative Physical AI in Vision</a> · <a href="https://arxiv.org/abs/2503.21765">Physics Cognition Survey</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-6" data-title="Audit each component and each claim">
+      <div class="stage">
+        <span class="section-no">06</span>
+        <p class="kicker orange">Audit lens</p>
+        <h2 class="title">Audit each component and each claim</h2>
+        <div class="content grid asym-r center">
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node orange-node"><b>Generator</b><span>Do the weights or what is being modeled change?</span></div>
+              <div class="flow-node"><b>Auxiliary module</b><span>Are the dynamics, VLM, and reward trained separately?</span></div>
+              <div class="flow-node mint-node"><b>Input</b><span>Do we need trajectories, forces, materials, or ground truth?</span></div>
+              <div class="flow-node violet-node"><b>Reasoning</b><span>Does it add sampling, search, or correction?</span></div>
+            </div>
+            <div class="callout"><strong>Evidence ladder:</strong>Examples / VLM scores → measurable regularities → parameter extrapolation → single-variable interventions → mechanism stability across appearances.</div>
+          </div>
+          <div class="axis">
+            <span class="axis-label">Weak evidence</span>
+            <h3>“The whole system performs better”</h3>
+            <p>This only shows that the combined output improves and cannot identify where the knowledge comes from.</p>
+            <h3 style="margin-top:42px">“The model learned the mechanism”</h3>
+            <p>Requires changes to the weights and stable responses to unseen conditions and controlled interventions.</p>
+            <div class="axis-bottom">Strong evidence · mechanism-level</div>
+          </div>
+        </div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2510.11512">LikePhys · model-internal preference</a>
+          <a href="https://arxiv.org/abs/2601.10553">WMReward · inference-time alignment</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This is the report’s “audit lens”, not a separate chapter on causality. For each paper, first ask which of the four components changed, then ask what level the evidence supports.</p>
+          <p>Note in particular: Best-of-N at inference time can improve system performance without adding physical knowledge to the weights. Conversely, training the weights does not by itself show that the model has learned composable rules.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2510.11512">LikePhys</a> · <a href="https://arxiv.org/abs/2601.10553">WMReward</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-7" data-title="Let simulation compute motion and generation render it">
+      <div class="stage">
+        <span class="section-no">07</span>
+        <p class="kicker">Part I · Explicit control</p>
+        <h2 class="title">Let simulation compute motion and generation render it</h2>
+        <p class="subtitle">First obtain a physically acceptable motion skeleton, then let the generator handle visual realism.</p>
+        <div class="content" style="display:flex;align-items:center">
+          <div class="flow" style="width:100%">
+            <div class="flow-node"><b>Input</b><span>Text / Single Image / Intervention</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node orange-node"><b>Initial state estimation</b><span>Geometry, materials, contact, velocity</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node violet-node"><b>Physical evolution</b><span>Simulator or learned dynamics</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node mint-node"><b>Control signal</b><span>Trajectories, flow, attribute maps</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node"><b>Video generation</b><span>Render and fill in textures and details</span></div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen">Generator</span><span class="change aux on">Auxiliary module</span><span class="change input on">Input</span><span class="change infer on">Inference system</span><span class="chip system">SYSTEM-LEVEL</span></div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2311.12631">GPT4Motion</a>
+          <a href="https://arxiv.org/abs/2409.18964">PhysGen</a>
+          <a href="https://arxiv.org/abs/2603.06408">PSIVG</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>Explicit approaches separate “computing motion” from “rendering video.” This usually provides a clearer physical basis, but overall correctness depends on state estimation, parameters, boundary conditions, and simulator coverage.</p>
+          <p>The labels here reflect typical systems: the main changes are in auxiliary modules, inputs, and the inference pipeline, while the generator itself may stay the same. Some later methods combine approaches during training, so each slide will label the specifics.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2311.12631">GPT4Motion</a> · <a href="https://arxiv.org/abs/2409.18964">PhysGen</a> · <a href="https://arxiv.org/abs/2603.06408">Physical Simulator In-the-Loop Video Generation</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-8" data-title="Classical simulation pipelines">
+      <div class="stage">
+        <span class="section-no">08</span>
+        <p class="kicker orange">External simulator</p>
+        <h2 class="title">Classical simulation pipelines</h2>
+        <div class="content timeline" style="--cols:3">
+          <div class="time-node">
+            <div class="time-year">2023</div>
+            <b><a class="paper-link" href="https://arxiv.org/abs/2311.12631">GPT4Motion</a></b>
+            <span>GPT-4 writes Blender scripts; a physics engine creates the basic motion, which a diffusion model then renders visually.</span>
+            <i class="time-dot"></i>
+          </div>
+          <div class="time-node">
+            <div class="time-year">2024</div>
+            <b><a class="paper-link" href="https://arxiv.org/abs/2409.18964">PhysGen</a></b>
+            <span>Single-image understanding → image-space rigid-body simulation → video diffusion refinement.</span>
+            <i class="time-dot"></i>
+          </div>
+          <div class="time-node">
+            <div class="time-year">2026</div>
+            <b><a class="paper-link" href="https://arxiv.org/abs/2603.06408">PSIVG</a></b>
+            <span>Template video → 4D reconstruction → simulated trajectory → generative refinement, forming a simulator-in-the-loop pipeline.</span>
+            <i class="time-dot"></i>
+          </div>
+        </div>
+        <div class="callout"><strong>Boundary:</strong>A more explicit trajectory does not ensure an accurate estimate of the world state. Incorrect geometry, materials, or contact will be “precisely simulated”.</div>
+        <div class="change-strip"><b>What changed</b><span class="change gen">Generator</span><span class="change aux on">Auxiliary module</span><span class="change input on">Input</span><span class="change infer on">Inference system</span><span class="chip system">SYSTEM-LEVEL</span></div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2311.12631">GPT4Motion</a>
+          <a href="https://arxiv.org/abs/2409.18964">PhysGen</a>
+          <a href="https://vcai.mpi-inf.mpg.de/projects/PSIVG/">PSIVG project</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>The methods in the three papers show increasingly tight coupling between simulator and generator: from generating Blender scripts from text, to reconstructing from a single image and simulating in image space, to reconstructing a scene from a generated template, simulating it, and feeding the results back to correct the video.</p>
+          <p>Avoid framing this as the simulator eventually dropping out. PSIVG brings the simulator back into the inference loop. The shared bottlenecks are state recovery and domain coverage. Rendering fidelity is secondary.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2311.12631">GPT4Motion</a> · <a href="https://arxiv.org/abs/2409.18964">PhysGen</a> · <a href="https://arxiv.org/abs/2603.06408">PSIVG</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-9" data-title="Initial state can be harder than the solver">
+      <div class="stage">
+        <span class="section-no">09</span>
+        <p class="kicker">State identifiability</p>
+        <h2 class="title">Initial state can be harder than the solver</h2>
+        <div class="content grid asym-r center">
+          <div class="state-stack">
+            <div class="state-layer"><b>Geometry</b><span>3D shape, thickness, and structure behind occlusions</span></div>
+            <div class="state-layer"><b>Material properties</b><span>Mass, material, friction, coefficient of restitution</span></div>
+            <div class="state-layer"><b>Relationships</b><span>Contact, support, connections, and boundary conditions</span></div>
+            <div class="state-layer"><b>Dynamics</b><span>Initial velocity, angular velocity, external forces, and constraints</span></div>
+          </div>
+          <div class="stack">
+            <div class="equation">image → ? state → simulator → future<small>A single image provides only a projection; multiple hidden states can explain the same appearance yet lead to different futures.</small></div>
+            <div class="panel blue-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2411.17189">PhysMotion</a></h3>
+              <p>Construct 3D Gaussian primitives from a single image, simulate intermediate motion with continuum mechanics / MPM, and refine the appearance using a diffusion model.</p>
+            </div>
+            <div class="callout rose-call"><strong>Non-identifiability:</strong>If the input does not uniquely determine the initial state, even a highly accurate simulation can only give a conditionally correct result.</div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen">Generator</span><span class="change aux on">Auxiliary module</span><span class="change input on">Input</span><span class="change infer on">Inference system</span><span class="chip system">SYSTEM-LEVEL</span></div>
+        <div class="source"><a href="https://arxiv.org/abs/2411.17189">PhysMotion · Physics-Grounded Dynamics From a Single Image</a></div>
+        <aside class="speaker-notes">
+          <p>PhysMotion connects single-image reconstruction, continuum simulation, and generative refinement; it also exposes a core challenge for explicit physics: an image does not tell us how heavy an object is, what its back looks like, how much friction there is, or whether the object is fixed in place.</p>
+          <p>So getting from “the simulator computes accurately” to “the video prediction is correct” still requires state identification. Future benchmarks must also record whether the initial state is observable.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2411.17189">PhysMotion</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-10" data-title="Motion outcomes versus physical causes">
+      <div class="stage">
+        <span class="section-no">10</span>
+        <p class="kicker orange">Outcome vs cause</p>
+        <h2 class="title">Motion outcomes versus physical causes</h2>
+        <div class="content grid two center">
+          <div class="axis">
+            <span class="axis-label">Outcome-like control</span>
+            <h3>Motion outcome category</h3>
+            <p>mask sequence · depth / edge · optical flow · 2D / 3D trajectory</p>
+            <div class="callout blue-call" style="margin-top:24px"><strong>Most of the future is already given:</strong>The evaluation more closely measures control adherence and rendering quality.</div>
+            <div class="axis-bottom">“Follow this path”</div>
+          </div>
+          <div class="axis">
+            <span class="axis-label">Cause-like condition</span>
+            <h3>Physical conditioning category</h3>
+            <p>Position / velocity · force · mass · friction · restitution · material</p>
+            <div class="callout" style="margin-top:24px"><strong>Evolution still needs to be inferred:</strong>When conditions change within the same scene, future outcomes should change according to the underlying laws.</div>
+            <div class="axis-bottom">“What happens after this force is applied?”</div>
+          </div>
+        </div>
+        <div class="verdict"><span>trajectory more closely resembles<strong class="blue">Answer</strong>; force is more like<strong class="orange">Reason</strong>. Both are usable, but they support different conclusions about “physical understanding”.</span></div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2412.11785">InterDyn</a>
+          <a href="https://arxiv.org/abs/2509.20358">PhysCtrl</a>
+          <a href="https://arxiv.org/abs/2604.28169">PhyCo</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This is the core of the third audit finding. A trajectory has value, but it usually already specifies “how to move”. Rendering it as specified demonstrates effective control, but cannot by itself establish that the model understands what caused the trajectory.</p>
+          <p>Stronger evidence comes from holding appearance and scene fixed, changing only force, mass, or friction, observing whether future outcomes change according to physical relationships, and then testing generalization across appearances.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2412.11785">InterDyn</a> · <a href="https://arxiv.org/abs/2509.20358">PhysCtrl</a> · <a href="https://arxiv.org/abs/2604.28169">PhyCo</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-11" data-title="InterDyn: infer responses to one controlled entity">
+      <div class="stage">
+        <span class="section-no">11</span>
+        <p class="kicker">Boundary case · InterDyn</p>
+        <h2 class="title small">InterDyn: infer responses to one controlled entity</h2>
+        <div class="content grid asym-r center">
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node mint-node"><b>Initial frame</b><span>Scenes and objects</span></div>
+              <div class="flow-arrow">+</div>
+              <div class="flow-node orange-node"><b>driving entity</b><span>The user provides a mask sequence</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node"><b>Video diffusion</b><span>Generate the full interaction</span></div>
+            </div>
+            <div class="flow">
+              <div class="flow-node violet-node"><b>Future A</b><span>The struck object rotates to the left</span></div>
+              <div class="flow-node violet-node"><b>Future B</b><span>The struck object slides to a stop</span></div>
+              <div class="flow-node violet-node"><b>Future C</b><span>Chain reactions across multiple objects</span></div>
+            </div>
+          </div>
+          <div class="stack">
+            <span class="chip hybrid">CONTROL / INFERENCE BOUNDARY</span>
+            <div class="big-quote"><strong>InterDyn</strong> Have the model fill in interaction objects that are outside direct control.</div>
+            <div class="callout blue-call"><strong>Positive evidence:</strong>The model generates other objects’ responses under the control conditions, without reproducing the entire future pixel for pixel.</div>
+            <div class="callout"><strong>Audit questions:</strong>Does the mask sequence already encode most of the collision timing and motion outcomes?</div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen">SVD backbone frozen</span><span class="change aux on">Control branch</span><span class="change input on">mask sequence</span><span class="change infer">Inference system</span><span class="chip hybrid">HYBRID</span></div>
+        <div class="source"><a href="https://arxiv.org/abs/2412.11785">InterDyn: Controllable Interactive Dynamics with Video Diffusion Models</a></div>
+        <aside class="speaker-notes">
+          <p>InterDyn is a good boundary case between control adherence and physical inference. The user controls only the driving entity, and the model must generate the responses of other objects. Multiple futures can be sampled.</p>
+          <p>But the input is a complete mask sequence that already specifies the driving object’s position over time and the timing of collisions. The paper freezes the SVD backbone and trains the control branch; this goes beyond pure trajectory rendering, but still falls short of “inferring motion from forces.”</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2412.11785">InterDyn</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-12" data-title="VLMs as physical planners">
+      <div class="stage">
+        <span class="section-no">12</span>
+        <p class="kicker violet">VLM planning</p>
+        <h2 class="title">VLMs as physical planners</h2>
+        <div class="content grid asym center">
+          <div class="stack">
+            <div class="big-quote">First translate open-world “common sense” into<strong>Coarse motion plan</strong>, then pass it to the video model to carry out.</div>
+            <div class="callout rose-call"><strong>Chain of risks:</strong>Planning hallucination → temporary motion deviation → flow error → amplification by the generator.</div>
+          </div>
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node mint-node"><b>Text / Image</b><span>Open-ended scenes</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node violet-node"><b>VLM reasoning</b><span>Event order + coarse trajectories</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node orange-node"><b>Temporary motion</b><span>Synthesize and extract optical flow</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node"><b>Video generation</b><span>Controlled by flow</span></div>
+            </div>
+            <div class="panel violet-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2503.23368">VLIPP</a> 's trade-offs</h3>
+              <p>Coverage is more open-ended than with hand-written simulators, but “semantically plausible trajectories” do not automatically obey precise physical laws.</p>
+            </div>
+            <div class="callout blue-call"><strong>Boundary classification:</strong><a class="paper-link" href="https://arxiv.org/abs/2505.21653">DiffPhy</a> It also uses LLM/MLLM, but uses it as a training objective to supervise and fine-tune the generator, so it goes in the next section.</div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed · VLIPP</b><span class="change gen">Generator</span><span class="change aux on">VLM planner</span><span class="change input on">Control input</span><span class="change infer on">Inference system</span><span class="chip system">SYSTEM-LEVEL</span></div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2503.23368">Towards Physically Plausible Video Generation via VLM Planning</a>
+          <a href="https://arxiv.org/abs/2505.21653">DiffPhy</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>VLIPP's VLM first plans motion at a coarse level, then converts the provisional motion into optical flow to control the video model. This covers open-ended objects and events beyond the simulator's assets.</p>
+          <p>Errors can accumulate across stages, and the VLM’s physical reasoning may fail to satisfy quantitative laws. DiffPhy also obtains physical context from a language model, but it uses MLLM supervision to fine-tune the generator and belongs under training supervision.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2503.23368">VLIPP paper</a> · <a href="https://arxiv.org/abs/2505.21653">DiffPhy</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-13" data-title="Learned dynamics modules">
+      <div class="stage">
+        <span class="section-no">13</span>
+        <p class="kicker orange">Learned dynamics</p>
+        <h2 class="title small">Learned dynamics modules</h2>
+        <div class="content grid two center">
+          <div class="panel blue-line">
+            <span class="chip system">LATENT DYNAMICS MODULE</span>
+            <h3 style="margin-top:14px"><a class="paper-link" href="https://arxiv.org/abs/2509.21309">NewtonGen</a></h3>
+            <div class="equation" style="font-size:clamp(21px,2.1vw,36px)">state + parameter<br>→ Neural Newtonian Dynamics</div>
+            <ul>
+              <li>Learn position, velocity, and the evolution of general dynamics</li>
+              <li>Outputs latent dynamics guidance</li>
+              <li>Emphasize control over initial conditions and dynamics parameters</li>
+            </ul>
+            <div class="change-strip"><b>What changed</b><span class="change gen">Video generator</span><span class="change aux on">NND</span><span class="change input on">Conditioning</span><span class="change infer">Search</span></div>
+          </div>
+          <div class="panel orange-line">
+            <span class="chip system">3D TRAJECTORY MODULE</span>
+            <h3 style="margin-top:14px"><a class="paper-link" href="https://arxiv.org/abs/2509.20358">PhysCtrl</a></h3>
+            <div class="equation" style="font-size:clamp(21px,2.1vw,36px)">3D points + force + material<br>→ trajectory diffusion</div>
+            <ul>
+              <li>Covers elastic, sand, plasticine, rigid</li>
+              <li>Drive video generation with 3D point trajectories</li>
+              <li>Training data come from large-scale physics simulations</li>
+            </ul>
+            <div class="change-strip"><b>What changed</b><span class="change gen">Video generator</span><span class="change aux on">Dynamics network</span><span class="change input on">Forces / physical properties</span><span class="change infer">Search</span></div>
+          </div>
+        </div>
+        <div class="callout blue-call"><strong>Shared conclusion:</strong>Physical knowledge resides mainly in a separate dynamics module. The video generator receives its output, which alone does not establish that the backbone has internalized the full dynamics.</div>
+        <div class="source">
+          <a href="https://yuyuanspace.com/NewtonGen/">NewtonGen project</a>
+          <a href="https://cwchenwang.github.io/physctrl/">PhysCtrl project · 550K simulated animations reported</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>NewtonGen and PhysCtrl both replace hand-written solvers with learnable dynamics. NewtonGen’s NND aims to cover multiple types of Newtonian motion; PhysCtrl uses conditional diffusion to predict 3D point trajectories, with inputs including force and material parameters.</p>
+          <p>The official PhysCtrl abstract reports training the trajectory network on 550,000 simulated animations. This number illustrates the scale of supervision only, without comparing efficiency against other methods.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2509.21309">NewtonGen</a> · <a href="https://arxiv.org/abs/2509.20358">PhysCtrl</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-14" data-title="PhyCo: simulation leaves inference, conditions remain explicit">
+      <div class="stage">
+        <span class="section-no">14</span>
+        <p class="kicker mint">Training transfers simulator knowledge</p>
+        <h2 class="title small">PhyCo: simulation leaves inference, conditions remain explicit</h2>
+        <div class="content grid asym-r center">
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node orange-node"><b>Simulator</b><span>Systematically vary friction / restitution / deformation / force</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node"><b>100K+ videos</b><span>Pixel-aligned attribute maps + video</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node violet-node"><b>ControlNet SFT</b><span>frozen video backbone</span></div>
+            </div>
+            <div class="flow">
+              <div class="flow-node violet-node"><b>VLM reward</b><span>Q&amp;A for attribute control</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node mint-node"><b>Inference</b><span>Initial image + text + attribute map</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node"><b>Video</b><span>No online simulator required</span></div>
+            </div>
+          </div>
+          <div class="stack">
+            <span class="chip hybrid">TRAINING + EXPLICIT CONDITION</span>
+            <div class="big-quote"><a class="paper-link" href="https://arxiv.org/abs/2604.28169">PhyCo</a> Convert simulation knowledge into<strong>Learnable control interface</strong>。</div>
+            <div class="callout"><strong>Still explicit:</strong>Inference requires no simulator or geometric reconstruction, but the user still needs to provide a physical property map.</div>
+            <div class="callout blue-call"><strong>Precisely:</strong>ControlNet is trained; the official project page states that the video diffusion backbone stays frozen.</div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen">frozen backbone</span><span class="change aux on">ControlNet + VLM reward</span><span class="change input on">Attribute graph</span><span class="change infer">Online simulation</span><span class="chip hybrid">HYBRID</span></div>
+        <div class="source"><a href="https://phyco-video.github.io/">PhyCo project · CVPR 2026</a></div>
+        <aside class="speaker-notes">
+          <p>PhyCo is a good culmination of the explicit approach: The simulator is used only at the data stage and does not run at inference time; the inputs still contain pixel-aligned attribute maps for friction, restitution, deformation, and force.</p>
+          <p>The official project page reports over 100,000 simulated videos and states that it freezes the Cosmos-Predict2 backbone, trains ControlNet, and then uses a VLM reward to improve control fidelity. The improvement is therefore in the plug-in control branch, and should not be described as the base generator having learned physics comprehensively.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2604.28169">PhyCo paper</a> · <a href="https://phyco-video.github.io/">PhyCo official project</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-15" data-title="Changing how the model generates">
+      <div class="stage">
+        <span class="section-no">15</span>
+        <p class="kicker orange">Part II · Training and inference</p>
+        <h2 class="title small">Changing how the model generates</h2>
+        <p class="subtitle">The five supervision interfaces act on the weights; inference strategies change system outputs while leaving weights fixed.</p>
+        <div class="content spectrum">
+          <div class="bar" style="--h:45%"><span><b>Data</b><br>Simulated / real video</span></div>
+          <div class="bar" style="--h:58%"><span><b>Training objective</b><br>temporal / physics loss</span></div>
+          <div class="bar" style="--h:72%"><span><b>Representation alignment</b><br>foundation features</span></div>
+          <div class="bar" style="--h:84%"><span><b>preference</b><br>human / VLM / real data</span></div>
+          <div class="bar" style="--h:95%"><span><b>Rule-based reward</b><br>measurable proxy</span></div>
+          <div class="bar" style="--h:76%"><span><b>latent dynamics</b><br>state prediction</span></div>
+          <div class="bar" style="--h:60%"><span><b>inference</b><br>search / guidance</span></div>
+        </div>
+        <div class="grid two" style="margin-top:16px">
+          <div class="callout"><strong class="orange">Model-level：</strong>The generator's weights, representations, or prediction targets are modified.</div>
+          <div class="callout blue-call"><strong class="blue">System-level：</strong>The weights stay fixed, and an evaluator, search, or sampling strategy improves the results.</div>
+        </div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2503.09595">PISA</a>
+          <a href="https://arxiv.org/abs/2505.23656">VideoREPA</a>
+          <a href="https://arxiv.org/abs/2601.10553">WMReward</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This section breaks “improving the model itself” into specific interfaces: data, objectives, representations, reward, and latent dynamics. They all change some weights, but the strength of the evidence for physical capabilities varies.</p>
+          <p>The final two slides turn to inference-time approaches. These may show that the model already has usable signals, or they may simply find better samples with an external scorer.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2503.09595">PISA</a> · <a href="https://arxiv.org/abs/2505.23656">VideoREPA</a> · <a href="https://arxiv.org/abs/2601.10553">WMReward</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-16" data-title="PISA: what can a little physics data teach?">
+      <div class="stage">
+        <span class="section-no">16</span>
+        <p class="kicker orange">Controlled post-training</p>
+        <h2 class="title small">PISA: what can a little physics data teach?</h2>
+        <div class="content grid asym-r center">
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node orange-node"><b>Controlled simulation of free fall</b><span>A small amount of task-specific data</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node"><b>SFT</b><span>Change generation behavior</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node violet-node"><b>Physics reward</b><span>Continue correcting</span></div>
+            </div>
+            <div class="grid three">
+              <div class="panel flat blue-line"><h3>Seen range</h3><p>Behavior improves most near the heights, speeds, and appearances seen in training.</p></div>
+              <div class="panel flat orange-line"><h3>OOD parameters</h3><p>Trajectory extrapolation is unstable at unseen heights and speeds.</p></div>
+              <div class="panel flat rose-line"><h3>New composition</h3><p>A single falling-object behavior cannot establish compositional, general-purpose physics.</p></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="big-quote">It proved that<strong>post-training can teach behavior</strong>; it also exposes the gap between “behavioral templates” and “physical laws.”</div>
+            <div class="callout rose-call"><strong>Alternative explanation:</strong>The model may simply fit a video template for “objects moving downward” without learning a gravity mechanism that supports interventions.</div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen on">Generator weights</span><span class="change aux on">reward model</span><span class="change input">Explicit Input</span><span class="change infer">Search</span><span class="chip model">MODEL-LEVEL</span></div>
+        <div class="source"><a href="https://arxiv.org/abs/2503.09595">PISA Experiments: Exploring Physics Post-Training by Watching Stuff Drop</a></div>
+        <aside class="speaker-notes">
+          <p>PISA is the best candidate for an in-depth discussion because it has both positive and negative results. A small amount of controlled free-fall data can substantially change model behavior, and a dedicated reward can improve it further.</p>
+          <p>But the paper also shows limitations in generalization and distribution modeling. The most cautious conclusion is that “the model learned a family of behaviors,” rather than that “the model mastered the law of gravity.”</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2503.09595">PISA Experiments</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-17" data-title="A physics curriculum in training data">
+      <div class="stage">
+        <span class="section-no">17</span>
+        <p class="kicker">Physics curriculum</p>
+        <h2 class="title">A physics curriculum in training data</h2>
+        <div class="content grid four">
+          <div class="panel blue-line">
+            <h3><a class="paper-link" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/0856bc553d3e3b9827e5140d0ad3bf8d-Abstract-Conference.html">WISA</a></h3>
+            <p>Break each law into a textual description, a qualitative category, and quantitative attributes. The camera-ready version uses WISA-80K.</p>
+          </div>
+          <div class="panel violet-line">
+            <h3>Synthetic video</h3>
+            <p>Systematically vary initial states and parameters to obtain training samples that can be paired, measured, and intervened on.</p>
+          </div>
+          <div class="panel orange-line">
+            <h3><a class="paper-link" href="https://arxiv.org/abs/2603.26285">PhysVid</a></h3>
+            <p>Describe states, interactions, and constraints for local temporal blocks; add negative physics prompts at inference time.</p>
+          </div>
+          <div class="panel mint-line">
+            <h3><a class="paper-link" href="https://arxiv.org/abs/2505.21653">DiffPhy</a></h3>
+            <p>An LLM generates physical context and an MLLM provides training supervision to jointly fine-tune the video diffusion model.</p>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:18px">
+          <div class="callout blue-call"><strong>More explicit:</strong>Supervision shifts from “this video is good” to states, events, parameters, and constraints.</div>
+          <div class="callout"><strong>Still limited:</strong>The model may learn category or motion templates. Temporal coherence cannot substitute for force and material modeling either.</div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen on">Generator weights</span><span class="change aux on">Data / Supervision Module</span><span class="change input">Inference inputs depend on the method</span><span class="change infer">Search</span><span class="chip model">MODEL-LEVEL</span></div>
+        <div class="source">
+          <a href="https://wisav1.github.io/">WISA camera-ready project · WISA-80K</a>
+          <a href="https://arxiv.org/abs/2603.26285">PhysVid</a>
+          <a href="https://arxiv.org/abs/2505.21653">DiffPhy</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This slide shows how data supervision is becoming more structured, without covering the papers one by one. The latest WISA camera-ready version uses WISA-80K and separates physical supervision into text, categories, and quantitative attributes. PhysVid refines a global prompt into states and constraints for local temporal blocks. DiffPhy involves LLM/MLLM directly in training supervision.</p>
+          <p>Temporal-aware flow matching can be mentioned as a spoken aside: Temporal correlations are a necessary foundation, but without contact, force, or material signals, they do not in themselves constitute physical laws.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/0856bc553d3e3b9827e5140d0ad3bf8d-Abstract-Conference.html">WISA camera-ready</a> · <a href="https://arxiv.org/abs/2603.26285">PhysVid</a> · <a href="https://arxiv.org/abs/2505.21653">DiffPhy</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-18" data-title="Borrowing representations from video models">
+      <div class="stage">
+        <span class="section-no">18</span>
+        <p class="kicker violet">Representation alignment</p>
+        <h2 class="title">Borrowing representations from video models</h2>
+        <div class="content grid asym center">
+          <div class="stack">
+            <div class="flow vertical">
+              <div class="flow-node violet-node"><b>Frozen video encoder</b><span>Spatiotemporal token relationships / motion subspace</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node orange-node"><b>Alignment loss</b><span>Distill teacher relationships into the generator's intermediate layers</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node"><b>Video diffusion</b><span>Continue to complete denoising and generation</span></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="panel blue-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2505.23656">VideoREPA</a></h3>
+              <p>Align the foundation model's spatiotemporal token relationships to transfer a stronger prior on video structure.</p>
+            </div>
+            <div class="panel orange-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2510.19022">MoAlign</a></h3>
+              <p>Points out that general-purpose representations entangle appearance and motion, and first learns a motion subspace supervised by optical flow.</p>
+            </div>
+            <div class="callout rose-call"><strong>Limits of the evidence:</strong>A benchmark improvement shows that the representation is useful, but cannot by itself prove that it corresponds to an interpretable physical state that can be intervened on.</div>
+          </div>
+        </div>
+        <div class="footer-rail">
+          <div class="change-strip"><b>What changed</b><span class="change gen on">Intermediate representations in the generator</span><span class="change aux on">frozen teacher / aligner</span><span class="change input">Explicit Input</span><span class="change infer">Search</span><span class="chip model">MODEL-LEVEL</span></div>
+          <div class="source">
+            <a href="https://arxiv.org/abs/2505.23656">VideoREPA</a>
+            <a href="https://arxiv.org/abs/2510.19022">MoAlign · ICLR 2026</a>
+          </div>
+        </div>
+        <aside class="speaker-notes">
+          <p>VideoREPA hypothesizes that token relationships in video understanding models contain transferable spatiotemporal and physical information. MoAlign further points out that these features mix appearance and motion, and uses optical flow prediction to learn a purer motion subspace.</p>
+          <p>This approach does change the generator’s representations, but “better motion features” may still be video statistics rather than state variables that can be directly intervened on through mass, force, or friction.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2505.23656">VideoREPA</a> · <a href="https://arxiv.org/abs/2510.19022">MoAlign</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-19" data-title="Correcting generation through feedback">
+      <div class="stage">
+        <span class="section-no">19</span>
+        <p class="kicker orange">Preference and reward</p>
+        <h2 class="title">Correcting generation through feedback</h2>
+        <div class="content timeline" style="--cols:4">
+          <div class="time-node">
+            <div class="time-year">2024</div>
+            <b><a class="paper-link" href="https://arxiv.org/abs/2412.02617">AI Feedback</a></b>
+            <span>VLM binary feedback outperforms a simple CLIP / flow reward for dynamic interactions.</span>
+            <i class="time-dot"></i>
+          </div>
+          <div class="time-node">
+            <div class="time-year">2025.06</div>
+            <b><a class="paper-link" href="https://arxiv.org/abs/2506.18655">RDPO</a></b>
+            <span>Sample backward from real videos to automatically construct physical preference pairs.</span>
+            <i class="time-dot"></i>
+          </div>
+          <div class="time-node">
+            <div class="time-year">2025.08</div>
+            <b><a class="paper-link" href="https://arxiv.org/abs/2508.10858">PhysHPO</a></b>
+            <span>Four levels of preference: instance / state / motion / semantic.</span>
+            <i class="time-dot"></i>
+          </div>
+          <div class="time-node">
+            <div class="time-year">2025.11</div>
+            <b><a class="paper-link" href="https://arxiv.org/abs/2511.03997">PhysCorr</a></b>
+            <span>A dual reward that distinguishes within-object stability from between-object interactions.</span>
+            <i class="time-dot"></i>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="callout blue-call"><strong>Question 1:</strong>Does feedback come from humans, VLMs, real videos, or verifiable rules?</div>
+          <div class="callout"><strong>Question 2:</strong>Has the generator only learned shortcuts that cater to the evaluator's preferences?</div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen on">Generator weights</span><span class="change aux on">reward / preference pipeline</span><span class="change input">Explicit Input</span><span class="change infer">Usually adds no search</span><span class="chip model">MODEL-LEVEL</span></div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2412.02617">AI Feedback</a>
+          <a href="https://arxiv.org/abs/2506.18655">RDPO</a>
+          <a href="https://arxiv.org/abs/2508.10858">PhysHPO</a>
+          <a href="https://arxiv.org/abs/2511.03997">PhysCorr</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>The focus here is how feedback sources have evolved, from VLM judgments to automatically constructing preference data from real videos to physical reward organized by level and object. The individual formulas are omitted.</p>
+          <p>They all update the generator, but the evaluator still defines the training objective. If the evaluator mistakes clean visuals and smooth motion for physical correctness, the model may learn shortcuts that exploit the scorer.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2412.02617">Improving Dynamic Object Interactions with AI Feedback</a> · <a href="https://arxiv.org/abs/2506.18655">RDPO</a> · <a href="https://arxiv.org/abs/2508.10858">PhysHPO</a> · <a href="https://arxiv.org/abs/2511.03997">PhysCorr</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-20" data-title="Verifiable physical rewards">
+      <div class="stage">
+        <span class="section-no">20</span>
+        <p class="kicker mint">Verifiable reward</p>
+        <h2 class="title">Verifiable physical rewards</h2>
+        <div class="content grid asym-r center">
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node"><b>Generate video</b><span>candidate x</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node violet-node"><b>Frozen utilities</b><span>optical flow / appearance features</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node orange-node"><b>Physics proxy</b><span>v, a, mass-like signal</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node mint-node"><b>Reward</b><span>law residual ↓</span></div>
+            </div>
+            <div class="law-line"><b>Constant acceleration</b><span>Velocity should vary approximately linearly</span><code>Δv / Δt ≈ const.</code></div>
+            <div class="law-line"><b>Conservation of mass</b><span>Prevent degenerate solutions in which objects shrink / disappear</span><code>m(t) ≈ m(0)</code></div>
+            <div class="law-line"><b>Collision / Motion</b><span>Express measurable relationships as local constraints</span><code>residual → 0</code></div>
+          </div>
+          <div class="stack">
+            <div class="big-quote"><a class="paper-link" href="https://arxiv.org/abs/2512.00425">NewtonRewards</a>: from “looks plausible” to “can be computed reproducibly.”</div>
+            <div class="callout blue-call"><strong>More credible:</strong>The reward calculation rules are public, so the reward can be checked for each sample.</div>
+            <div class="callout"><strong>Narrower:</strong>The more specific and easier to verify a rule is, the fewer open-world phenomena it typically covers.</div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen on">Generator weights</span><span class="change aux on">Freeze the measurement tools</span><span class="change input">Explicit Input</span><span class="change infer">Search</span><span class="chip model">MODEL-LEVEL</span></div>
+        <div class="source"><a href="https://arxiv.org/abs/2512.00425">NewtonRewards · Post-Training Newton's Laws with Verifiable Rewards</a></div>
+        <aside class="speaker-notes">
+          <p>NewtonRewards uses frozen tools to extract measurable proxies from video: optical flow approximates velocity, high-level appearance features approximate mass, and these are used to construct rewards for constant acceleration and mass conservation.</p>
+          <p>Its advantage is that it is more verifiable than an overall VLM score; its limitations are measurement error in the proxies and a narrow range of applicable laws. PhysRVG can be mentioned verbally as related work, keeping unverified numbers off the main slide.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2512.00425">What about gravity in video generation? Post-Training Newton's Laws with Verifiable Rewards</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-21" data-title="Latent physical dynamics as prediction targets">
+      <div class="stage">
+        <span class="section-no">21</span>
+        <p class="kicker orange">Latent physical state</p>
+        <h2 class="title small">Latent physical dynamics as prediction targets</h2>
+        <div class="content grid asym center">
+          <div class="stack">
+            <div class="panel violet-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2603.00466">DreamWorld</a></h3>
+              <p>Jointly use pixels and multiple types of foundation-model feature to integrate geometry, semantics, and spatiotemporal knowledge into a world representation.</p>
+            </div>
+            <div class="flow-arrow" style="text-align:center">↓</div>
+            <div class="panel orange-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2604.08503">Phantom</a></h3>
+              <p>Predict both future visuals and latent physical dynamics, so the model also predicts the state that governs how the system evolves.</p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node mint-node"><b>observed frames</b><span>Visible appearance and motion</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node violet-node"><b>latent physics</b><span>Abstract physical state</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node orange-node"><b>future dynamics</b><span>State evolution</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node"><b>future video</b><span>Visual results</span></div>
+            </div>
+            <div class="grid three">
+              <div class="panel flat blue-line"><h3>Interpretable?</h3><p>Which states or attributes does the latent correspond to?</p></div>
+              <div class="panel flat orange-line"><h3>Can we intervene?</h3><p>Can changing mass, force, or material steer what happens next?</p></div>
+              <div class="panel flat mint-line"><h3>Transferable?</h3><p>Does the underlying dynamics mechanism hold after changing the appearance?</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen on">Generator prediction targets / weights</span><span class="change aux on">Multi-source teacher</span><span class="change input">Explicit Conditioning</span><span class="change infer">Search</span><span class="chip model">MODEL-LEVEL</span></div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2603.00466">DreamWorld</a>
+          <a href="https://arxiv.org/abs/2604.08503">Phantom</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>DreamWorld marks a transition from a single representation teacher to multi-source world representation. Phantom goes further: it jointly predicts latent physical dynamics and future video.</p>
+          <p>This is closer to an “internal model state”, but still requires three checks: whether the latent is interpretable, whether physical variables can be used to intervene on it, and whether the same mechanism is preserved across changes in appearance.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2603.00466">DreamWorld</a> · <a href="https://arxiv.org/abs/2604.08503">Phantom</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-22" data-title="Inference may reveal existing useful signals">
+      <div class="stage">
+        <span class="section-no">22</span>
+        <p class="kicker violet">Inference-time alignment</p>
+        <h2 class="title small">Inference may reveal existing useful signals</h2>
+        <div class="content grid asym-r center">
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node"><b>Same prompt</b><span>Multiple seeds / trajectories</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node violet-node"><b>Candidates A · B · C · …</b><span>Parallel or progressive generation</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node orange-node"><b>Physics scorer</b><span>world model / DiT feature probe</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node mint-node"><b>Preserve / Guide</b><span>More plausible trajectories</span></div>
+            </div>
+            <div class="grid two">
+              <div class="panel blue-line">
+                <h3><a class="paper-link" href="https://arxiv.org/abs/2601.10553">WMReward</a></h3>
+                <p>Use a latent world model’s predictive surprise to evaluate candidates and support Best-of-N and gradient guidance.</p>
+              </div>
+              <div class="panel violet-line">
+                <h3><a class="paper-link" href="https://arxiv.org/abs/2603.14294">Seeking Physics in Diffusion Noise</a></h3>
+                <p>Assess plausibility from intermediate DiT features and stop low-scoring denoising trajectories early.</p>
+              </div>
+            </div>
+          </div>
+          <div class="stack">
+            <span class="chip system">SYSTEM-LEVEL</span>
+            <div class="big-quote">Additional compute can find better samples,<strong>Does not equal</strong>The weights encode new physical knowledge.</div>
+            <div class="callout blue-call"><strong>Stronger inference:</strong>The frozen features contain at least some signal predictive of physical plausibility.</div>
+            <div class="callout"><strong>Cost:</strong>The comparison must account for the number of candidates, scorer bias, and additional compute.</div>
+          </div>
+        </div>
+        <div class="change-strip"><b>What changed</b><span class="change gen">Generator weights</span><span class="change aux on">world model / verifier</span><span class="change input">Input</span><span class="change infer on">Search / guidance</span><span class="chip system">SYSTEM-LEVEL</span></div>
+        <div class="source">
+          <a href="https://facebookresearch.github.io/WMReward/">WMReward official project</a>
+          <a href="https://arxiv.org/abs/2603.14294">Seeking Physics in Diffusion Noise</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>WMReward uses a VJEPA-2 latent world model as the reward, applying Best-of-N, gradient guidance, or both at inference time. Seeking Physics trains a lightweight verifier on intermediate denoising features from the video DiT and progressively prunes low-scoring trajectories.</p>
+          <p>Neither updates the video generator weights. They show that “combining an existing model with an external scorer can find better results” and that frozen features contain signals related to physical plausibility.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2601.10553">WMReward</a> · <a href="https://arxiv.org/abs/2603.14294">Seeking Physics in Diffusion Noise</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-23" data-title="Sampling can damage existing motion priors">
+      <div class="stage">
+        <span class="section-no">23</span>
+        <p class="kicker orange">Sampling dynamics</p>
+        <h2 class="title small">Sampling can damage existing motion priors</h2>
+        <div class="content grid asym center">
+          <div class="stack">
+            <div class="flow vertical">
+              <div class="flow-node violet-node"><b>A few early denoising steps</b><span>Rough appearance, but the underlying motion may be more plausible</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node orange-node"><b>Visual refinement stage</b><span>Textures, edges, and details are progressively enhanced</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node rose-node"><b>Full output</b><span>Better appearance, with possible loss of motion phase fidelity</span></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="panel orange-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2606.06361">PhaseLock / Physics in 2-Steps</a></h3>
+              <p>First extract a motion prior from a few-step trajectory, then inject it into the full denoising process via latent delta guidance.</p>
+            </div>
+            <div class="panel blue-line">
+              <h3><a class="paper-link" href="https://arxiv.org/abs/2601.18577">Self-Refining Video Sampling</a></h3>
+              <p>Reuse the generator as a denoising autoencoder; use a predict-and-perturb inner loop and selectively refine based on uncertainty.</p>
+            </div>
+            <div class="verdict"><span>Physics failures may stem from<strong class="orange">Insufficient knowledge</strong>, may also come from<strong class="blue">Representation, objective, or decoding process</strong>。</span></div>
+          </div>
+        </div>
+        <div class="footer-rail">
+          <div class="change-strip"><b>What changed</b><span class="change gen">Generator weights</span><span class="change aux">No external VLM</span><span class="change input">Input</span><span class="change infer on">Sampling process</span><span class="chip system">SYSTEM-LEVEL</span></div>
+          <div class="source">
+            <a href="https://dnwjddl.github.io/phaselock/">PhaseLock official project</a>
+            <a href="https://agwmon.github.io/self-refine-video/">Self-Refining Video Sampling official project</a>
+          </div>
+        </div>
+        <aside class="speaker-notes">
+          <p>PhaseLock’s counterintuitive observation: Results from fewer steps may preserve motion structure better, while subsequent visual refinement can degrade the phase. The method extracts an early motion prior and injects it into the full denoising process.</p>
+          <p>Self-Refining Video Sampling does not use a VLM; it reuses the generator as a denoising autoencoder, makes corrections through a predict-and-perturb inner loop, and uses uncertainty to refine only the regions that need it. PhaseLock directly diagnoses the erosion of the motion prior during refinement; Self-Refining independently shows that a frozen generator can self-correct during sampling.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2606.06361">Physics in 2-Steps</a> · <a href="https://arxiv.org/abs/2601.18577">Self-Refining Video Sampling</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-24" data-title="Stronger model or stronger system?">
+      <div class="stage">
+        <span class="section-no">24</span>
+        <p class="kicker">Synthesis</p>
+        <h2 class="title">Stronger model or stronger system?</h2>
+        <div class="content">
+          <table>
+            <thead><tr><th>Route</th><th>What changed</th><th>Main evidence</th><th>What remains unproven</th></tr></thead>
+            <tbody>
+              <tr><td>Physics data</td><td><span class="chip model">Generator weights</span></td><td>Improvements in behavior and benchmark performance</td><td>A general mechanism across laws</td></tr>
+              <tr><td>Representation alignment</td><td><span class="chip model">Intermediate representation</span></td><td>Improvement in Spatiotemporal / Physics Scores</td><td>Interpretable physical state</td></tr>
+              <tr><td>preference / reward</td><td><span class="chip model">Generator weights</span></td><td>Preference and metric gains</td><td>generalization beyond the evaluator</td></tr>
+              <tr><td>latent dynamics</td><td><span class="chip model">What is predicted</span></td><td>latent and video performance improvements</td><td>Stable mechanism amenable to intervention</td></tr>
+              <tr><td>inference-time alignment</td><td><span class="chip system">Search / sampling</span></td><td>Improved system outputs</td><td>Physics Internalized in the Weights</td></tr>
+            </tbody>
+          </table>
+          <div class="grid two" style="margin-top:20px">
+            <div class="callout"><strong class="orange">Model-level claim：</strong>Specify exactly which component was updated: the backbone, adapter, ControlNet, or a separate dynamics network.</div>
+            <div class="callout blue-call"><strong class="blue">System-level claim：</strong>Report any additional evaluator, the number of candidates, the inference budget, and failure modes.</div>
+          </div>
+        </div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2510.11512">LikePhys</a>
+          <a href="https://arxiv.org/abs/2601.10553">WMReward</a>
+          <a href="https://arxiv.org/abs/2604.08503">Phantom</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>This table is the conclusion of Part Two. Existing work demonstrates that multiple interfaces can improve physical performance, but evidence on “whether the generator has learned a transferable mechanism” remains limited.</p>
+          <p>In reports and papers, specify the components involved: did you update the backbone, adapter, ControlNet, or reward model, or only add inference-time search? Otherwise, model-level and system-level changes get conflated.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2510.11512">LikePhys</a> · <a href="https://arxiv.org/abs/2601.10553">WMReward</a> · <a href="https://arxiv.org/abs/2604.08503">Phantom</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-25" data-title="Benchmarks evaluate different objects">
+      <div class="stage">
+        <span class="section-no">25</span>
+        <p class="kicker orange">Part III · Evaluation</p>
+        <h2 class="title small">Benchmarks evaluate different objects</h2>
+        <div class="content benchmark-map">
+          <div class="benchmark-lane"><b>Open-ended text generation</b><p>Give a prompt and check whether the final video is semantically correct and physically plausible.</p></div>
+          <div class="benchmark-lane"><b>Continuation from real observations</b><p>Provide an initial frame or prefix and compare the predicted future with what happens in a real physical experiment.</p></div>
+          <div class="benchmark-lane"><b>Trajectories and laws</b><p>Extract motion and compute equation residuals, conserved quantities, or invariants.</p></div>
+          <div class="benchmark-lane"><b>Internal model preferences</b><p>Compare the probabilities the model assigns to plausible / implausible videos.</p></div>
+          <div class="benchmark-lane"><b>Evaluator capability</b><p>First verify whether the VLM or automatic metric can recognize physically realistic behavior.</p></div>
+        </div>
+        <div class="verdict"><span>A single leaderboard cannot simultaneously answer “Are the outputs good?”, “Does the model understand?”, and “Is the evaluator accurate?”</span></div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a>
+          <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a>
+          <a href="https://arxiv.org/abs/2504.02918">Morpheus</a>
+          <a href="https://arxiv.org/abs/2510.11512">LikePhys</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>The benchmark section first distinguishes what is being evaluated. Open-ended T2V, real-world future prediction, physical-law residuals, and internal likelihood preference are distinct tasks.</p>
+          <p>Keep these scores off a single overall leaderboard. They differ in the questions they answer, the inputs they can access, the degrees of freedom in generation, and their evaluation assumptions.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a> · <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a> · <a href="https://arxiv.org/abs/2504.02918">Morpheus</a> · <a href="https://arxiv.org/abs/2510.11512">LikePhys</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-26" data-title="Open-world benchmarks: broad but judge-dependent">
+      <div class="stage">
+        <span class="section-no">26</span>
+        <p class="kicker violet">Open-world judgement</p>
+        <h2 class="title small">Open-world benchmarks: broad but judge-dependent</h2>
+        <div class="content grid three center">
+          <div class="panel blue-line">
+            <h3><a class="paper-link" href="https://arxiv.org/abs/2406.03520">VideoPhy</a> → <a class="paper-link" href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c02f6a1d5c55e16db50d339dad905b4d-Abstract-Conference.html">VideoPhy-2</a></h3>
+            <p>First separate semantic compliance from physical commonsense; then extend to action-centric evaluation, fine-grained rules, and difficult cases.</p>
+          </div>
+          <div class="panel orange-line">
+            <h3><a class="paper-link" href="https://arxiv.org/abs/2410.05363">PhyGenBench / Eval</a></h3>
+            <p>Covers mechanics, optics, thermodynamics, and material properties, with evaluation at the levels of key phenomena, temporal order, and overall naturalness.</p>
+          </div>
+          <div class="panel mint-line">
+            <h3><a class="paper-link" href="https://arxiv.org/abs/2507.13428">PhyWorldBench</a></h3>
+            <p>Expand coverage of open-ended scenarios from basic motion to compound motion, human / animal motion, and anti-physics prompts.</p>
+          </div>
+        </div>
+        <div class="flow" style="margin-top:20px">
+          <div class="flow-node"><b>Did the target event occur?</b><span>semantic adherence</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node orange-node"><b>Does it look physically plausible?</b><span>human / VLM judgement</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node violet-node"><b>Which rule was violated?</b><span>diagnostic questions</span></div>
+        </div>
+        <div class="callout rose-call" style="margin-top:18px"><strong>Shared blind spot:</strong>Visual quality may interfere with physics judgments. A VLM may rationalize errors. Open-ended prompts often lack a measurable initial state and ground truth.</div>
+        <div class="source">
+          <a href="https://videophy2.github.io/">VideoPhy-2 project</a>
+          <a href="https://phygenbench123.github.io/">PhyGenBench project</a>
+          <a href="https://arxiv.org/abs/2507.13428">PhyWorldBench</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>These three classes of benchmark are suitable for testing generation capabilities across a wide range of tasks. The VideoPhy series separates semantics and physics. PhyGenBench extends coverage to multiple domains of physics. PhyWorldBench adds composite and physics-violating prompts.</p>
+          <p>They share a limitation: without complete ground-truth states, they ultimately rely on humans or a VLM to judge what “looks plausible.” This makes it important to avoid conflating visual quality, prompt adherence, and physical correctness.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2406.03520">VideoPhy</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c02f6a1d5c55e16db50d339dad905b4d-Abstract-Conference.html">VideoPhy-2 camera-ready</a> · <a href="https://arxiv.org/abs/2410.05363">PhyGenBench</a> · <a href="https://arxiv.org/abs/2507.13428">PhyWorldBench</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-27" data-title="Real futures, law residuals, and internal preferences">
+      <div class="stage">
+        <span class="section-no">27</span>
+        <p class="kicker orange">Three different questions</p>
+        <h2 class="title small">Real futures, law residuals, and internal preferences</h2>
+        <div class="content grid three center">
+          <div class="panel blue-line">
+            <span class="chip system">REFERENCE FUTURE</span>
+            <h3 style="margin-top:14px"><a class="paper-link" href="https://arxiv.org/abs/2501.09038">Physics-IQ</a></h3>
+            <p>Controlled real-world experiment; provide the initial observation and compare motion regions and evolution in the generated future with those in repeated real experiments.</p>
+            <div class="callout blue-call" style="margin-top:18px"><strong>Q:</strong>Is the prediction close to the real system’s future behavior?</div>
+          </div>
+          <div class="panel orange-line">
+            <span class="chip model">LAW RESIDUAL</span>
+            <h3 style="margin-top:14px"><a class="paper-link" href="https://arxiv.org/abs/2504.02918">Morpheus</a></h3>
+            <p>Extract 2D trajectories from video and score them using equations of motion and invariants such as energy, acceleration, and momentum.</p>
+            <div class="callout" style="margin-top:18px"><strong>Q:</strong>Even if the future differs, does it still obey the relevant laws?</div>
+          </div>
+          <div class="panel mint-line">
+            <span class="chip hybrid">LIKELIHOOD PROBE</span>
+            <h3 style="margin-top:14px"><a class="paper-link" href="https://arxiv.org/abs/2510.11512">LikePhys</a></h3>
+            <p>Construct visually matched valid / invalid video pairs and compare the diffusion model’s own likelihood preference.</p>
+            <div class="callout mint-call" style="margin-top:18px"><strong>Q:</strong>Does the model internally assign higher probabilities to plausible videos?</div>
+          </div>
+        </div>
+        <div class="verdict"><span>Conditions are typically more controlled as tasks approach quantitative validation, and physical ground truth is harder to determine as tasks approach open-ended generation.</span></div>
+        <div class="source">
+          <a href="https://physics-iq.github.io/">Physics-IQ project</a>
+          <a href="https://physics-from-video.github.io/morpheus-bench/">Morpheus project</a>
+          <a href="https://yuanjianhao508.github.io/LikePhys/">LikePhys project</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>Physics-IQ, Morpheus, and LikePhys address three different questions. Physics-IQ compares against real futures from repeated experiments; Morpheus checks whether trajectories obey physical laws without requiring a unique future; LikePhys probes the model’s probabilistic preferences over paired videos without evaluating generated visual quality at all.</p>
+          <p>The three use different dataset versions and experimental conditions, so we neither list their scale figures side by side nor rank their scores on a shared leaderboard. We compare only the evaluation questions each addresses.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2501.09038">Physics-IQ</a> · <a href="https://arxiv.org/abs/2504.02918">Morpheus</a> · <a href="https://arxiv.org/abs/2510.11512">LikePhys</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-28" data-title="Audit the benchmark itself">
+      <div class="stage">
+        <span class="section-no">28</span>
+        <p class="kicker violet">Benchmark audit</p>
+        <h2 class="title">Audit the benchmark itself</h2>
+        <div class="content grid asym-r center">
+          <div class="stack">
+            <div class="flow">
+              <div class="flow-node rose-line"><b>Original benchmark</b><span>Prompts, masks, and scoring rules</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node orange-node"><b>Per-sample audit</b><span>Confounders and incorrect ground truth</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node mint-node"><b>Verified version</b><span>Revise prompts, samples, and aggregation</span></div>
+            </div>
+            <div class="grid three">
+              <div class="panel flat blue-line"><h3>57.6%</h3><p>samples involve at least one potential measurement error</p></div>
+              <div class="panel flat orange-line"><h3>69 / 198</h3><p>prompts are unclear (34.8%)</p></div>
+              <div class="panel flat mint-line"><h3>τ = 0.46</h3><p>Original / Verified ranking agreement across six models</p></div>
+            </div>
+            <div class="callout blue-call"><strong><a class="paper-link" href="https://arxiv.org/abs/2606.18943">Physics-IQ Verified</a> 's reminder:</strong>Once the prompt, GT activation, scoring, and aggregation all change, scores from the two versions no longer share a common scale; only changes in ranking can be compared, and with caution.</div>
+          </div>
+          <div class="stack">
+            <div class="law-line"><b>Cycle validation</b><span>Do the training reward and the final evaluator use the same VLM?</span><code>avoid</code></div>
+            <div class="law-line"><b>sanity check</b><span>Do real videos and known counterexamples receive reasonable scores?</span><code>required</code></div>
+            <div class="law-line"><b>Stochasticity</b><span>Report results across multiple seeds instead of showing only best-of-N.</span><code>N + cost</code></div>
+            <div class="law-line"><b>Error decomposition</b><span>Separate semantic, visual, and physical failures.</span><code>separate</code></div>
+            <div class="law-line"><b>Combination of evidence</b><span>Open-domain judgment + measurable rules + human evaluation.</span><code>triangulate</code></div>
+          </div>
+        </div>
+        <div class="source"><a href="https://arxiv.org/abs/2606.18943">Physics-IQ Verified · all audit statistics shown above</a></div>
+        <aside class="speaker-notes">
+          <p>Physics-IQ Verified systematically audits the original benchmark: 57.6% of samples involve at least one potential measurement error; 69 / 198 prompts were judged unclear, or 34.8%. The six-model rankings for Original and Verified have a Kendall tau of 0.46.</p>
+          <p>Verified changes the prompt, ground-truth activation, scoring, and aggregation simultaneously, so increases or decreases in absolute scores across the two versions cannot be interpreted on a common scale; what can be discussed is how the rankings change. The training reward and final evaluator should also be as independent as possible. Use real videos for a sanity check and report results across multiple random samples and the additional inference cost.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2606.18943">Physics-IQ Verified</a> · <a href="https://github.com/google-deepmind/physics-iq-benchmark">official benchmark repository</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-29" data-title="Discussion: transferable physical mechanisms">
+      <div class="stage">
+        <span class="section-no">29</span>
+        <p class="kicker orange">Takeaway & discussion</p>
+        <h2 class="title">Discussion: transferable physical mechanisms</h2>
+        <div class="callout blue-call" style="font-size:clamp(14px,1.2vw,20px)">
+          <strong>Conclusion:</strong>External simulation, explicit control, learning physics during training, and inference-time optimization will coexist in the long term. The open question is: how can models acquire physical mechanisms that generalize across scenes, respond to changes in physical variables, and remain stable over long horizons?
+        </div>
+        <div class="content question-grid">
+          <div class="question">
+            <div class="n">01</div>
+            <h3>Where should the physical state reside?</h3>
+            <p>As an interpretable, explicit condition, or implicitly in the generative model’s latent space?</p>
+            <strong>representation</strong>
+          </div>
+          <div class="question">
+            <div class="n">02</div>
+            <h3>Who acquired the capability?</h3>
+            <p>Should inference-time search that generates more plausible videos count as a model capability or a system capability?</p>
+            <strong>model vs system</strong>
+          </div>
+          <div class="question">
+            <div class="n">03</div>
+            <h3>How can we show that it learned the mechanism?</h3>
+            <p>Can we hold the scene fixed and vary only force, mass, and friction to test whether the outcome changes according to physical laws?</p>
+            <strong>controlled intervention</strong>
+          </div>
+        </div>
+        <div class="source">
+          <a href="https://arxiv.org/abs/2503.21765">Physics Cognition Survey</a>
+          <a href="https://arxiv.org/abs/2501.10928">Generative Physical AI Survey</a>
+        </div>
+        <aside class="speaker-notes">
+          <p>Finally, return to the opening question. The common thread in this progress is the search for better interfaces for physical supervision—state, data, representations, reward, latent dynamics, and inference search—beyond simply adding constraints.</p>
+          <p>Keep only three discussion topics: state representation, the capability limits of the model and system, and a single-variable intervention benchmark. During the talk, the third topic can lead into a unified experiment: fix the backbone and budget, then compare different supervision interfaces on unseen parameters, appearances, combinations of rules, and long time scales.</p>
+          <div class="note-sources"><b>[Sources]</b> <a href="https://arxiv.org/abs/2503.21765">Physics Cognition Survey</a> · <a href="https://arxiv.org/abs/2501.10928">Generative Physical AI in Vision</a></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div class="hint">← → / Space Navigate slides · O Overview · N Speaker notes · F Full screen · Hover over terms marked with a dashed line</div>
+  <div class="controls" aria-label="Presentation controls">
+    <button class="control" id="prevBtn" type="button" aria-label="Previous slide">←</button>
+    <button class="control" id="nextBtn" type="button" aria-label="Next slide">→</button>
+    <button class="control" id="overviewBtn" type="button" aria-label="Overview" aria-pressed="false">▦</button>
+    <button class="control" id="notesBtn" type="button" aria-label="Speaker Notes" aria-controls="notesPanel" aria-expanded="false">N</button>
+    <button class="control" id="fullscreenBtn" type="button" aria-label="Fullscreen" aria-pressed="false">⛶</button>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuemax="29" aria-valuenow="1"></div></div>
+  <aside class="notes-panel" id="notesPanel" aria-live="polite" aria-hidden="true">
+    <h3 id="notesTitle">Speaker Notes</h3>
+    <div id="notesBody"></div>
+  </aside>
+  <div class="term-popover" id="termPopover" role="status" aria-live="polite" aria-hidden="true">
+    <b id="termPopoverLabel"></b><span id="termPopoverText"></span>
+  </div>
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const progressBar = document.getElementById('progressBar');
+      const notesPanel = document.getElementById('notesPanel');
+      const notesTitle = document.getElementById('notesTitle');
+      const notesBody = document.getElementById('notesBody');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const notesBtn = document.getElementById('notesBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const termPopover = document.getElementById('termPopover');
+      const termPopoverLabel = document.getElementById('termPopoverLabel');
+      const termPopoverText = document.getElementById('termPopoverText');
+      let touchStartX = 0;
+      let wheelLocked = false;
+      let termTimer;
+
+      const glossary = [
+        { label: 'VLM', aliases: ['VLM'], def: "Vision-Language Model: processes images or video together with text; here it is often used as a motion planner, training supervisor, or evaluator." },
+        { label: "Reward / reward signal", aliases: ['reward', 'Reward'], def: "A signal that maps outputs to a score that can be optimized. It may come from human preferences, VLM judgments, real videos, or measurable physical laws." },
+        { label: 'SFT', aliases: ['SFT'], def: "Supervised Fine-Tuning: Continue supervised training of a pretrained model using paired inputs and target videos." },
+        { label: 'DPO', aliases: ['DPO'], def: "Direct Preference Optimization: use pairs of better and worse samples to directly increase the relative probability the model assigns to preferred outcomes." },
+        { label: 'Best-of-N', aliases: ['Best-of-N', 'best-of-N'], def: "Generate N candidates for the same condition, then have a scorer select the highest-scoring result; this improves system output without changing generator weights." },
+        { label: 'Evaluator', aliases: ['evaluator', 'Evaluator'], def: "An automated or human judge that scores generated videos; its biases can directly limit the validity of training conclusions or the credibility of leaderboards." },
+        { label: 'Simulator-in-the-loop', aliases: ['simulator-in-the-loop'], def: "Keep the physics simulator involved during generation in state recovery, evolution, or backward correction, rather than using it only at the training data stage." },
+        { label: "State recognition", aliases: ["State recognition"], def: "Infer hidden states such as position, velocity, geometry, mass, material, contact, and external forces from limited image or video observations." },
+        { label: 'MPM', aliases: ['MPM'], def: "Material Point Method: Use moving particles to carry material state and a background grid to compute continuum deformation and forces." },
+        { label: 'Optical flow', aliases: ['optical flow', 'Optical flow'], def: "Estimate the 2D displacement of each pixel between adjacent frames; it describes visible motion without directly providing mass, force, or material properties." },
+        { label: 'Trajectory', aliases: ['trajectory', 'Trajectory'], def: "A sequence of positions of an object or point in space over time. It typically constrains the outcome of motion, rather than the physical cause of that outcome." },
+        { label: 'Planner', aliases: ['planner', 'Planner'], def: "A module that converts text or images into an event sequence, coarse trajectory, or motion plan before video generation." },
+        { label: 'Neural Newtonian Dynamics', aliases: ['Neural Newtonian Dynamics', 'Neural ODE'], def: "Use a neural network to parameterize differential equations for the dynamics and continuously predict future states from the current state and conditions." },
+        { label: 'Guidance', aliases: ['guidance', 'Guidance'], def: "Use conditioning, score gradients, or additional features during denoising or sampling to change the direction of the generation trajectory." },
+        { label: 'ControlNet', aliases: ['ControlNet'], def: "A trainable control branch attached to a pretrained generative model that constrains the output using structural or attribute conditioning and allows the backbone to remain frozen." },
+        { label: 'Backbone', aliases: ['backbone', 'Backbone'], def: "The base network that provides the main video generation capability. ControlNet, adapter, or evaluator modules are typically built around it." },
+        { label: "Physical property map", aliases: ["Physical property map", "Attribute graph"], def: "Conditioning maps aligned with image locations, encoding properties such as friction, coefficient of restitution, deformation, and applied forces to explicitly control physical properties in different regions." },
+        { label: 'Post-training', aliases: ['post-training', 'Post-training'], def: "After pretraining, train further with targeted data, preferences, or rewards to change the model’s behavior on specific tasks." },
+        { label: 'Model-level', aliases: ['Model-level claim', 'Model-level'], def: "Improvement comes from changes to the weights of the generator or its trainable components. Specify whether the backbone, adapter, or control branch was actually updated." },
+        { label: 'System-level', aliases: ['System-level claim', 'System-level'], def: "External modules, candidate search, reranking, or sampling strategies improve the system's output, with or without changes to the generator weights." },
+        { label: 'Representation alignment', aliases: ['Representation alignment', "Representation alignment"], def: "Align the generative model's intermediate features with teacher model representations thought to contain spatiotemporal, motion, or physical information." },
+        { label: 'Motion subspace', aliases: ['motion subspace'], def: "A set of feature directions in the intermediate representation that primarily encode motion changes while minimizing appearance information." },
+        { label: 'Preference pair', aliases: ['preference pairs', 'preference pair'], def: "A training pair consisting of a better and a worse video under the same condition, used to teach the model relative preferences." },
+        { label: 'Reward model', aliases: ['reward model'], def: "Learn a model that maps videos to preference scores and can be used to train generators, filter candidates, or provide inference-time guidance." },
+        { label: 'Proxy', aliases: ['proxy', 'Proxy'], def: "A computable substitute signal used when the physical quantity of interest cannot be measured directly. An effective proxy does not establish that the original target has been measured accurately." },
+        { label: 'Latent dynamics', aliases: ['latent physical dynamics', 'latent dynamics'], def: "Encode and predict how state evolves over time in a latent representation space beyond pixels." },
+        { label: 'World model', aliases: ['world model', 'World model'], def: "A model that predicts future states or observations from current observations and possible actions or conditions." },
+        { label: 'Verifier', aliases: ['verifier', 'Verifier'], def: "A discriminator module that checks whether candidate videos satisfy conditioning or physical requirements, often used for pruning, reranking, or triggering retries." },
+        { label: 'DiT', aliases: ['DiT'], def: "Diffusion Transformer: uses a Transformer as the main denoising network in a diffusion or flow matching model." },
+        { label: 'Inference-time alignment', aliases: ['inference-time alignment'], def: "Improve outputs at inference time with search, reranking, gradient guidance, or self-correction, without retraining the generator." },
+        { label: 'Benchmark', aliases: ['benchmark', 'Benchmark'], def: "An evaluation suite with fixed data, task protocols, and metrics; scores are directly comparable only when inputs, sampling, and scoring protocols match." },
+        { label: 'Likelihood preference', aliases: ['likelihood preference'], def: "Compare the relative probabilities the model itself assigns to plausible and implausible videos to probe whether it internally favors physically correct outcomes." },
+        { label: 'Kendall τ', aliases: ['τ = 0.46'], def: "A rank correlation coefficient measuring agreement between two rankings. 1 indicates perfect agreement, and 0 indicates no stable ranking relationship." },
+        { label: 'Sanity check', aliases: ['sanity check'], def: "Use real videos, known correct samples, and clear counterexamples to verify that the evaluator's scores at least move in the right direction." },
+        { label: "Single-variable intervention", aliases: ["Single-variable intervention"], def: "Keep the appearance, scene, and other conditions fixed, change just one physical variable, and check whether the future changes according to the expected law." }
+      ];
+
+      function findAlias(text, aliases) {
+        let best = null;
+        aliases.forEach(function (alias) {
+          let index = text.indexOf(alias);
+          while (index >= 0) {
+            const left = index > 0 ? text[index - 1] : '';
+            const right = index + alias.length < text.length ? text[index + alias.length] : '';
+            const needsLeftBoundary = /^[A-Za-z0-9]/.test(alias);
+            const needsRightBoundary = /[A-Za-z0-9]$/.test(alias);
+            const boundaryOk = (!needsLeftBoundary || !/[A-Za-z0-9]/.test(left)) && (!needsRightBoundary || !/[A-Za-z0-9]/.test(right));
+            if (boundaryOk && (!best || index < best.index || index === best.index && alias.length > best.alias.length)) {
+              best = { index: index, alias: alias };
+              break;
+            }
+            index = text.indexOf(alias, index + 1);
+          }
+        });
+        return best;
+      }
+
+      function annotateGlossary() {
+        const perSlide = new Map();
+        glossary.forEach(function (entry) {
+          const walker = document.createTreeWalker(document.getElementById('deck'), NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent || parent.closest('.term, a, .speaker-notes, .source, .section-no, .kicker, .chip, .change, script, style, svg')) continue;
+            const slide = parent.closest('.slide');
+            if (!slide || (perSlide.get(slide) || 0) >= 2) continue;
+            const match = findAlias(node.data, entry.aliases);
+            if (!match) continue;
+            const before = document.createTextNode(node.data.slice(0, match.index));
+            const term = document.createElement('span');
+            term.className = 'term';
+            term.tabIndex = 0;
+            term.setAttribute('role', 'button');
+            term.setAttribute('aria-label', entry.label + '：' + entry.def);
+            term.dataset.label = entry.label;
+            term.dataset.definition = entry.def;
+            term.textContent = match.alias;
+            const after = document.createTextNode(node.data.slice(match.index + match.alias.length));
+            node.replaceWith(before, term, after);
+            perSlide.set(slide, (perSlide.get(slide) || 0) + 1);
+            break;
+          }
+        });
+      }
+
+      function showTerm(term, persist) {
+        clearTimeout(termTimer);
+        termPopoverLabel.textContent = "Term · " + term.dataset.label;
+        termPopoverText.textContent = term.dataset.definition;
+        termPopover.classList.add('show');
+        termPopover.setAttribute('aria-hidden', 'false');
+        if (persist) termTimer = window.setTimeout(function () { hideTerm(true); }, 6500);
+      }
+
+      function hideTerm(immediate) {
+        clearTimeout(termTimer);
+        const close = function () {
+          termPopover.classList.remove('show');
+          termPopover.setAttribute('aria-hidden', 'true');
+        };
+        if (immediate) close(); else termTimer = window.setTimeout(close, 120);
+      }
+
+      annotateGlossary();
+      document.querySelectorAll('.term').forEach(function (term) {
+        term.addEventListener('mouseenter', function () { showTerm(term, false); });
+        term.addEventListener('mouseleave', function () { hideTerm(false); });
+        term.addEventListener('focus', function () { showTerm(term, false); });
+        term.addEventListener('blur', function () { hideTerm(false); });
+        term.addEventListener('click', function (event) { event.stopPropagation(); showTerm(term, true); });
+        term.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault(); event.stopPropagation(); showTerm(term, true);
+          }
+        });
+      });
+
+      function readDeepLink() {
+        const hashMatch = location.hash.match(/(\d+)/);
+        const queryValue = new URLSearchParams(location.search).get('slide');
+        const raw = hashMatch ? hashMatch[1] : queryValue;
+        const value = Number.parseInt(raw || '1', 10);
+        return Number.isFinite(value) ? Math.max(0, Math.min(slides.length - 1, value - 1)) : 0;
+      }
+
+      let current = readDeepLink();
+
+      function refreshNotes() {
+        const note = slides[current].querySelector('.speaker-notes');
+        notesTitle.textContent = "Speaker Notes · " + slides[current].dataset.title;
+        notesBody.innerHTML = note ? note.innerHTML : "<p>No speaker cues for this slide yet.<\/p>";
+      }
+
+      function updateDeepLink() {
+        const url = new URL(location.href);
+        url.searchParams.set('slide', String(current + 1));
+        url.hash = String(current + 1);
+        history.replaceState(null, '', url);
+      }
+
+      function show(index, updateUrl) {
+        hideTerm(true);
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle('active', i === current);
+          slide.classList.toggle('previous', i < current);
+        });
+        counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+        progressBar.setAttribute('aria-valuenow', String(current + 1));
+        document.title = current === 0 ? "Physically consistent video generation｜Who teaches generative models physics?" : slides[current].dataset.title + "｜Physically consistent video generation";
+        refreshNotes();
+        if (updateUrl !== false) updateDeepLink();
+      }
+
+      function next() {
+        if (!document.body.classList.contains('overview')) show(current + 1);
+      }
+
+      function prev() {
+        if (!document.body.classList.contains('overview')) show(current - 1);
+      }
+
+      function toggleOverview(force) {
+        hideTerm(true);
+        const open = typeof force === 'boolean' ? force : !document.body.classList.contains('overview');
+        document.body.classList.toggle('overview', open);
+        notesPanel.classList.remove('open');
+        notesPanel.setAttribute('aria-hidden', 'true');
+        notesBtn.setAttribute('aria-expanded', 'false');
+        overviewBtn.setAttribute('aria-pressed', String(open));
+        if (!open) show(current);
+      }
+
+      function toggleNotes(force) {
+        hideTerm(true);
+        if (document.body.classList.contains('overview')) return;
+        const open = typeof force === 'boolean' ? force : !notesPanel.classList.contains('open');
+        refreshNotes();
+        notesPanel.classList.toggle('open', open);
+        notesPanel.setAttribute('aria-hidden', String(!open));
+        notesBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      async function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', prev);
+      document.getElementById('nextBtn').addEventListener('click', next);
+      overviewBtn.addEventListener('click', function () { toggleOverview(); });
+      notesBtn.addEventListener('click', function () { toggleNotes(); });
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+      if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+        fullscreenBtn.hidden = true;
+      }
+      document.addEventListener('fullscreenchange', function () {
+        fullscreenBtn.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+      });
+
+      document.getElementById('deck').addEventListener('click', function (event) {
+        if (!document.body.classList.contains('overview') || event.target.closest('a')) return;
+        const slide = event.target.closest('.slide');
+        if (!slide) return;
+        current = slides.indexOf(slide);
+        toggleOverview(false);
+      });
+
+      window.addEventListener('keydown', function (event) {
+        const key = event.key.toLowerCase();
+        const interactive = event.target.closest && event.target.closest('a, button, input, textarea, select');
+        if (event.key === 'Escape' && notesPanel.classList.contains('open')) {
+          event.preventDefault(); toggleNotes(false); return;
+        }
+        if (!interactive && ['ArrowRight','ArrowDown','PageDown',' '].includes(event.key)) {
+          event.preventDefault(); next();
+        }
+        if (!interactive && ['ArrowLeft','ArrowUp','PageUp'].includes(event.key)) {
+          event.preventDefault(); prev();
+        }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1);
+        if (key === 'o' || event.key === 'Escape' && document.body.classList.contains('overview')) toggleOverview();
+        if (key === 'n') toggleNotes();
+        if (key === 'f') toggleFullscreen();
+      });
+
+      window.addEventListener('wheel', function (event) {
+        if (document.body.classList.contains('overview') || notesPanel.classList.contains('open') || wheelLocked || Math.abs(event.deltaY) < 30) return;
+        wheelLocked = true;
+        if (event.deltaY > 0) next(); else prev();
+        window.setTimeout(function () { wheelLocked = false; }, 600);
+      }, { passive: true });
+
+      window.addEventListener('touchstart', function (event) {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      window.addEventListener('touchend', function (event) {
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) > 55) {
+          if (delta < 0) next(); else prev();
+        }
+      }, { passive: true });
+
+      window.addEventListener('hashchange', function () { show(readDeepLink(), false); });
+      window.addEventListener('popstate', function () { show(readDeepLink(), false); });
+
+      document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+
+      show(current, false);
+    }());
+  </script>
+<script type="application/json" id="english-runtime-labels">{}</script>
+<script src="../../scripts/english-deck-runtime.js" defer></script>
+</body>
+</html>
