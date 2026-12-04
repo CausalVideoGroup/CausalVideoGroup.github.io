@@ -438,11 +438,11 @@ def build(root: Path) -> None:
         led = [item for item in discussions if item.leader_short_name == short_name]
         owned = [item for item in projects if item.leader_short_name == short_name]
         links = "".join(
-            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.date)} · {html.escape(item.title)}</a> {presentation_edition_links(item, "../")}</li>'
+            f'<li><a href="../discussions/{html.escape(item.directory)}/">{html.escape(item.date)} · {html.escape(item.title)}</a></li>'
             for item in led
         )
         project_links = "".join(
-            f'<li><a href="../projects/{html.escape(item.slug)}/" hreflang="en">Project · {html.escape(item.title)} (English)</a></li>'
+            f'<li><a href="../projects/{html.escape(item.slug)}/">Project · {html.escape(item.title)}</a></li>'
             for item in owned
         )
         detail = f"<ul>{project_links}{links}</ul>" if project_links or links else "<p>No published projects or discussions yet.</p>"
