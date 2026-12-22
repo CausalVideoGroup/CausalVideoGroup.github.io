@@ -26,6 +26,12 @@ class EnglishEditionTests(unittest.TestCase):
                 self.assertIn('href="presentation.html"', rendered)
                 self.assertIn('href="presentation-en.html"', (folder / 'index.html').read_text())
 
+    def test_stage_deck_counts_only_direct_sections(self):
+        parser = PresentationParser()
+        parser.feed('<div id="stage"><section id="one"><section>Detail</section></section>'
+                    '<section id="two"></section></div><section>Notes</section>')
+        self.assertEqual(['one', 'two'], [slide.attrs['id'] for slide in parser.slides()])
+
     def test_missing_or_untranslated_sections_are_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary) / 'english.md'

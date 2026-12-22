@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected references for Controllable Video Generation with DiTs.">
+  <title>Selected references · Controllable Video Generation with DiTs · CausalVideoGroup</title>
+  <link rel="stylesheet" href="../../styles/main.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="../../">CausalVideoGroup</a>
+    <nav class="site-nav" aria-label="Discussion navigation"><a href="./">Overview</a><a href="summary.html">Summary</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a></nav>
+  </div></header>
+  <main>
+    <header class="page-header"><p class="eyebrow">2026-12-21 · Yifan Shen</p><h1>Selected references</h1><p class="lede">Controllable Video Generation with DiTs</p></header>
+    <article class="prose markdown-body"><p>These papers and arXiv identifiers come from Yifan Shen’s December 21 <a href="presentation.html" hreflang="zh-CN">Oral</a> <a href="presentation-en.html" hreflang="en">English</a>. The slide links open the corresponding examples in English.</p>
+<h2>1. Video-As-Prompt</h2>
+<p><a href="https://arxiv.org/abs/2510.20888">arXiv 2510.20888</a> · <a href="presentation-en.html#5">Slide 5</a></p>
+<p>A demonstration clip specifies an effect and a separate image supplies the new subject. Can the model transfer an effect from an ordinary recording as reliably as it does from a synthetic template?</p>
+<h2>2. Tri-Prompting</h2>
+<p><a href="https://arxiv.org/abs/2603.15614">arXiv 2603.15614</a> · <a href="presentation-en.html#9">Slide 9</a></p>
+<p>Coarse foreground pixels guide movement while multiview references supply the subject’s appearance. A turning subject may hide its tracked points. Look at how the coarse motion video preserves pose through the turn.</p>
+<h2>3. Behind Video Generation</h2>
+<p><a href="https://arxiv.org/abs/2611.04916">arXiv 2611.04916</a> · <a href="presentation-en.html#14">Slide 14</a></p>
+<p>The Kling report traces where a visual instruction can disappear between captioning and evaluation. When a model reverses two actions, check whether the encoder still distinguishes their order.</p>
+<h2>4. GRAN-TED</h2>
+<p><a href="https://arxiv.org/abs/2512.15560">arXiv 2512.15560</a> · <a href="presentation-en.html#16">Slide 16</a></p>
+<p>TED-6K compares a caption with near matches that differ in a small visual detail. The readout tests what the encoder retains. A separate test must show whether the generator uses that detail.</p>
+<h2>5. Semantic Routing</h2>
+<p><a href="https://arxiv.org/abs/2602.03510">arXiv 2602.03510</a> · <a href="presentation-en.html#21">Slide 21</a></p>
+<p>Each DiT block can learn its own mixture of text encoder layers. The comparison in the talk uses images. A video test would need to include temporal order and motion.</p>
+<h2>6. UniVideo</h2>
+<p><a href="https://arxiv.org/abs/2510.08377">arXiv 2510.08377</a> · <a href="presentation-en.html#25">Slide 25</a></p>
+<p>A multimodal model interprets the instruction while visual latents pass fine details to the generator. The visual-path ablation helps separate correct interpretation from successful identity preservation.</p>
+<h2>7. Aura</h2>
+<p><a href="https://arxiv.org/abs/2607.04311">arXiv 2607.04311</a> · <a href="presentation-en.html#30">Slide 30</a></p>
+<p>Category embeddings and position offsets distinguish references, and a vision-language model maps names to images. What separates two people when both share a category and wear similar clothing?</p>
+<h2>8. RefAlign</h2>
+<p><a href="https://arxiv.org/abs/2603.25743">arXiv 2603.25743</a> · <a href="presentation-en.html#34">Slide 34</a></p>
+<p>A frozen teacher supervises reference features during training and separates different subjects. The phone example tests both person identity and action. A good facial match alone cannot establish success.</p>
+<h2>9. PE-Field 4D</h2>
+<p><a href="https://arxiv.org/abs/2607.15667">arXiv 2607.15667</a> · <a href="presentation-en.html#39">Slide 39</a></p>
+<p>Projected token positions connect a reference view to a target camera path. Watch for depth errors where surfaces overlap and for gaps where the source view offers no evidence.</p>
+<h2>10. Go-with-the-Track</h2>
+<p><a href="https://arxiv.org/abs/2606.20891">arXiv 2606.20891</a> · <a href="presentation-en.html#42">Slide 42</a></p>
+<p>A point track links a location in a reference image to its intended path through the output. Changing just the reference image tests whether the model can keep the path while changing appearance.</p>
+<h2>11. TriMotion</h2>
+<p><a href="https://arxiv.org/abs/2606.20774">arXiv 2606.20774</a> · <a href="presentation-en.html#45">Slide 45</a></p>
+<p>A video, sentence or pose sequence can describe a camera move in a common embedding space. A useful check is whether timing and speed survive a switch from precise poses to text.</p></article>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>© CausalVideoGroup</span><a href="./">Back to discussion</a></div></footer>
+</body>
+</html>

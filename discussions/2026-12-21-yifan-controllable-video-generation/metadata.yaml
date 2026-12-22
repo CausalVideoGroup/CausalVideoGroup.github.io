@@ -1,0 +1,64 @@
+title: "Controllable Video Generation with DiTs"
+date: 2026-12-21
+topic_slug: controllable-video-generation
+leader:
+  name: "Yifan Shen"
+  short_name: yifan
+status: after-meeting
+summary: >-
+  How can a diffusion transformer follow a camera path, preserve a subject’s identity and transfer an effect from another clip? Yifan Shen compares how video models represent and combine these instructions.
+tags:
+  - video-generation
+  - controllable-video-generation
+  - diffusion-transformer
+  - multimodal-understanding
+  - camera-control
+related_projects: []
+papers:
+  - title: "Video-As-Prompt"
+    url: https://arxiv.org/abs/2510.20888
+    role: method
+    note: "A demonstration clip specifies an effect and a separate image supplies the new subject."
+  - title: "Tri-Prompting"
+    url: https://arxiv.org/abs/2603.15614
+    role: method
+    note: "Coarse foreground pixels guide movement while multiview references supply the subject’s appearance."
+  - title: "Behind Video Generation"
+    url: https://arxiv.org/abs/2611.04916
+    role: system
+    note: "The Kling report traces where a visual instruction can disappear between captioning and evaluation."
+  - title: "GRAN-TED"
+    url: https://arxiv.org/abs/2512.15560
+    role: method
+    note: "TED-6K compares a caption with near matches that differ in a small visual detail."
+  - title: "Semantic Routing"
+    url: https://arxiv.org/abs/2602.03510
+    role: method
+    note: "Each DiT block can learn its own mixture of text encoder layers."
+  - title: "UniVideo"
+    url: https://arxiv.org/abs/2510.08377
+    role: method
+    note: "A multimodal model interprets the instruction while visual latents pass fine details to the generator."
+  - title: "Aura"
+    url: https://arxiv.org/abs/2607.04311
+    role: method
+    note: "Category embeddings and position offsets distinguish references, and a vision-language model maps names to images."
+  - title: "RefAlign"
+    url: https://arxiv.org/abs/2603.25743
+    role: method
+    note: "A frozen teacher supervises reference features during training and separates different subjects."
+  - title: "PE-Field 4D"
+    url: https://arxiv.org/abs/2607.15667
+    role: method
+    note: "Projected token positions connect a reference view to a target camera path."
+  - title: "Go-with-the-Track"
+    url: https://arxiv.org/abs/2606.20891
+    role: method
+    note: "A point track links a location in a reference image to its intended path through the output."
+  - title: "TriMotion"
+    url: https://arxiv.org/abs/2606.20774
+    role: method
+    note: "A video, sentence or pose sequence can describe a camera move in a common embedding space."
+external_videos: []
+slides: presentation.html
+slides_english: presentation-en.html

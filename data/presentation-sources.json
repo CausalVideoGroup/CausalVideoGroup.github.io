@@ -1,7 +1,20 @@
 {
-  "audit_date": "2026-12-04",
+  "audit_date": "2026-12-22",
   "scope": "Archived discussion presentations; original files are preserved without translation edits.",
   "entries": [
+    {
+      "directory": "2026-12-21-yifan-controllable-video-generation",
+      "original": "presentation.html",
+      "original_sha256": "2d4f60d473cc288f3deb2c9ed61d091f9565808d7b7111aa5808aff94c98cc4e",
+      "slide_count": 49,
+      "english_source": "presentation-en.md",
+      "english_page": "reading-en.html",
+      "verification": "external-byte-match",
+      "baseline_commit": null,
+      "external_filename": "condition-video-gen-slides.zip/condition-video-gen-slides/index.html",
+      "english_presentation": "presentation-en.html",
+      "english_translations": "presentation-en-translations.json"
+    },
     {
       "directory": "2026-11-30-jinyuan-video-generation-rl-alignment",
       "original": "presentation.html",
