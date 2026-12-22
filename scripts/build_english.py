@@ -58,7 +58,12 @@ class PresentationParser(HTMLParser):
         self.stack[-1].children.append(data)
 
     def slides(self):
-        return [node for node in self.root.walk() if 'slide' in (node.attrs.get('class') or '').split()]
+        slides = [node for node in self.root.walk() if 'slide' in (node.attrs.get('class') or '').split()]
+        if slides:
+            return slides
+        # Some standalone decks navigate the direct sections of #stage.
+        return [child for node in self.root.walk() if node.attrs.get('id') == 'stage'
+                for child in node.children if isinstance(child, Element) and child.tag == 'section']
 
 
 def read_english(source: Path, expected_count: int):

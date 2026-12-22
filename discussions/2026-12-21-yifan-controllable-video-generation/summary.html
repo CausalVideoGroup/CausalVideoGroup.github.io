@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controllable Video Generation with DiTs · Topic Summary</title>
+  <link rel="stylesheet" href="../../styles/main.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="../../">CausalVideoGroup</a>
+    <nav class="site-nav" aria-label="Discussion navigation">
+      <a href="./">Overview</a><a href="presentation.html" hreflang="zh-CN">Oral</a> <a href="presentation-en.html" hreflang="en">English</a><a href="references.html">References</a><a href="meeting-note.html">Meeting note</a>
+    </nav>
+  </div></header>
+  <main>
+    <header class="page-header">
+      <p class="eyebrow">2026-12-21 · Yifan Shen</p>
+      <h1>Controllable Video Generation with DiTs</h1>
+      <p class="lede">A reference clip shows a person inflating like a balloon. A photo shows a different subject. Can the model transfer the effect while keeping the subject in the photo?</p>
+    </header>
+    <article class="prose">
+      <h2>What each input controls</h2>
+      <p><a href="presentation-en.html#8">Video-As-Prompt</a> uses a clip to demonstrate an effect. Offsetting the time coordinates of the clip helps the diffusion transformer (DiT) find that effect even when the two videos have no matching pixels. <a href="presentation-en.html#11">Tri-Prompting</a> gives the scene, subject and motion different roles. Coarse pixels convey pose and leave the subject’s fine appearance to the reference images.</p>
+      <h2>What survives encoding</h2>
+      <p>Consider a prompt in which someone sits down and then raises a cup. If the encoded prompt loses the order of events, a more detailed caption alone may have little effect. <a href="presentation-en.html#16">TED-6K</a> probes these differences before generation. <a href="presentation-en.html#26">UniVideo</a> sends the visual input through a multimodal language model for meaning and a visual encoder for detail.</p>
+      <h2>Who performs the action?</h2>
+      <p>Two people appear in a frame. Only the person on the left should hold a phone. <a href="presentation-en.html#32">Aura</a> separates reference tokens by category and position and links them to phrases. <a href="presentation-en.html#36">RefAlign</a> uses a vision model during training to keep features of different people apart. The phone must still reach the intended hand.</p>
+      <h2>Where should the subject move?</h2>
+      <p><a href="presentation-en.html#41">PE-Field 4D</a> projects reference points into the target camera view. <a href="presentation-en.html#44">Go-with-the-Track</a> attaches paths to points on reference images. <a href="presentation-en.html#47">TriMotion</a> lets video, text and camera poses describe the same move.</p>
+      <h2>Questions for further study</h2>
+      <div class="callout"><strong>Central claim:</strong> The model needs to know what each input controls and which output tokens it concerns.</div>
+      <div class="callout"><strong>Hidden assumption:</strong> The model can learn an effect independently of the people, backgrounds and lighting in its demonstrations.</div>
+      <div class="callout"><strong>Failure boundary:</strong> Two similar subjects cross, one disappears behind the other, and a track ends before they separate.</div>
+      <div class="callout"><strong>Connection:</strong> In <a href="../../projects/video-action-editing/">Video Action Editing</a>, the same distinction matters when changing one actor’s movement while preserving another actor’s behavior.</div>
+      <div class="callout"><strong>Concrete experiment:</strong> Hold the prompt, seed and camera path fixed. Swap the two reference images, then swap only the names in the prompt. Score subject identity, phone ownership and hand motion separately before and after the crossing.</div>
+      <div class="callout"><strong>Discussion seed:</strong> Which swap should transfer the action to the other person?</div>
+      <h2>Open questions</h2>
+      <ol>
+        <li>Does the balloon effect transfer from a real recording as well as from a template?</li>
+        <li>Can an encoder distinguish two prompts that reverse the order of actions?</li>
+        <li>How often does a model draw the right phone in the wrong hand?</li>
+        <li>Can a track recover the same identity after occlusion?</li>
+        <li>When a text instruction and a camera path disagree on speed, which one wins?</li>
+      </ol>
+      <p><a href="reading-en.html">Read all 49 slides with figures</a> · <a href="references.html">Selected papers</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>© CausalVideoGroup</span><a href="./">Discussion overview</a></div></footer>
+</body>
+</html>
